@@ -142,12 +142,12 @@ function App(){
  </div>:batch&&<>
  <p><b>{w('Educational preview · No clinical sign-off')}</b>{parts.length>selected.length&&<> · {w('Outside this batch')} {parts.length-selected.length}</>}</p>
  {batch.claims.map((r,i)=>{
- const note=lib.entries.find(e=>e.id===r.match)
- const hints=lib.entries.filter(e=>r.related.includes(e.id))
+ const note=batch.level==='emergency'||batch.level==='personal'?undefined:lib.entries.find(e=>e.id===r.match)
+ const hints=['emergency','urgent','personal'].includes(batch.level)?[]:lib.entries.filter(e=>r.related.includes(e.id))
  return <div className="panel block result" key={i}>
  <div className="eyebrow">{w('Statement')} {i+1}</div><blockquote>{r.text}</blockquote>
  {note?<><SourceNote key={note.id} entry={note} lib={lib} saved={saved} save={save} reload={reload} compact/></>:<>
- <h2>{w("Can’t assess")}</h2><p>{r.reason==='out_of_scope'?t.personal:w("No exact evidence note yet. Check the research below for the same people, intervention and outcome.")}</p>
+ <h2>{w("Can’t assess")}</h2><p>{['emergency','urgent','personal'].includes(batch.level)?t.notice:w("No exact evidence note yet. Check the research below for the same people, intervention and outcome.")}</p>
  {hints.length>0&&<><h3>{w("Related topics only")}</h3><Examples list={hints} select={e=>nav('note/'+e.id)} lang={lang}/></>}
  </>}
  {r.level!=='low'&&r.level!==warning&&<Safety level={r.level} region={region} lang={lang}/>}
@@ -172,7 +172,7 @@ function App(){
  <div className="between"><h2>{settings==='settings'?w("Display and location"):settings==='help'?w("Get help"):w("Your privacy")}</h2><button className="icon" aria-label={w("Close")} onClick={()=>dialog.current?.close()}><X/></button></div>
  {settings==='settings'?<><div className="setting"><label>{w("Emergency region")}</label><select aria-label={w("Emergency region")} value={region} onChange={e=>locate(e.target.value as Region)}><option value="unknown">{w("Unknown")}</option><option value="IN">{w("India")}</option><option value="other">{w("Elsewhere")}</option></select></div>
  {[['Larger text',zoom,big],['High contrast',contrast,dark],['Simplified layout',lite,simple]].map(([title,on,toggle]:any)=><label key={title} className="setting">{w(title)}<input type="checkbox" checked={on} onChange={()=>toggle(!on)}/></label>)}
- <button className="link" onClick={()=>{localStorage.removeItem('cwSaved');bookmarks([]);notify('Cleared saved topics.')}}>{w("Clear saved topics")}</button></>:settings==='help'?<><Safety level="emergency" region={region} lang={lang}/><p>{w("In India, the emergency number is")} <a href="tel:112">112</a>. If you are elsewhere, use your local emergency service.</p><p>{t.personal}</p></>:<><p>{w("Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.")}</p><p>{w("Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.")}</p><button className="soft" onClick={()=>{clear();dialog.current?.close()}}>{w("Delete private check")}</button></>}
+ <button className="link" onClick={()=>{localStorage.removeItem('cwSaved');bookmarks([]);notify('Cleared saved topics.')}}>{w("Clear saved topics")}</button></>:settings==='help'?<><Safety level="emergency" region={region} lang={lang}/><p>{w("In India, the emergency number is")} <a href="tel:112">112</a>. {w('If you are elsewhere, use your local emergency service.')}</p><p>{t.personal}</p></>:<><p>{w("Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.")}</p><p>{w("Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.")}</p><button className="soft" onClick={()=>{clear();dialog.current?.close()}}>{w("Delete private check")}</button></>}
  </div></dialog>
  {message&&<div className="toast" role="status">{w(message)}</div>}</Locale.Provider>
 }

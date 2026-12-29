@@ -35,9 +35,9 @@ def fetch(base,params,xml=False):
         with lock:
             time.sleep(max(0,.39-(time.monotonic()-last)))
             last=time.monotonic()
-    url=base+'?'+parse.urlencode(params)
+    url=base+('?'+parse.urlencode(params) if params else '')
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=9 if base==PMC else 6) as f:
+    with request.urlopen(req,timeout=8 if base==PMC else (3 if 'pmcoa.cgi' in base else 5)) as f:
         if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
@@ -79,7 +79,15 @@ def pm(q):
             continue
         a=node.find('MedlineCitation/Article')
         if a is None or a.find('ArticleTitle') is None:continue
-        result.append(make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed'))
+        item=make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed')
+        if item:
+            pmcid=node.findtext('.//ArticleId[@IdType="pmc"]','')
+            if re.fullmatch('PMC[1-9][0-9]{1,9}',pmcid):
+                item['pmcid']=pmcid
+                authors=[(x.findtext('LastName') or x.findtext('CollectiveName') or '')+' '+x.findtext('Initials','') for x in a.findall('AuthorList/Author')]
+                item['author']=clean(', '.join(authors),260)
+            result.append(item)
+        else:result.append({'excluded':mid})
     return result
 def extract(abstract,q):
     """Prefer a result to background, trial registration or an appeal for future work."""
@@ -116,6 +124,25 @@ def europe(q):
             r['author']=clean(x.get('authorString'),190)
             result.append(r)
     return result
+def pubmed_open(item,q):
+    """Read only a matching public BioC record with a permissive, explicit license."""
+    mid=item.get('pmcid','')
+    if not re.fullmatch(r'PMC[1-9][0-9]{1,9}',mid):return False
+    data=fetch('https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/'+mid+'/unicode',{})
+    doc=data[0]['documents'][0]
+    info=doc['passages'][0]['infons']
+    license=doc['infons'].get('license','').strip().lower()
+    if license not in ('cc by','cc0','cc by 4.0','cc by 3.0','cc zero'):return False
+    if doc['id']!=mid or info.get('article-id_pmid')!=item['pmid'] or info.get('article-id_pmc')!=mid:return False
+    if item['doi'] and info.get('article-id_doi','').lower()!=item['doi']:return False
+    if not item.get('author'):return False
+    parts=[p['text'] for p in doc['passages'] if p['infons'].get('section_type')=='ABSTRACT' and p['infons'].get('type') in ('abstract','paragraph')]
+    passage=extract(clean(' '.join(parts),9000),q)
+    if not passage:return False
+    item.update({'passage':passage,'license':license,'sourcePmc':True})
+    item['providers'].append('PubMed Central')
+    return True
+
 def merge(rows):
     unique={};seen={}
     for r in rows:
@@ -130,7 +157,7 @@ def merge(rows):
             if re.sub(r'\W','',r['title'].lower())!=re.sub(r'\W','',e['title'].lower()):continue
             if e['doi'] and r['doi'] and e['doi']!=r['doi']:continue
             e['providers']=sorted(set(e['providers']+r['providers']))
-            for k in ['license','passage','author','doi','year','journal']:
+            for k in ['license','passage','author','doi','year','journal','pmcid']:
                 if not e.get(k) and r.get(k):e[k]=r[k]
     return list(unique.values())
 def live(terms):
@@ -142,7 +169,7 @@ def live(terms):
             name=jobs[j]
             try:
                 items=[r for r in j.result() if r]
-                status[name]='ok' if items else 'empty'
+                status[name]='ok' if any('pmid' in r for r in items) else 'empty'
                 rows.extend(items)
             except Exception as exc:
                 status[name]='unavailable'
@@ -151,6 +178,16 @@ def live(terms):
     # Apply warning flags across both feeds before merging.
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
+    # A provider outage must not transform into a negative verdict.
+    candidates=[r for r in records if r.get('pmcid') and not r['passage']][:3]
+    if candidates and sum(bool(r['passage']) for r in records)<3:
+        found=0
+        for i,r in enumerate(candidates):
+            if i:time.sleep(.38)
+            try:found+=int(pubmed_open(r,q))
+            except (TimeoutError,request.URLError):break
+            except (KeyError,ValueError,TypeError,IndexError):continue
+        if found:status['PubMed Central']='ok'
     words={w.lower().rstrip('s') for w in q.split() if len(w)>1}
     def rank(r):
         hits=len(words.intersection(w.rstrip('s') for w in re.findall(r'[a-z0-9-]+',r['title'].lower())))

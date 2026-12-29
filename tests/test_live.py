@@ -44,3 +44,17 @@ def test_license(monkeypatch):
     assert live.europe('topic')[0]['passage']==text
     assert live.extract(text+' Further research should examine how this topic can reduce costs.', 'topic')==text
     assert not live.extract(text,'colds')
+
+def test_pmc_fallback_license_and_identity(monkeypatch):
+    row=dict(record(),pmcid='PMC777',author='Example Author')
+    sentence='Ginger showed no effect on nausea in a fictional group.'
+    meta={'article-id_pmid':'123','article-id_pmc':'PMC777','article-id_doi':row['doi']}
+    doc={'id':'PMC777','infons':{'license':'CC BY-NC'},'passages':[{'infons':meta},{'text':sentence,'infons':{'section_type':'ABSTRACT','type':'abstract'}}]}
+    monkeypatch.setattr(live,'fetch',lambda *args:[{'documents':[doc]}])
+    assert not live.pubmed_open(row,'ginger nausea')
+    doc['infons']['license']='CC BY'
+    meta['article-id_pmid']='999'
+    assert not live.pubmed_open(row,'ginger nausea')
+    meta['article-id_pmid']='123'
+    assert live.pubmed_open(row,'ginger nausea')
+    assert row['passage']==sentence and row['sourcePmc']
