@@ -1,0 +1,15 @@
+.git/
+.local/
+.venv/
+.env*
+*.sqlite*
+*.log
+docs/
+dist/
+node_modules/
+__pycache__/
+tests/
+public/models/Xenova/
+public/ort/
+public/ocr/
+public/font/

@@ -1,0 +1,44 @@
+import json
+import pytest
+from server import live, gateway
+
+@pytest.mark.parametrize('bad',['','  ',None,123, 'name bob','someone@example.com','my illness', 'private 1234567','https://bad.example', 'flu OR cancer', 'X '*13, 'phone 123'])
+def test_terms_reject(bad):
+    with pytest.raises(ValueError):live.normalize_terms(bad)
+
+def record(pmid='123',doi='10.1111/test',title='Ginger nausea',source='PubMed'):
+    return live.make(pmid,title,'2021',doi,'Journal',['Systematic Review'],source)
+
+def test_duplicate():
+    m=live.merge([record(),record(source='Europe PMC'),record(pmid='456')])
+    assert len(m)==1 and len(m[0]['providers'])==2 and m[0]['url']=='https://pubmed.ncbi.nlm.nih.gov/123/'
+    assert len(live.merge([record(),record(doi='10.1212/test',source='Europe PMC')])[0]['providers'])==1
+    assert record(title='Retracted: trial') is None
+    assert record(pmid='no') is None
+    assert record(doi='https://bad.example')['doi']==''
+    assert record(title='Protocol of a systematic review')['type']=='other'
+
+def test_partial_and_cross_provider_flag(monkeypatch):
+    monkeypatch.setattr(live,'pm',lambda q:[record()])
+    monkeypatch.setattr(live,'europe',lambda q:[{'excluded':'123'}])
+    assert not live.live('ginger nausea')['records']
+    def fail(q):raise TimeoutError()
+    monkeypatch.setattr(live,'europe',fail)
+    d=live.live('ginger nausea')
+    assert d['providers']=={'Europe PMC':'unavailable','PubMed':'ok'}
+    assert len(d['records'])==1
+
+def test_no_implicit_consent(monkeypatch):
+    monkeypatch.setattr(live,'live',lambda q:{'confirmed':q})
+    for obj in ({'terms':'ginger nausea'},{'terms':'ginger','confirm':'true'},{'terms':'ginger','claim':'hidden','confirm':True},{'url':'http://example.com/x','confirm':True}):
+        assert gateway.dispatch(json.dumps(obj).encode())[0]==400
+    assert gateway.dispatch(b'x'*1025)[0]==413
+    assert gateway.dispatch(b'{"terms":"ginger nausea","confirm":true}')[0]==200
+
+def test_license(monkeypatch):
+    text='The full text of this fictional study was not assessed in this example.'
+    item={'source':'MED','id':'345','isOpenAccess':'Y','title':'Study','abstractText':text,'license':'cc by-nc'}
+    monkeypatch.setattr(live,'fetch',lambda *args:{'resultList':{'result':[item]}})
+    assert not live.europe('topic')[0]['passage']
+    item['license']='cc by'
+    assert live.europe('topic')[0]['passage']==text

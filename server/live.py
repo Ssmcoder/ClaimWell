@@ -1,0 +1,145 @@
+"""Read-only literature search. Receives confirmed terms, never entire submissions.
+No persistence. No generative model supplies bibliographic fields.
+"""
+import datetime as dt, re, html, json, urllib.request as request, urllib.parse as parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import threading,time,os
+from collections import deque
+import xml.etree.ElementTree as ET
+
+EUTILS='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+PMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search'
+lock=threading.Lock()
+last=0
+jobs=deque()
+def stamp():return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+def normalize_terms(value):
+    if not isinstance(value,str):raise ValueError()
+    s=' '.join(value.strip().split())
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9 -]{1,93}',s) or len(s.split())>12 or re.search(r'\d{4}|\b(?:i|me|my|ours?|patient|name|address|phone|mobile|email|mr|dr|ms|mrs|street|called|zipcode|born|hospital|daughter|son|mother|father|near|home|school|emergency|overdose|suicide|prescription|dosage|id|you|your|and|or|not)\b',s,re.I):raise ValueError()
+    return s
+def allow():
+    t=time.monotonic()
+    with lock:
+        while jobs and jobs[0]<t-60:jobs.popleft()
+        if len(jobs)>=24:return False
+        jobs.append(t)
+        return True
+def clean(s,limit=440):
+    return ' '.join(html.unescape(re.sub(r'<[^>]{1,400}>',' ',str(s or ''))).split())[:limit]
+def fetch(base,params,xml=False):
+    global last
+    if base.startswith(EUTILS):
+        params['tool']='claimwell'
+        if os.getenv('NCBI_API_KEY'):params['api_key']=os.environ['NCBI_API_KEY']
+        with lock:
+            time.sleep(max(0,.39-(time.monotonic()-last)))
+            last=time.monotonic()
+    url=base+'?'+parse.urlencode(params)
+    req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
+    with request.urlopen(req,timeout=6) as f:
+        if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
+        data=f.read(4_000_001)
+    if len(data)>4_000_000:raise ValueError()
+    return ET.fromstring(data) if xml else json.loads(data)
+def kind(types,title):
+    labels=' '.join(types).casefold()
+    alltext=labels+' '+title.casefold()
+    if re.search(r'\b(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|expression of concern|preprint)\b',alltext):return None
+    if re.search(r'\b(?:protocol|in vitro|animal model|mice|rats)\b',title,re.I):return 'other'
+    if re.search('systematic review|meta.analysis',alltext):return 'review'
+    if 'guideline' in labels:return 'guideline'
+    if re.search(r'randomi[sz]ed (?:controlled )?trial',alltext):return 'trial'
+    if re.search(r'cohort|case.control|observational',alltext):return 'observational'
+    return 'other'
+def make(pmid,title,year,doi,journal,types,source,snippet='',license=''):
+    pmid=str(pmid or '')
+    title=clean(title)
+    study=kind(types,title)
+    doi=str(doi or '').lower()
+    if not re.fullmatch(r'[1-9][0-9]{0,8}',pmid) or not title or not study:return
+    return {'pmid':pmid,'title':title,'year':year if re.fullmatch(r'\d{4}',str(year)) else '',
+      'doi':doi if re.fullmatch(r'10\.\d{4,9}/[-._;()/:a-z0-9]+',doi) else '',
+      'url':'https://pubmed.ncbi.nlm.nih.gov/'+pmid+'/','journal':clean(journal,120),'type':study,
+      'providers':[source],'passage':snippet,'license':license}
+def pm(q):
+    # Fetch original PubMed records by returned ID, including indexed corrections and publication types.
+    query='('+q+') AND (systematic[sb] OR practice guideline[pt] OR randomized controlled trial[pt]) NOT retracted publication[pt]'
+    def search(term):return fetch(EUTILS+'esearch.fcgi',{'db':'pubmed','term':term,'sort':'relevance','retmax':9,'retmode':'json'})['esearchresult']['idlist']
+    ids=search(query) or search(q+' NOT retracted publication[pt]')
+    if not ids:return []
+    data=fetch(EUTILS+'efetch.fcgi',{'db':'pubmed','retmode':'xml','id':','.join(ids)},True)
+    result=[]
+    for node in data.findall('./PubmedArticle'):
+        mid=node.findtext('MedlineCitation/PMID')
+        flagged=any(x.get('RefType') in ['RetractionIn','RetractionOf','ExpressionOfConcernIn','ErratumIn','UpdateIn'] for x in node.findall('.//CommentsCorrections'))
+        if mid not in ids:continue
+        if flagged:
+            result.append({'excluded':mid})
+            continue
+        a=node.find('MedlineCitation/Article')
+        if a is None or a.find('ArticleTitle') is None:continue
+        result.append(make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed'))
+    return result
+def europe(q):
+    # Require MED identifiers. Limit text processing to the specified open licenses.
+    def search(term):
+        return fetch(PMC,{'query':'TITLE_ABS:('+term+') AND SRC:MED AND HAS_ABSTRACT:Y AND OPEN_ACCESS:Y','format':'json','pageSize':18,'resultType':'core'})['resultList']['result']
+    rows=search(q)
+    result=[]
+    for x in rows:
+        if x.get('source')!='MED' or x.get('isOpenAccess')!='Y':continue
+        if re.search(r'retract|correction|expression of concern|withdraw',str(x.get('commentCorrectionList') or '')+' '+str(x.get('title','')),re.I):
+            result.append({'excluded':x.get('pmid') or x.get('id')})
+            continue
+        license=(x.get('license') or '').strip().lower()
+        snippet=''
+        if license in ('cc by','cc0','cc by 4.0','cc by 3.0','cc zero'):
+            abstract=clean(x.get('abstractText'),9000)
+            segments=re.split(r'(?<=[.!?])\s+(?=[A-Z])',abstract)
+            # A contiguous, verbatim portion of normalized source text, never an invented conclusion.
+            part=next((p for p in reversed(segments) if 48<=len(p)<=390 and not re.search('registration|copyright|prospero|clinicaltrials.gov|trial number',p,re.I)),'')
+            if part in abstract:snippet=part
+        r=make(x.get('pmid') or x.get('id'),x.get('title'),x.get('pubYear'),x.get('doi'),x.get('journalTitle') or (x.get('journalInfo') or {}).get('journal',{}).get('title'),(x.get('pubTypeList') or {}).get('pubType',[]),'Europe PMC',snippet,license if snippet else '')
+        if r:
+            r['author']=clean(x.get('authorString'),190)
+            result.append(r)
+    return result
+def merge(rows):
+    unique={};seen={}
+    for r in rows:
+        if not r:continue
+        key=seen.get(r['doi'],r['pmid']) if r['doi'] else r['pmid']
+        if key not in unique:
+            unique[key]=r
+            if r['doi']:seen[r['doi']]=key
+        elif unique[key]['pmid']==r['pmid']:
+            # Only merge records referring to the same PMID and bibliographic title.
+            e=unique[key]
+            if re.sub(r'\W','',r['title'].lower())!=re.sub(r'\W','',e['title'].lower()):continue
+            if e['doi'] and r['doi'] and e['doi']!=r['doi']:continue
+            e['providers']=sorted(set(e['providers']+r['providers']))
+            for k in ['license','passage','author','doi','year','journal']:
+                if not e.get(k) and r.get(k):e[k]=r[k]
+    return list(unique.values())
+def live(terms):
+    q=normalize_terms(terms)
+    status={};rows=[]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs={pool.submit(pm,q):'PubMed',pool.submit(europe,q):'Europe PMC'}
+        for j in as_completed(jobs):
+            name=jobs[j]
+            try:
+                items=[r for r in j.result() if r]
+                status[name]='ok' if items else 'empty'
+                rows.extend(items)
+            except Exception:status[name]='unavailable'
+    # Apply warning flags across both feeds before merging.
+    excluded={r['excluded'] for r in rows if 'excluded' in r}
+    records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
+    words={w.lower().rstrip('s') for w in q.split() if len(w)>1}
+    def rank(r):
+        hits=len(words.intersection(w.rstrip('s') for w in re.findall(r'[a-z0-9-]+',r['title'].lower())))
+        weight={'guideline':3,'review':3,'trial':2,'observational':1,'other':0}[r['type']]
+        return hits*2+weight,r['year'],r['pmid']
+    return {'checked':stamp(),'providers':status,'records':sorted(records,key=rank,reverse=True)}

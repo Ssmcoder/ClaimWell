@@ -1,0 +1,406 @@
+[
+  {
+    "id": "vitamin-c",
+    "category": "Nutrition",
+    "art": "orange",
+    "title": "Does vitamin C prevent colds?",
+    "hi": "क्या विटामिन सी जुकाम को रोकता है?",
+    "or": "ଭିଟାମିନ ସି କ’ଣ ଥଣ୍ଡା ରୋକେ?",
+    "aliases": [
+      "Vitamin C prevents colds",
+      "Vitamin C prevents the common cold",
+      "Does vitamin C prevent the common cold",
+      "Taking vitamin C prevents colds"
+    ],
+    "keywords": [
+      "vitamin c",
+      "ascorbic acid",
+      "ascorbate",
+      "विटामिन सी",
+      "ଭିଟାମିନ ସି"
+    ],
+    "proposal": "mixed_or_misleading",
+    "summary": "Regular vitamin C usually doesn’t prevent colds. It may shorten them a little.",
+    "explanation": "For most people, having fewer days of symptoms is different from catching fewer colds. Results in groups exposed to extreme physical stress can differ.",
+    "population": "People taking vitamin C regularly",
+    "outcome": "How often colds occurred and how long they lasted",
+    "lesson": "A shorter illness does not prove prevention.",
+    "query": "vitamin C common cold prevention",
+    "sources": [
+      {
+        "id": "vitamin-c-1",
+        "title": "NIH Office of Dietary Supplements · Vitamin C",
+        "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+      },
+      {
+        "id": "vitamin-c-2",
+        "title": "Cochrane · Vitamin C and colds",
+        "url": "https://www.cochrane.org/evidence/CD000980_vitamin-c-preventing-and-treating-common-cold"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "antibiotics",
+    "category": "Medicines",
+    "art": "pills",
+    "title": "Can antibiotics cure a cold?",
+    "hi": "क्या एंटीबायोटिक जुकाम ठीक कर सकते हैं?",
+    "or": "ଆଣ୍ଟିବାୟୋଟିକ୍ କ’ଣ ଥଣ୍ଡା ଭଲ କରେ?",
+    "aliases": [
+      "Antibiotics cure colds",
+      "Antibiotics cure the common cold",
+      "Can antibiotics cure the common cold",
+      "Antibiotics work against colds",
+      "Antibiotics cure a cold",
+      "Can antibiotics treat colds"
+    ],
+    "keywords": [
+      "antibiotic",
+      "penicillin",
+      "एंटीबायोटिक",
+      "ଆଣ୍ଟିବାୟୋଟିକ"
+    ],
+    "proposal": "debunked",
+    "summary": "Antibiotics do not treat the viruses that cause a common cold.",
+    "explanation": "Some bacterial infections can require antibiotics. Those are a different question. Symptoms alone do not establish the cause here.",
+    "population": "People with an uncomplicated viral cold",
+    "outcome": "Whether antibiotics work against cold viruses",
+    "lesson": "Check which type of infection the claim refers to.",
+    "query": "antibiotics common cold",
+    "sources": [
+      {
+        "id": "antibiotics-1",
+        "title": "CDC · Managing a common cold",
+        "url": "https://www.cdc.gov/common-cold/treatment/"
+      },
+      {
+        "id": "antibiotics-2",
+        "title": "NHS · Antibiotics",
+        "url": "https://www.nhs.uk/medicines/antibiotics/"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "walking",
+    "category": "Everyday health",
+    "art": "shoe",
+    "title": "Is walking good for your heart?",
+    "hi": "क्या पैदल चलना दिल के लिए अच्छा है?",
+    "or": "ଚାଲିବା ହୃଦୟ ପାଇଁ ଭଲ କି?",
+    "aliases": [
+      "Walking is good for your heart",
+      "Walking improves heart health",
+      "Walking is good for heart health",
+      "Regular physical activity reduces heart disease risk",
+      "Does walking help heart health"
+    ],
+    "keywords": [
+      "walk",
+      "exercise",
+      "physical activity",
+      "चलना",
+      "ଚାଲିବା"
+    ],
+    "proposal": "strong_science",
+    "summary": "Regular physical activity, including walking, can benefit heart health.",
+    "explanation": "Health guidance links regular physical activity to lower cardiovascular risk. This broad finding does not promise that a particular step count prevents heart disease.",
+    "population": "Adults who are physically active",
+    "outcome": "Heart health and risk of cardiovascular disease",
+    "lesson": "Look for a real outcome instead of a magic step count.",
+    "query": "walking physical activity cardiovascular health",
+    "sources": [
+      {
+        "id": "walking-1",
+        "title": "WHO · Physical activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+      },
+      {
+        "id": "walking-2",
+        "title": "CDC · Physical activity benefits",
+        "url": "https://www.cdc.gov/physical-activity-basics/benefits/"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "honey",
+    "category": "Family",
+    "art": "honey",
+    "title": "Is honey safe for babies under one?",
+    "hi": "क्या एक साल से छोटे बच्चे के लिए शहद सुरक्षित है?",
+    "or": "ଏକ ବର୍ଷରୁ କମ୍ ଶିଶୁ ପାଇଁ ମହୁ ସୁରକ୍ଷିତ କି?",
+    "aliases": [
+      "Honey is safe for babies under one",
+      "Honey is safe for babies under 12 months",
+      "Babies under one can eat honey"
+    ],
+    "keywords": [
+      "honey",
+      "शहद",
+      "ମହୁ"
+    ],
+    "proposal": "debunked",
+    "summary": "Health agencies warn against giving honey to babies younger than 12 months.",
+    "explanation": "Honey can contain spores linked to infant botulism. Guidance for older children cannot be applied to infants.",
+    "population": "Infants younger than 12 months",
+    "outcome": "Risk of infant botulism",
+    "lesson": "An age limit can completely change a claim.",
+    "query": "honey infant botulism",
+    "sources": [
+      {
+        "id": "honey-1",
+        "title": "NHS · Foods to avoid for babies",
+        "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+      },
+      {
+        "id": "honey-2",
+        "title": "CDC · Preventing botulism",
+        "url": "https://www.cdc.gov/botulism/prevention/index.html"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "turmeric",
+    "category": "Nutrition",
+    "art": "leaf",
+    "title": "Can turmeric cure cancer?",
+    "hi": "क्या हल्दी कैंसर ठीक करती है?",
+    "or": "ହଳଦୀ କ’ଣ କର୍କଟ ରୋଗ ଭଲ କରେ?",
+    "aliases": [
+      "Turmeric cures cancer",
+      "Turmeric milk cures cancer",
+      "Does turmeric cure cancer",
+      "Curcumin cures cancer"
+    ],
+    "keywords": [
+      "turmeric",
+      "curcumin",
+      "haldi",
+      "हल्दी",
+      "ହଳଦୀ"
+    ],
+    "proposal": "unproven",
+    "summary": "Current human evidence does not establish turmeric as a cancer cure.",
+    "explanation": "Findings about curcumin in laboratories do not establish that turmeric in food treats cancer. Substituting a remedy for oncology care can cause harm.",
+    "population": "Laboratory studies and limited studies in people",
+    "outcome": "Treatment outcomes in humans",
+    "lesson": "Compare the actual preparation and check whether a study involved people.",
+    "query": "curcumin turmeric cancer trials",
+    "sources": [
+      {
+        "id": "turmeric-1",
+        "title": "Cancer Research UK · Turmeric",
+        "url": "https://www.cancerresearchuk.org/about-cancer/treatment/complementary-alternative-therapies/individual-therapies/turmeric"
+      },
+      {
+        "id": "turmeric-2",
+        "title": "National Cancer Institute · Curcumin",
+        "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/curcumin-pdq"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "handwashing",
+    "category": "Everyday health",
+    "art": "water",
+    "title": "Does handwashing reduce infections?",
+    "hi": "क्या हाथ धोने से संक्रमण कम होता है?",
+    "or": "ହାତ ଧୋଇବା ସଂକ୍ରମଣ କମାଏ କି?",
+    "aliases": [
+      "Handwashing reduces infections",
+      "Washing hands with soap helps prevent infections",
+      "Does handwashing help prevent infections"
+    ],
+    "keywords": [
+      "handwash",
+      "hand wash",
+      "washing hands",
+      "हाथ धो",
+      "ହାତ ଧୋ"
+    ],
+    "proposal": "strong_science",
+    "summary": "Hand hygiene helps reduce the spread of some common infections.",
+    "explanation": "Community guidance focuses on illnesses such as diarrhoeal disease and acute respiratory infections. Reducing risk does not eliminate it.",
+    "population": "People in community settings",
+    "outcome": "Spread of diarrhoeal and respiratory illnesses",
+    "lesson": "A lower risk still leaves room for some infections.",
+    "query": "hand hygiene infection prevention community",
+    "sources": [
+      {
+        "id": "handwashing-1",
+        "title": "WHO · Community hand hygiene",
+        "url": "https://www.who.int/publications/i/item/9789240116559"
+      },
+      {
+        "id": "handwashing-2",
+        "title": "CDC · Global hygiene",
+        "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-global-hygiene.html"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "sleep",
+    "category": "Everyday health",
+    "art": "moon",
+    "title": "Do adults need at least seven hours of sleep?",
+    "hi": "क्या वयस्कों को कम से कम सात घंटे सोना चाहिए?",
+    "or": "ବୟସ୍କଙ୍କ ପାଇଁ ଅତି କମରେ ସାତ ଘଣ୍ଟା ନିଦ ଦରକାର କି?",
+    "aliases": [
+      "Adults need at least seven hours of sleep",
+      "Adults need 7 hours of sleep"
+    ],
+    "keywords": [
+      "sleep",
+      "नींद",
+      "ନିଦ"
+    ],
+    "proposal": "strong_science",
+    "summary": "Most adults are advised to get at least seven hours of sleep.",
+    "explanation": "Recommended ranges vary with age. Sleep quality also matters. A general recommendation cannot explain an individual’s symptoms.",
+    "population": "Adults, with age-specific ranges",
+    "outcome": "Usual sleep duration",
+    "lesson": "Check the age group behind a number.",
+    "query": "adult sleep duration health",
+    "sources": [
+      {
+        "id": "sleep-1",
+        "title": "NHLBI · How much sleep?",
+        "url": "https://www.nhlbi.nih.gov/health/sleep/how-much-sleep"
+      },
+      {
+        "id": "sleep-2",
+        "title": "CDC · About sleep",
+        "url": "https://www.cdc.gov/sleep/about/"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "detox",
+    "category": "Nutrition",
+    "art": "leaf",
+    "title": "Do detox diets remove toxins?",
+    "hi": "क्या डिटॉक्स डाइट विषाक्त पदार्थ निकालती है?",
+    "or": "ଡିଟକ୍ସ ଖାଦ୍ୟ ବିଷାକ୍ତ ପଦାର୍ଥ ବାହାର କରେ କି?",
+    "aliases": [
+      "Detox diets remove toxins",
+      "Detox teas remove toxins",
+      "Detox tea removes toxins"
+    ],
+    "keywords": [
+      "detox",
+      "cleanse",
+      "डिटॉक्स",
+      "ଡିଟକ୍ସ"
+    ],
+    "proposal": "unproven",
+    "summary": "Research has not established that commercial detox diets remove toxins.",
+    "explanation": "The term “toxins” is often left undefined. A short-term change in body weight does not show that a particular substance was removed.",
+    "population": "People trying commercial detox programs",
+    "outcome": "Measured removal of specific substances",
+    "lesson": "Ask which substance was measured and how.",
+    "query": "detox diets toxin elimination",
+    "sources": [
+      {
+        "id": "detox-1",
+        "title": "NCCIH · Detoxes and cleanses",
+        "url": "https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "hydration",
+    "category": "Nutrition",
+    "art": "water",
+    "title": "Do tea and coffee count toward hydration?",
+    "hi": "क्या चाय और कॉफी से भी तरल मिलता है?",
+    "or": "ଚା ଓ କଫି ମଧ୍ୟ ତରଳ ଆବଶ୍ୟକତା ପୂରଣ କରେ କି?",
+    "aliases": [
+      "Tea and coffee count towards hydration",
+      "Coffee counts toward fluid intake",
+      "Tea and coffee count towards fluid intake"
+    ],
+    "keywords": [
+      "coffee",
+      "hydration",
+      "fluid intake",
+      "कॉफी",
+      "କଫି"
+    ],
+    "proposal": "strong_science",
+    "summary": "Tea and coffee can contribute to daily fluid intake.",
+    "explanation": "A drink can contain caffeine and still contribute fluid. This does not establish that unlimited caffeine is safe.",
+    "population": "People consuming everyday beverages",
+    "outcome": "Contribution to daily fluid intake",
+    "lesson": "Separate the effect of an ingredient from the effect of the whole drink.",
+    "query": "caffeinated beverages fluid balance",
+    "sources": [
+      {
+        "id": "hydration-1",
+        "title": "NHS · Water and drinks",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      },
+      {
+        "id": "hydration-2",
+        "title": "Mayo Clinic · Caffeinated drinks",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/caffeinated-drinks/faq-20057965"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  },
+  {
+    "id": "sun",
+    "category": "Everyday health",
+    "art": "sun",
+    "title": "Can you get sunburn on a cloudy day?",
+    "hi": "क्या बादल होने पर भी सनबर्न हो सकता है?",
+    "or": "ମେଘୁଆ ଦିନରେ ମଧ୍ୟ ଚର୍ମ ପୋଡ଼ିପାରେ କି?",
+    "aliases": [
+      "You can get sunburn on a cloudy day",
+      "You can get sunburn on cloudy days"
+    ],
+    "keywords": [
+      "sunburn",
+      "cloudy day",
+      "ultraviolet",
+      "धूप",
+      "ଖରା"
+    ],
+    "proposal": "strong_science",
+    "summary": "Ultraviolet radiation can reach your skin through clouds.",
+    "explanation": "Cloud cover changes exposure, but a grey sky alone cannot rule out sunburn.",
+    "population": "People spending time outdoors",
+    "outcome": "UV exposure under cloud cover",
+    "lesson": "Do not use visible brightness as a measure of UV.",
+    "query": "ultraviolet radiation cloud cover exposure",
+    "sources": [
+      {
+        "id": "sun-1",
+        "title": "WHO · Ultraviolet radiation",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation"
+      },
+      {
+        "id": "sun-2",
+        "title": "WHO · UV exposure and outdoor work",
+        "url": "https://cdn.who.int/media/docs/default-source/radiation/protecting-workers-from-ultraviolet-radiation.pdf#page=59"
+      }
+    ],
+    "checked": "2026-12-29",
+    "version": 1
+  }
+]

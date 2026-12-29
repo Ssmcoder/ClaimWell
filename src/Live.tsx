@@ -1,0 +1,124 @@
+import {useRef,useState,useEffect} from 'react'
+import {Globe2,Search,ArrowUpRight,LoaderCircle,BookOpen,Sparkles,ChevronDown} from 'lucide-react'
+import {external,keywords,catalog} from './checker'
+import {useLanguage} from './i18n'
+import {compute} from './Media'
+import type {Entry} from './shared'
+
+type RecordType='review'|'guideline'|'trial'|'observational'|'other'
+type Paper={title:string,pmid:string,url:string,doi:string,journal:string,year:string,passage:string,author:string,license:string,providers:string[],type:RecordType}
+type Packet={records:Paper[],checked:string,providers:Record<string,string>}
+type Comparison={id:string,relation:'same'|'opposite'|'unclear',relevance:number}
+const newTab={target:'_blank',rel:'noopener noreferrer'}
+const stems=(s:string)=>s.toLowerCase().match(/[a-z]{3,}/g)?.map(w=>w.replace(/(ing|ed|s)$/,''))||[]
+export function compare(p:Paper,claim:string,similarity:number,scores:number[]):Comparison{
+ const text=stems(p.title+' '+p.passage)
+ const words=[...new Set(stems(keywords(claim)))]
+ const overlap=words.filter(w=>text.includes(w)).length
+ const eligible=words.length>=2&&overlap/words.length>=.75&&similarity>=.44&&!/\d|always|everyone|never|guarantee|completely|instantly|cures?\b/i.test(claim)
+ const [against,forIt]=scores
+ return {id:p.pmid,relevance:similarity,relation:eligible&&forIt>=.86?'same':eligible&&against>=.86?'opposite':'unclear'}
+}
+export function Live({claim='',note,risk='low'}:{claim?:string,note?:Entry,risk?:string}){
+ const {tr,l,date,w}=useLanguage()
+ const [q,edit]=useState(()=>note?.query||keywords(claim)),[packet,show]=useState<Packet>(),[busy,work]=useState(''),[err,fail]=useState(''),[comparisons,set]=useState<Comparison[]>([]),[count,more]=useState(4),[filter,choose]=useState('all'),[recent,sort]=useState(false)
+ const current=useRef(new AbortController())
+ const stop=()=>{current.current.abort();work('')}
+ useEffect(()=>()=>current.current.abort(),[])
+ const papers=packet?.records||[]
+ const original=note?catalog.find(x=>x.id===note.id)?.aliases[0]||note.title:claim
+ const records=papers.filter(p=>p.passage&&p.passage.length>=48)
+ const canRead=original.length>=8&&original.length<=360&&/^[\x20-\x7e’“”]+$/.test(original)
+ const recordTypes={
+  all:tr('All study types','सभी अध्ययन','ସବୁ ଅଧ୍ୟୟନ'),
+  review:tr('Systematic review or meta-analysis','व्यवस्थित समीक्षा या मेटा-विश्लेषण','ବ୍ୟବସ୍ଥିତ ସମୀକ୍ଷା ବା ମେଟା ବିଶ୍ଳେଷଣ'),
+  guideline:tr('Guideline','दिशानिर्देश','ନିର୍ଦ୍ଦେଶାବଳୀ'),
+  trial:tr('Randomized trial','यादृच्छिक परीक्षण','ଯାଦୃଚ୍ଛିକ ପରୀକ୍ଷଣ'),
+  observational:tr('Observational study','अवलोकन अध्ययन','ପର୍ଯ୍ୟବେକ୍ଷଣ ଅଧ୍ୟୟନ'),
+  other:tr('Other publication','अन्य प्रकाशन','ଅନ୍ୟ ପ୍ରକାଶନ')
+ }
+ const reasons={
+  review:tr('Combines multiple studies. Check differences in the groups and how consistently results agree.','कई अध्ययनों का सार। समूहों के अंतर और नतीजों की समानता जाँचें।','ଅନେକ ଅଧ୍ୟୟନର ସାର। ଗୋଷ୍ଠୀର ତଫାତ ଓ ଫଳର ମେଳ ଦେଖନ୍ତୁ।'),
+  guideline:tr('Check who issued this guidance, when it was updated and who it applies to.','जारीकर्ता, तारीख और लक्षित समूह जाँचें।','ପ୍ରକାଶକ, ତାରିଖ ଓ ଲକ୍ଷ୍ୟ ଗୋଷ୍ଠୀ ଦେଖନ୍ତୁ।'),
+  trial:tr('Compare both groups, the amount tested, follow-up time and side effects.','दोनों समूह, मात्रा, अवधि और दुष्प्रभाव देखें।','ଉଭୟ ଗୋଷ୍ଠୀ, ମାତ୍ରା, ଅବଧି ଓ ପାର୍ଶ୍ୱପ୍ରଭାବ ଦେଖନ୍ତୁ।'),
+  observational:tr('A link may reflect other differences between groups. It cannot establish cause on its own.','समूहों के अन्य अंतर भी असर डाल सकते हैं। सिर्फ़ संबंध से कारण तय नहीं होता।','ଗୋଷ୍ଠୀର ଅନ୍ୟ ତଫାତର ପ୍ରଭାବ ଥାଇପାରେ। କେବଳ ସମ୍ପର୍କରୁ କାରଣ ଜଣାଯାଏ ନାହିଁ।'),
+  other:tr('Check the design in the original. Lab results and study plans cannot establish a benefit in humans.','मूल अध्ययन देखें। प्रयोगशाला और अध्ययन योजना से लोगों में लाभ सिद्ध नहीं होता।','ମୂଳ ଅଧ୍ୟୟନ ଦେଖନ୍ତୁ। ପରୀକ୍ଷାଗାର ଓ ଯୋଜନାରୁ ମଣିଷଙ୍କ ଲାଭ ପ୍ରମାଣିତ ହୁଏ ନାହିଁ।')
+ }
+ function reset(){show(undefined);set([]);fail('');more(4);choose('all');sort(false)}
+ async function run(){
+  stop();reset()
+  const ctrl=current.current=new AbortController()
+  work('search')
+  try{const data=await external({terms:q.trim()},ctrl.signal)
+    if(!Array.isArray(data?.records)||!data.providers)throw Error()
+    if(!ctrl.signal.aborted)show(data)
+  }catch(e:any){if(!ctrl.signal.aborted)fail(e.message||'offline')}
+  finally{if(!ctrl.signal.aborted)work('')}
+ }
+ async function analyze(){
+   stop();fail('');set([]);sort(false);choose('all');more(6)
+   const ctrl=current.current=new AbortController()
+   try{
+     work('rank')
+     const response=await compute({texts:[original,...records.map(r=>r.title+'. '+r.passage)],limit:6},ctrl.signal)
+     const matches=response.matches as {i:number,score:number}[]
+     if(ctrl.signal.aborted)return
+     work('read')
+     const {scores}=await compute({pairs:matches.map(m=>({claim:original,text:records[m.i].passage}))},ctrl.signal)
+     if(!ctrl.signal.aborted)set(matches.map((m,i)=>compare(records[m.i],original,m.score,scores[i])))
+   }catch{if(!ctrl.signal.aborted)fail('model')}
+   finally{if(!ctrl.signal.aborted)work('')}
+ }
+ const shown=papers.filter(p=>filter==='all'||p.type===filter)
+ const score=(p:Paper)=>comparisons.find(c=>c.id===p.pmid)?.relevance??-2
+ if(recent)shown.sort((a,b)=>Number(b.year)-Number(a.year))
+ else if(comparisons.length)shown.sort((a,b)=>score(b)-score(a))
+ const reviews=papers.filter(p=>p.type==='review'||p.type==='guideline').length
+ const match=comparisons.filter(x=>x.relation==='same').length,against=comparisons.filter(x=>x.relation==='opposite').length
+ const relation={same:tr('Possibly consistent','संभवतः सहमत','ସମ୍ଭବତଃ ସହମତ'),opposite:tr('Possible contradiction','संभवतः विरोध','ସମ୍ଭାବ୍ୟ ବିରୋଧ'),unclear:tr('Unclear or indirect','अस्पष्ट या अप्रत्यक्ष','ଅସ୍ପଷ୍ଟ ବା ପରୋକ୍ଷ')}
+ const errText=err==='model'?tr('Local model could not run. You can still read every paper.','स्थानीय मॉडल नहीं चला। सभी शोध फिर भी पढ़ सकते हैं।','ସ୍ଥାନୀୟ ମଡେଲ ଚାଲିଲା ନାହିଁ। ସବୁ ଗବେଷଣା ପଢ଼ିପାରିବେ।'):err==='invalid'?tr('Use up to 12 general English keywords. Remove personal words, punctuation and search operators.','12 तक सामान्य अंग्रेज़ी शब्द दें। निजी जानकारी, विराम चिह्न और खोज ऑपरेटर हटाएँ।','୧୨ଟି ପର୍ଯ୍ୟନ୍ତ ସାଧାରଣ ଇଂରାଜୀ ଶବ୍ଦ ଦିଅନ୍ତୁ। ନିଜ ତଥ୍ୟ, ବିରାମ ଚିହ୍ନ ଓ ସର୍ଚ୍ଚ ଅପରେଟର ହଟାନ୍ତୁ।'):err==='limit'?tr('Search limit reached. Try again in a minute.','एक मिनट बाद फिर कोशिश करें।','ଏକ ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'):tr('Search unavailable. Try again later.','खोज उपलब्ध नहीं। बाद में प्रयास करें।','ଖୋଜା ଉପଲବ୍ଧ ନାହିଁ। ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।')
+ return <section className="research live">
+ <h3><Globe2/>{tr('Live medical research','नया चिकित्सा शोध','ସଦ୍ୟ ଡାକ୍ତରୀ ଗବେଷଣା')}</h3>
+ <p>{tr('Check the English keywords and remove names. Search sends only these terms to PubMed and Europe PMC through ClaimWell.','अंग्रेज़ी शब्द जाँचें और नाम हटाएँ। खोजने पर केवल ये शब्द ClaimWell द्वारा PubMed और Europe PMC को भेजे जाते हैं।','ଇଂରାଜୀ ଶବ୍ଦ ଦେଖି ନାମ ହଟାନ୍ତୁ। ଖୋଜିଲେ କେବଳ ଏହି ଶବ୍ଦ ClaimWell ମାଧ୍ୟମରେ PubMed ଓ Europe PMC କୁ ଯାଏ।')}</p>
+ <form className="row" onSubmit={e=>{e.preventDefault();if(!busy&&q.trim())run()}}>
+ <input className="terms" aria-label={tr('Research keywords','खोज शब्द','ଖୋଜା ଶବ୍ଦ')} placeholder={tr('e.g. ginger nausea','जैसे ginger nausea','ଯେପରି ginger nausea')} value={q} autoComplete="off" spellCheck="false" maxLength={90} onChange={e=>{reset();edit(e.target.value)}} disabled={!!busy}/>
+ {busy?<button key="stop" type="button" onClick={stop}><LoaderCircle className="spin"/>{w('Cancel')}</button>:<button key="submit" type="submit" disabled={q.trim().length<2} className="primary"><Search/>{tr('Search studies','शोध खोजें','ଗବେଷଣା ଖୋଜନ୍ତୁ')}</button>}
+ </form>
+ {busy&&<p role="status">{busy==='search'?tr('Checking publication records…','प्रकाशन जाँच रहे हैं…','ପ୍ରକାଶନ ଯାଞ୍ଚ ହେଉଛି…'):busy==='rank'?'MiniLM · '+tr('Finding relevant passages…','अंश खोज रहे हैं…','ଅଂଶ ଖୋଜାଯାଉଛି…'):'DeBERTa · '+tr('Comparing passages…','अंशों की तुलना…','ଅଂଶ ତୁଳନା ହେଉଛି…')}</p>}
+ {err&&<p role="alert" className="error">{errText}</p>}
+ {packet&&<>
+ <div className="provider" role="status">{Object.entries(packet.providers).map(([provider,state])=><span key={provider} className={state==='ok'?'ok':'gap'}>{provider} · {state==='ok'?tr('Connected','जुड़ा','ସଂଯୁକ୍ତ'):state==='empty'?tr('No records','कुछ नहीं मिला','କିଛି ମିଳିଲା ନାହିଁ'):tr('Unavailable','अनुपलब्ध','ଅନୁପଲବ୍ଧ')}</span>)}<small>{date(packet.checked)}</small></div>
+ {!papers.length?<p>{tr('No usable records returned. Try fewer terms. A failed search cannot disprove a claim.','उपयोगी शोध नहीं मिला। कम शब्द आज़माएँ। विफल खोज से दावा गलत सिद्ध नहीं होता।','ଉପଯୋଗୀ ଗବେଷଣା ମିଳିଲା ନାହିଁ। କମ୍ ଶବ୍ଦ ଦିଅନ୍ତୁ। ବିଫଳ ଖୋଜାରୁ ଦାବି ଭୁଲ ପ୍ରମାଣ ହୁଏ ନାହିଁ।')}</p>:<>
+ <div className="digest">
+ <h4>{papers.length} {tr('unique records','अलग प्रकाशन','ଭିନ୍ନ ପ୍ରକାଶନ')} · {reviews} {tr('reviews or guidelines','समीक्षाएँ या दिशानिर्देश','ସମୀକ୍ଷା ବା ନିର୍ଦ୍ଦେଶାବଳୀ')}</h4>
+ <p>{tr('Study counts cannot settle a claim. Check the population and outcome, read the whole paper and check for updates on PubMed.','सिर्फ़ संख्या से निष्कर्ष न निकालें। समूह और परिणाम जाँचें, पूरा शोध पढ़ें और PubMed पर नए सुधार देखें।','କେବଳ ସଂଖ୍ୟାରୁ ନିଷ୍କର୍ଷ ନିଅନ୍ତୁ ନାହିଁ। ଗୋଷ୍ଠୀ ଓ ଫଳ ଦେଖନ୍ତୁ, ପୂରା ଗବେଷଣା ପଢ଼ନ୍ତୁ ଓ PubMed ରେ ସଂଶୋଧନ ଦେଖନ୍ତୁ।')}</p>
+ {claim&&canRead&&records.length>0&&risk==='low'&&!comparisons.length&&<>
+ <button className="soft" disabled={!!busy} onClick={analyze}><Sparkles/>{tr('Compare passages with AI','एआई से अंश मिलाएँ','ଏଆଇ ସହ ଅଂଶ ମିଳାନ୍ତୁ')}</button>
+ <small>MiniLM + DeBERTa · {tr('On device, English only, up to 6 open extracts. First use downloads about 135 MB.','इसी डिवाइस पर 6 तक खुले अंग्रेज़ी अंश। पहली बार लगभग 135 MB डाउनलोड।','ଏହି ଯନ୍ତ୍ରରେ ୬ଟି ଯାଏଁ ଖୋଲା ଇଂରାଜୀ ଅଂଶ। ପ୍ରଥମ ଥର ପ୍ରାୟ ୧୩୫ MB ଡାଉନଲୋଡ୍।')}</small></>}
+ {claim&&(!canRead||risk!=='low'||!records.length)&&<small>{tr('AI comparison requires a short, general English statement and reusable abstract text. Higher-risk claims are held for professional review.','एआई के लिए छोटा सामान्य अंग्रेज़ी कथन और उपयोग योग्य सार चाहिए। जोखिम भरे दावों पर विशेषज्ञ समीक्षा ज़रूरी है।','ଏଆଇ ପାଇଁ ଛୋଟ ସାଧାରଣ ଇଂରାଜୀ ବାକ୍ୟ ଓ ବ୍ୟବହାରଯୋଗ୍ୟ ସାର ଦରକାର। ବିପଦପୂର୍ଣ୍ଣ ଦାବି ପାଇଁ ବିଶେଷଜ୍ଞ ସମୀକ୍ଷା ଦରକାର।')}</small>}
+ {!!comparisons.length&&<div className="comparison" role="status">
+ <strong>{tr('AI reading of selected passages','चुने अंशों की एआई तुलना','ବଛା ଅଂଶର ଏଆଇ ତୁଳନା')}</strong>
+ <p lang="en">“{original}”</p>
+ {relation.same} · {match}<br/>{relation.opposite} · {against}<br/>{relation.unclear} · {comparisons.length-match-against}
+ <small>{tr('These labels compare wording. One sentence can omit limits, harms or the comparator. No clinical verdict follows.','ये संकेत शब्दों की तुलना करते हैं। एक वाक्य में सीमाएँ, नुकसान या तुलना छूट सकती है। चिकित्सकीय निष्कर्ष नहीं निकाला जा सकता।','ଏହା ଶବ୍ଦର ତୁଳନା। ଗୋଟିଏ ବାକ୍ୟରେ ସୀମା, କ୍ଷତି ବା ତୁଳନା ଛାଡ଼ି ହୋଇପାରେ। ଡାକ୍ତରୀ ନିଷ୍କର୍ଷ ହୁଏ ନାହିଁ।')}</small></div>}
+ </div>
+ <div className="between filters"><select aria-label={recordTypes.all} value={filter} onChange={e=>{choose(e.target.value);more(4)}}>{Object.entries(recordTypes).filter(([k])=>k==='all'||papers.some(p=>p.type===k)).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+ <button aria-pressed={recent} onClick={()=>sort(!recent)}>{tr('Newest first','नवीनतम पहले','ନୂଆ ଆଗେ')}<ChevronDown/></button></div>
+ {shown.slice(0,count).map(p=>{
+ const ai=comparisons.find(c=>c.id===p.pmid)
+ const detail=<><a className="studyTitle" lang="en" href={p.url} {...newTab}>{p.title}<ArrowUpRight/></a>
+ <small>{p.journal} · {p.providers.join(' + ')}</small>
+ {p.passage&&<><blockquote lang="en">{p.passage}</blockquote><small>{p.author} · <a href={'https://europepmc.org/article/MED/'+p.pmid} {...newTab}>Europe PMC</a> · {p.license.toUpperCase()}</small></>}</>
+ return <article key={p.pmid} className="record">
+ <div className="between"><b>{p.year} · {recordTypes[p.type]}</b>{ai&&<span className="pill">{relation[ai.relation]}</span>}</div>
+ {l==='en'?detail:<details><summary>{tr('Original publication','मूल अंग्रेज़ी प्रकाशन देखें','ମୂଳ ଇଂରାଜୀ ପ୍ରକାଶନ ଦେଖନ୍ତୁ')}</summary>{detail}</details>}
+ <p>{reasons[p.type]}</p>
+ <div className="row ids"><a href={p.url} {...newTab}>PMID {p.pmid}<ArrowUpRight/></a>{p.doi&&<a {...newTab} href={'https://doi.org/'+p.doi}>DOI {p.doi}<ArrowUpRight/></a>}</div>
+ </article>})}
+ {count<shown.length&&<button className="soft" onClick={()=>more(count+5)}>{tr('Show more studies','और शोध देखें','ଆଉ ଗବେଷଣା ଦେଖନ୍ତୁ')} ({shown.length-count})</button>}
+ </>}
+ <details><summary><BookOpen/>{tr('Check other sources','अन्य स्रोत जाँचें','ଅନ୍ୟ ସୂତ୍ର ଦେଖନ୍ତୁ')}</summary><p>{tr('Trial listings describe research plans. Medicine labels explain approved uses and warnings. Each link sends the same search terms to its publisher.','परीक्षण सूची में शोध योजना है। दवा लेबल में स्वीकृत उपयोग और चेतावनी हैं। लिंक खोलने पर वही शब्द साइट को जाते हैं।','ପରୀକ୍ଷଣ ତାଲିକାରେ ଯୋଜନା ଅଛି। ଔଷଧ ଲେବେଲରେ ଅନୁମୋଦିତ ବ୍ୟବହାର ଓ ଚେତାବନୀ ଅଛି। ଲିଙ୍କ୍ ଖୋଲିଲେ ସେହି ଶବ୍ଦ ସାଇଟ୍‌କୁ ଯାଏ।')}</p>
+ <div className="row ids">{[['ClinicalTrials.gov','https://clinicaltrials.gov/search?term='],['DailyMed','https://dailymed.nlm.nih.gov/dailymed/search.cfm?query='],['Cochrane','https://www.cochrane.org/search/site/'],['PubMed','https://pubmed.ncbi.nlm.nih.gov/?term=']].map(([name,url])=><a key={name} {...newTab} href={url+encodeURIComponent(q.trim())}>{name}<ArrowUpRight/></a>)}</div></details>
+ </>}
+ </section>
+}

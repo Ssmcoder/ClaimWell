@@ -1,0 +1,442 @@
+{
+  "The share expired. Please paste the text.": [
+    "समय समाप्त। पाठ पेस्ट करें।",
+    "ସମୟ ସରିଲା। ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Check the shared material and remove any personal details before continuing.": [
+    "आगे बढ़ने से पहले निजी जानकारी हटाएँ।",
+    "ଆଗକୁ ଯିବା ପୂର୍ବରୁ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ହଟାନ୍ତୁ।"
+  ],
+  "Session expired and cleared.": [
+    "सत्र समाप्त और साफ़ हो गया।",
+    "ସତ୍ର ସରିଲା ଓ ତଥ୍ୟ ହଟିଲା।"
+  ],
+  "Private check cleared.": [
+    "निजी जाँच हट गई।",
+    "ବ୍ୟକ୍ତିଗତ ଯାଞ୍ଚ ହଟିଲା।"
+  ],
+  "Screen cleared. Server unavailable. Private checks expire after 30 minutes.": [
+    "स्क्रीन साफ़ हुई। निजी जाँच 30 मिनट में मिटेगी।",
+    "ପରଦା ସଫା ହେଲା। ୩୦ ମିନିଟରେ ଯାଞ୍ଚ ହଟିବ।"
+  ],
+  "Public topic saved on this device.": [
+    "इस डिवाइस पर विषय सहेजा गया।",
+    "ଏହି ଯନ୍ତ୍ରରେ ବିଷୟ ସଞ୍ଚିତ ହେଲା।"
+  ],
+  "Bookmark removed.": [
+    "बुकमार्क हटा।",
+    "ବୁକମାର୍କ ହଟିଲା।"
+  ],
+  "Your browser blocked local storage.": [
+    "ब्राउज़र ने सहेजने की अनुमति नहीं दी।",
+    "ବ୍ରାଉଜର ସଞ୍ଚୟ ଅନୁମତି ଦେଲା ନାହିଁ।"
+  ],
+  "Could not complete this step.": [
+    "यह चरण पूरा नहीं हुआ।",
+    "ଏହି ପଦକ୍ଷେପ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନାହିଁ।"
+  ],
+  "Enter a health statement to check.": [
+    "जाँच के लिए स्वास्थ्य दावा लिखें।",
+    "ଯାଞ୍ଚ ପାଇଁ ସ୍ୱାସ୍ଥ୍ୟ ଦାବି ଲେଖନ୍ତୁ।"
+  ],
+  "Finding statements…": [
+    "कथन खोज रहे हैं…",
+    "ବାକ୍ୟ ଖୋଜା ଚାଲିଛି…"
+  ],
+  "Please add a full statement.": [
+    "पूरा कथन लिखें।",
+    "ପୂରା ବାକ୍ୟ ଲେଖନ୍ତୁ।"
+  ],
+  "Checking the wording and sources…": [
+    "कथन और स्रोत जाँच रहे हैं…",
+    "ବାକ୍ୟ ଓ ସୂତ୍ର ଯାଞ୍ଚ ଚାଲିଛି…"
+  ],
+  "Select up to five at a time. Deselect a statement or use a new batch.": [
+    "एक बार में पाँच कथन तक चुनें।",
+    "ଥରକେ ପାଞ୍ଚଟି ପର୍ଯ୍ୟନ୍ତ ବାକ୍ୟ ବାଛନ୍ତୁ।"
+  ],
+  "Put the cursor inside the statement before splitting.": [
+    "बाँटने से पहले कथन के बीच कर्सर रखें।",
+    "ବାଣ୍ଟିବା ପୂର୍ବରୁ ବାକ୍ୟ ମଝିରେ କର୍ସର ରଖନ୍ତୁ।"
+  ],
+  "Skip to main content": [
+    "मुख्य सामग्री पर जाएँ",
+    "ମୁଖ୍ୟ ବିଷୟକୁ ଯାଆନ୍ତୁ"
+  ],
+  "Language": [
+    "भाषा",
+    "ଭାଷା"
+  ],
+  "Display and location": [
+    "दिखावट और स्थान",
+    "ପ୍ରଦର୍ଶନ ଓ ସ୍ଥାନ"
+  ],
+  "Get help": [
+    "मदद लें",
+    "ସାହାଯ୍ୟ"
+  ],
+  "HEALTH CLAIM CHECKER": [
+    "स्वास्थ्य तथ्य जाँच",
+    "ସ୍ୱାସ୍ଥ୍ୟ ତଥ୍ୟ ଯାଞ୍ଚ"
+  ],
+  "Public health article": [
+    "सार्वजनिक स्वास्थ्य लेख",
+    "ସାର୍ବଜନୀନ ସ୍ୱାସ୍ଥ୍ୟ ଲେଖା"
+  ],
+  "Article address": [
+    "लेख का पता",
+    "ଲେଖାର ଠିକଣା"
+  ],
+  "Reading article…": [
+    "लेख पढ़ रहे हैं…",
+    "ଲେଖା ପଢ଼ାଯାଉଛି…"
+  ],
+  "Read article": [
+    "लेख पढ़ें",
+    "ଲେଖା ପଢ଼ନ୍ତୁ"
+  ],
+  "Supported sites and privacy": [
+    "समर्थित साइटें और गोपनीयता",
+    "ସମର୍ଥିତ ସାଇଟ୍ ଓ ଗୋପନୀୟତା"
+  ],
+  "Fetching contacts the publisher. Paste a passage instead for other sites, social media and private or signed links. Supported hosts include": [
+    "लेख पढ़ने पर साइट से संपर्क होगा। निजी या अन्य लिंक के लिए अंश पेस्ट करें। उपलब्ध साइटें",
+    "ଲେଖା ପଢ଼ିଲେ ସାଇଟ୍ ସହ ଯୋଗାଯୋଗ ହେବ। ବ୍ୟକ୍ତିଗତ ବା ଅନ୍ୟ ଲିଙ୍କ୍ ପାଇଁ ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ। ଉପଲବ୍ଧ ସାଇଟ୍"
+  ],
+  "Health claim": [
+    "स्वास्थ्य दावा",
+    "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି"
+  ],
+  "Or paste a passage from the article…": [
+    "या लेख का अंश पेस्ट करें…",
+    "ବା ଲେଖାର ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ…"
+  ],
+  "Check the extracted text or paste a transcript…": [
+    "निकाला गया पाठ जाँचें या प्रतिलिपि पेस्ट करें…",
+    "ବାହାର କରାଯାଇଥିବା ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ ବା ପ୍ରତିଲିପି ପେଷ୍ଟ କରନ୍ତୁ…"
+  ],
+  "Clear text": [
+    "पाठ हटाएँ",
+    "ଲେଖା ହଟାନ୍ତୁ"
+  ],
+  "Please use a shorter passage.": [
+    "छोटा अंश डालें।",
+    "ଛୋଟ ଅଂଶ ଦିଅନ୍ତୁ।"
+  ],
+  "Paste with Ctrl+V or press and hold the text area.": [
+    "Ctrl+V से पेस्ट करें या बॉक्स को दबाए रखें।",
+    "Ctrl+V ଦ୍ୱାରା ପେଷ୍ଟ କରନ୍ତୁ ବା ବାକ୍ସ ଚାପି ରଖନ୍ତୁ।"
+  ],
+  "Paste": [
+    "पेस्ट करें",
+    "ପେଷ୍ଟ କରନ୍ତୁ"
+  ],
+  "Some identifiers were removed. Check for any remaining personal details.": [
+    "कुछ पहचान हटाई गई। बची हुई निजी जानकारी जाँचें।",
+    "କିଛି ପରିଚୟ ହଟିଲା। ଆଉ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଅଛି କି ଦେଖନ୍ତୁ।"
+  ],
+  "Cancel": [
+    "रद्द करें",
+    "ବାତିଲ"
+  ],
+  "Free to use": [
+    "निःशुल्क",
+    "ନିଃଶୁଳ୍କ"
+  ],
+  "No sign-up": [
+    "खाता ज़रूरी नहीं",
+    "ଖାତା ଦରକାର ନାହିଁ"
+  ],
+  "No ads": [
+    "विज्ञापन नहीं",
+    "ବିଜ୍ଞାପନ ନାହିଁ"
+  ],
+  "Edit statements": [
+    "कथन बदलें",
+    "ବାକ୍ୟ ବଦଳାନ୍ତୁ"
+  ],
+  "Back to message": [
+    "संदेश पर लौटें",
+    "ସନ୍ଦେଶକୁ ଫେରନ୍ତୁ"
+  ],
+  "Delete check": [
+    "जाँच हटाएँ",
+    "ଯାଞ୍ଚ ହଟାନ୍ତୁ"
+  ],
+  "Check results": [
+    "जाँच के परिणाम",
+    "ଯାଞ୍ଚ ଫଳ"
+  ],
+  "Selected": [
+    "चुने गए",
+    "ବଛାଯାଇଛି"
+  ],
+  "Confirm up to five statements. Remove names, correct numbers and keep words like “not.” Unselected statements are not assessed.": [
+    "पाँच तक कथन चुनें। नाम हटाएँ, अंक ठीक करें और “नहीं” जैसे शब्द रखें। केवल चुने गए कथनों की जाँच होगी।",
+    "ପାଞ୍ଚଟି ପର୍ଯ୍ୟନ୍ତ ବାକ୍ୟ ବାଛନ୍ତୁ। ନାମ ହଟାନ୍ତୁ, ସଂଖ୍ୟା ଠିକ୍ କରନ୍ତୁ ଓ “ନାହିଁ” ଭଳି ଶବ୍ଦ ରଖନ୍ତୁ। କେବଳ ବଛାଯାଇଥିବା ବାକ୍ୟ ଯାଞ୍ଚ ହେବ।"
+  ],
+  "Outside this batch": [
+    "इस बार शामिल नहीं",
+    "ଏଥର ସାମିଲ ନାହିଁ"
+  ],
+  "View original redacted wording": [
+    "पहचान हटाने के बाद का संदेश देखें",
+    "ପରିଚୟ ହଟିଥିବା ସନ୍ଦେଶ ଦେଖନ୍ତୁ"
+  ],
+  "Select statement": [
+    "कथन चुनें",
+    "ବାକ୍ୟ ବାଛନ୍ତୁ"
+  ],
+  "Statement": [
+    "कथन",
+    "ବାକ୍ୟ"
+  ],
+  "Split at cursor": [
+    "यहाँ बाँटें",
+    "ଏଠାରେ ବାଣ୍ଟନ୍ତୁ"
+  ],
+  "Merge next": [
+    "अगला जोड़ें",
+    "ପରବର୍ତ୍ତୀ ଯୋଡ଼ନ୍ତୁ"
+  ],
+  "Remove": [
+    "हटाएँ",
+    "ହଟାନ୍ତୁ"
+  ],
+  "Check quantities, units, negation and certainty before continuing.": [
+    "मात्रा, इकाई, नकार और दावे की निश्चितता जाँचें।",
+    "ପରିମାଣ, ଏକକ, ନାସ୍ତିବାଚକ ଶବ୍ଦ ଓ ନିଶ୍ଚିତତା ଦେଖନ୍ତୁ।"
+  ],
+  "Add statement": [
+    "कथन जोड़ें",
+    "ବାକ୍ୟ ଯୋଡ଼ନ୍ତୁ"
+  ],
+  "Emergency region": [
+    "आपातकालीन क्षेत्र",
+    "ଜରୁରୀ ଅଞ୍ଚଳ"
+  ],
+  "Unknown": [
+    "अज्ञात",
+    "ଅଜଣା"
+  ],
+  "India": [
+    "भारत",
+    "ଭାରତ"
+  ],
+  "Elsewhere": [
+    "अन्य",
+    "ଅନ୍ୟ ସ୍ଥାନ"
+  ],
+  "Educational preview · No clinical sign-off": [
+    "शैक्षिक जानकारी · चिकित्सकीय समीक्षा बाकी है",
+    "ଶିକ୍ଷା ପାଇଁ ସୂଚନା · ଡାକ୍ତରୀ ସମୀକ୍ଷା ବାକି"
+  ],
+  "Can’t assess": [
+    "निष्कर्ष संभव नहीं",
+    "ନିଷ୍କର୍ଷ ସମ୍ଭବ ନୁହେଁ"
+  ],
+  "No exact evidence note yet. Check the research below for the same people, intervention and outcome.": [
+    "इस कथन का सटीक मिलान नहीं मिला। नीचे शोध में समूह, उपाय और परिणाम मिलाएँ।",
+    "ଏହି ବାକ୍ୟ ସହ ଠିକ୍ ମେଳ ନାହିଁ। ତଳେ ଗବେଷଣାର ଗୋଷ୍ଠୀ, ଉପାୟ ଓ ଫଳ ମିଳାନ୍ତୁ।"
+  ],
+  "Related topics only": [
+    "केवल संबंधित विषय",
+    "କେବଳ ସମ୍ବନ୍ଧିତ ବିଷୟ"
+  ],
+  "Choose other claims": [
+    "अन्य दावे चुनें",
+    "ଅନ୍ୟ ଦାବି ବାଛନ୍ତୁ"
+  ],
+  "Start a new check": [
+    "नई जाँच करें",
+    "ନୂଆ ଯାଞ୍ଚ କରନ୍ତୁ"
+  ],
+  "Evidence library": [
+    "स्रोत लाइब्रेरी",
+    "ତଥ୍ୟ ସଂଗ୍ରହ"
+  ],
+  "Topic unavailable": [
+    "विषय उपलब्ध नहीं",
+    "ବିଷୟ ଉପଲବ୍ଧ ନାହିଁ"
+  ],
+  "Browse sources": [
+    "स्रोत देखें",
+    "ସୂତ୍ର ଦେଖନ୍ତୁ"
+  ],
+  "Privacy": [
+    "गोपनीयता",
+    "ଗୋପନୀୟତା"
+  ],
+  "Your privacy": [
+    "आपकी गोपनीयता",
+    "ଆପଣଙ୍କ ଗୋପନୀୟତା"
+  ],
+  "Close": [
+    "बंद करें",
+    "ବନ୍ଦ କରନ୍ତୁ"
+  ],
+  "Larger text": [
+    "बड़े अक्षर",
+    "ବଡ଼ ଅକ୍ଷର"
+  ],
+  "High contrast": [
+    "अधिक कंट्रास्ट",
+    "ଅଧିକ ବୈପରୀତ୍ୟ"
+  ],
+  "Simplified layout": [
+    "सरल रूप",
+    "ସରଳ ରୂପ"
+  ],
+  "Cleared saved topics.": [
+    "सहेजे गए विषय हटा दिए।",
+    "ସଞ୍ଚିତ ବିଷୟ ହଟିଲା।"
+  ],
+  "Clear saved topics": [
+    "सहेजे विषय हटाएँ",
+    "ସଞ୍ଚିତ ବିଷୟ ହଟାନ୍ତୁ"
+  ],
+  "Delete private check": [
+    "निजी जाँच हटाएँ",
+    "ବ୍ୟକ୍ତିଗତ ଯାଞ୍ଚ ହଟାନ୍ତୁ"
+  ],
+  "In India, the emergency number is": [
+    "भारत का आपातकालीन नंबर है",
+    "ଭାରତର ଜରୁରୀ ନମ୍ବର"
+  ],
+  "If you are elsewhere, use your local emergency service.": [
+    "अन्य जगह स्थानीय आपातकालीन सेवा बुलाएँ।",
+    "ଅନ୍ୟ ସ୍ଥାନରେ ସ୍ଥାନୀୟ ଜରୁରୀ ସେବା ଡାକନ୍ତୁ।"
+  ],
+  "Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.": [
+    "संदेश और फ़ाइलें इसी डिवाइस पर पढ़ी जाती हैं। निजी जानकारी हटाएँ। नतीजे 30 मिनट में या हटाने पर मिटते हैं। भाषा और सहेजे विषय ब्राउज़र में रहते हैं।",
+    "ସନ୍ଦେଶ ଓ ଫାଇଲ୍ ଏହି ଯନ୍ତ୍ରରେ ପଢ଼ାଯାଏ। ନିଜ ତଥ୍ୟ ହଟାନ୍ତୁ। ଫଳ ୩୦ ମିନିଟରେ ବା ଆପଣ ହଟାଇଲେ ଲିଭେ। ଭାଷା ଓ ସଞ୍ଚିତ ବିଷୟ ବ୍ରାଉଜରରେ ରହେ।"
+  ],
+  "Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.": [
+    "केवल मंज़ूर खोज शब्द और माँगे गए लेख के लिंक होस्ट को जाते हैं। प्रकाशक और होस्ट अनुरोध दर्ज कर सकते हैं। खाता, विज्ञापन या सशुल्क एआई नहीं।",
+    "କେବଳ ଅନୁମୋଦିତ ଶବ୍ଦ ଓ ଚାହିଁଥିବା ଲେଖାର ଲିଙ୍କ୍ ହୋଷ୍ଟକୁ ଯାଏ। ପ୍ରକାଶକ ଓ ହୋଷ୍ଟ ଅନୁରୋଧ ଲେଖି ରଖିପାରନ୍ତି। ଖାତା, ବିଜ୍ଞାପନ ବା ସଶୁଳ୍କ ଏଆଇ ନାହିଁ।"
+  ],
+  "Article unavailable. Use an approved public URL or paste a short passage.": [
+    "लेख नहीं मिला। मान्य लिंक दें या छोटा अंश पेस्ट करें।",
+    "ଲେଖା ମିଳିଲା ନାହିଁ। ଅନୁମୋଦିତ ଲିଙ୍କ୍ ଦିଅନ୍ତୁ ବା ଛୋଟ ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Health Claim Checker": [
+    "स्वास्थ्य दावा जाँच",
+    "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି ଯାଞ୍ଚ"
+  ],
+  "Use a file within the size limit.": [
+    "फ़ाइल का आकार सीमा में रखें।",
+    "ଫାଇଲ୍ ଆକାର ସୀମା ଭିତରେ ରଖନ୍ତୁ।"
+  ],
+  "Select a valid PNG, JPEG or WebP screenshot.": [
+    "सही PNG, JPEG या WebP चुनें।",
+    "ଠିକ୍ PNG, JPEG ବା WebP ବାଛନ୍ତୁ।"
+  ],
+  "Animated images are not supported.": [
+    "चलती तस्वीरें उपलब्ध नहीं।",
+    "ଚଳନ୍ତା ଛବି ଗ୍ରହଣୀୟ ନୁହେଁ।"
+  ],
+  "Invalid image or over 16 megapixels.": [
+    "अमान्य या 16 मेगापिक्सल से बड़ी तस्वीर।",
+    "ଅବୈଧ ବା ୧୬ ମେଗାପିକ୍ସେଲରୁ ବଡ଼ ଛବି।"
+  ],
+  "Use a supported audio or video file.": [
+    "समर्थित ऑडियो या वीडियो दें।",
+    "ସମର୍ଥିତ ଅଡିଓ ବା ଭିଡିଓ ଦିଅନ୍ତୁ।"
+  ],
+  "Reading image locally…": [
+    "तस्वीर पढ़ रहे हैं…",
+    "ଛବି ପଢ଼ା ଚାଲିଛି…"
+  ],
+  "Transcribing on this device…": [
+    "इस डिवाइस पर आवाज़ को पाठ में बदल रहे हैं…",
+    "ଏହି ଯନ୍ତ୍ରରେ ସ୍ୱରରୁ ଲେଖା ହେଉଛି…"
+  ],
+  "Only clips up to 60 seconds are supported.": [
+    "अधिकतम 60 सेकंड की क्लिप दें।",
+    "୬୦ ସେକେଣ୍ଡ ମଧ୍ୟରେ କ୍ଲିପ୍ ଦିଅନ୍ତୁ।"
+  ],
+  "No audible speech detected.": [
+    "आवाज़ सुनाई नहीं दी।",
+    "ସ୍ୱର ଶୁଣାଗଲା ନାହିଁ।"
+  ],
+  "No usable text. Try a smaller passage.": [
+    "पाठ नहीं मिला। छोटा अंश दें।",
+    "ଲେଖା ମିଳିଲା ନାହିଁ। ଛୋଟ ଅଂଶ ଦିଅନ୍ତୁ।"
+  ],
+  "Could not read this file locally. Paste the wording instead.": [
+    "फ़ाइल नहीं पढ़ सके। पाठ पेस्ट करें।",
+    "ଫାଇଲ୍ ପଢ଼ି ହେଲା ନାହିଁ। ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Choose or drop a screenshot": [
+    "स्क्रीनशॉट चुनें या यहाँ छोड़ें",
+    "ସ୍କ୍ରିନସଟ୍ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
+  ],
+  "Choose or drop a short video": [
+    "छोटा वीडियो चुनें या यहाँ छोड़ें",
+    "ଛୋଟ ଭିଡିଓ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
+  ],
+  "Choose or drop a voice note": [
+    "ऑडियो चुनें या यहाँ छोड़ें",
+    "ଅଡିଓ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
+  ],
+  "PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans": [
+    "PNG, JPEG या WebP · 8 MB तक · केवल पाठ, मेडिकल स्कैन नहीं",
+    "PNG, JPEG ବା WebP · ୮ MB ଯାଏଁ · କେବଳ ଲେଖା, ଡାକ୍ତରୀ ସ୍କାନ ନୁହେଁ"
+  ],
+  "Up to 60 seconds · 20 MB · English or Hindi speech · Browser-supported formats": [
+    "60 सेकंड तक · 20 MB · अंग्रेज़ी या हिन्दी · ब्राउज़र समर्थित फ़ाइलें",
+    "୬୦ ସେକେଣ୍ଡ ଯାଏଁ · ୨୦ MB · ଇଂରାଜୀ ବା ହିନ୍ଦୀ · ବ୍ରାଉଜର ସମର୍ଥିତ ଫାଇଲ୍"
+  ],
+  "Drag over a region to hide it or choose a crop.": [
+    "छिपाने या काटने के लिए हिस्सा चुनें।",
+    "ଲୁଚାଇବା ବା କାଟିବାକୁ ଅଂଶ ବାଛନ୍ତୁ।"
+  ],
+  "Listen and verify the transcript.": [
+    "सुनकर पाठ जाँचें।",
+    "ଶୁଣି ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ।"
+  ],
+  "Hide": [
+    "छिपाएँ",
+    "ଲୁଚାନ୍ତୁ"
+  ],
+  "Crop": [
+    "काटें",
+    "କାଟନ୍ତୁ"
+  ],
+  "Reset": [
+    "पहले जैसा",
+    "ପୂର୍ବ ଅବସ୍ଥା"
+  ],
+  "Rotate": [
+    "घुमाएँ",
+    "ଘୂରାନ୍ତୁ"
+  ],
+  "Read screenshot": [
+    "स्क्रीनशॉट पढ़ें",
+    "ସ୍କ୍ରିନସଟ୍ ପଢ଼ନ୍ତୁ"
+  ],
+  "Transcribe audio": [
+    "आवाज़ को पाठ में बदलें",
+    "ସ୍ୱରକୁ ଲେଖା କରନ୍ତୁ"
+  ],
+  "Images stay in your browser. Check names, numbers and negations before proceeding.": [
+    "तस्वीर ब्राउज़र में रहती है। नाम, अंक और नकार जाँचें।",
+    "ଛବି ବ୍ରାଉଜରରେ ରହେ। ନାମ, ସଂଖ୍ୟା ଓ ନାସ୍ତିବାଚକ ଶବ୍ଦ ଦେଖନ୍ତୁ।"
+  ],
+  "Odia audio is unavailable. Paste a transcript.": [
+    "ओड़िया ऑडियो उपलब्ध नहीं। पाठ पेस्ट करें।",
+    "ଓଡ଼ିଆ ଅଡିଓ ଉପଲବ୍ଧ ନାହିଁ। ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Use recordings you have permission to process. Only the audio track is transcribed. Never submit a personal medical record.": [
+    "अनुमति वाली रिकॉर्डिंग दें। केवल आवाज़ से पाठ बनेगा। निजी मेडिकल रिकॉर्ड न डालें।",
+    "ଅନୁମତି ଥିବା ରେକର୍ଡିଂ ଦିଅନ୍ତୁ। କେବଳ ସ୍ୱରରୁ ଲେଖା ହେବ। ବ୍ୟକ୍ତିଗତ ଡାକ୍ତରୀ ତଥ୍ୟ ଦିଅନ୍ତୁ ନାହିଁ।"
+  ],
+  "Read video frame": [
+    "वीडियो फ़्रेम पढ़ें",
+    "ଭିଡିଓ ଫ୍ରେମ୍ ପଢ଼ନ୍ତୁ"
+  ],
+  "Pause on text, then read the frame. Verify names and numbers.": [
+    "लिखे हिस्से पर रोकें और फ़्रेम पढ़ें। नाम और अंक जाँचें।",
+    "ଲେଖା ଥିବା ସ୍ଥାନରେ ରୋକି ଫ୍ରେମ୍ ପଢ଼ନ୍ତୁ। ନାମ ଓ ସଂଖ୍ୟା ଦେଖନ୍ତୁ।"
+  ]
+}

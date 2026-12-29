@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ClaimWell local selection",
+  "description": "Bring an explicitly selected message into your local ClaimWell checker for editing.",
+  "version": "0.1.0",
+  "permissions": [
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "menu.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "receive.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
