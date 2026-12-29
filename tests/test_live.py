@@ -36,9 +36,11 @@ def test_no_implicit_consent(monkeypatch):
     assert gateway.dispatch(b'{"terms":"ginger nausea","confirm":true}')[0]==200
 
 def test_license(monkeypatch):
-    text='The full text of this fictional study was not assessed in this example.'
+    text='The fictional topic showed no significant effect in this study.'
     item={'source':'MED','id':'345','isOpenAccess':'Y','title':'Study','abstractText':text,'license':'cc by-nc'}
     monkeypatch.setattr(live,'fetch',lambda *args:{'resultList':{'result':[item]}})
     assert not live.europe('topic')[0]['passage']
     item['license']='cc by'
     assert live.europe('topic')[0]['passage']==text
+    assert live.extract(text+' Further research should examine how this topic can reduce costs.', 'topic')==text
+    assert not live.extract(text,'colds')

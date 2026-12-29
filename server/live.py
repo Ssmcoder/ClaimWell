@@ -26,7 +26,7 @@ def allow():
         jobs.append(t)
         return True
 def clean(s,limit=440):
-    return ' '.join(html.unescape(re.sub(r'<[^>]{1,400}>',' ',str(s or ''))).split())[:limit]
+    return ' '.join(re.sub(r'<[^>]{1,400}>',' ',html.unescape(str(s or ''))).split())[:limit]
 def fetch(base,params,xml=False):
     global last
     if base.startswith(EUTILS):
@@ -37,7 +37,7 @@ def fetch(base,params,xml=False):
             last=time.monotonic()
     url=base+'?'+parse.urlencode(params)
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=6) as f:
+    with request.urlopen(req,timeout=9 if base==PMC else 6) as f:
         if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
@@ -81,6 +81,20 @@ def pm(q):
         if a is None or a.find('ArticleTitle') is None:continue
         result.append(make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed'))
     return result
+def extract(abstract,q):
+    """Prefer a result to background, trial registration or an appeal for future work."""
+    words={w.rstrip('s') for w in re.findall('[a-z]{3,}',q.lower())}
+    choices=[]
+    for i,part in enumerate(re.split(r'(?<=[.!?])\s+(?=[A-Z])',abstract)):
+        part=re.sub(r'^(?:Results?|Conclusions?|Findings|Interpretation)\s*:?\s+','',part)
+        if not 48<=len(part)<=390 or not part.endswith(('.','!')):continue
+        if re.search(r'registration|copyright|prospero|clinicaltrials|trial number|further (?:studies|research)|future (?:studies|research)|more (?:studies|research)|we aimed|objective|methods?:|protocol|are needed|will be|systematic review registration',part,re.I):continue
+        overlap=len(words.intersection(w.rstrip('s') for w in re.findall('[a-z]{3,}',part.lower())))
+        result=bool(re.search(r'\b(?:reduc\w*|increas\w*|show\w*|associated|decreas\w*|improv\w*|significant\w*|differ\w*|outcomes?|risk|effective\w*|prevent\w*|evidence|uncertain\w*|inconclusive|effect\w*)\b',part,re.I))
+        if not result or not overlap:continue
+        choices.append((overlap,i,part))
+    return max(choices)[2] if choices else ''
+
 def europe(q):
     # Require MED identifiers. Limit text processing to the specified open licenses.
     def search(term):
@@ -96,10 +110,7 @@ def europe(q):
         snippet=''
         if license in ('cc by','cc0','cc by 4.0','cc by 3.0','cc zero'):
             abstract=clean(x.get('abstractText'),9000)
-            segments=re.split(r'(?<=[.!?])\s+(?=[A-Z])',abstract)
-            # A contiguous, verbatim portion of normalized source text, never an invented conclusion.
-            part=next((p for p in reversed(segments) if 48<=len(p)<=390 and not re.search('registration|copyright|prospero|clinicaltrials.gov|trial number',p,re.I)),'')
-            if part in abstract:snippet=part
+            snippet=extract(abstract,q)
         r=make(x.get('pmid') or x.get('id'),x.get('title'),x.get('pubYear'),x.get('doi'),x.get('journalTitle') or (x.get('journalInfo') or {}).get('journal',{}).get('title'),(x.get('pubTypeList') or {}).get('pubType',[]),'Europe PMC',snippet,license if snippet else '')
         if r:
             r['author']=clean(x.get('authorString'),190)
@@ -124,7 +135,7 @@ def merge(rows):
     return list(unique.values())
 def live(terms):
     q=normalize_terms(terms)
-    status={};rows=[]
+    status={};rows=[];failures={}
     with ThreadPoolExecutor(max_workers=2) as pool:
         jobs={pool.submit(pm,q):'PubMed',pool.submit(europe,q):'Europe PMC'}
         for j in as_completed(jobs):
@@ -133,7 +144,10 @@ def live(terms):
                 items=[r for r in j.result() if r]
                 status[name]='ok' if items else 'empty'
                 rows.extend(items)
-            except Exception:status[name]='unavailable'
+            except Exception as exc:
+                status[name]='unavailable'
+                failures[name]=type(exc).__name__ if not isinstance(exc,request.URLError) else type(exc.reason).__name__
+                if hasattr(exc,'code'):failures[name]='http-'+str(exc.code)
     # Apply warning flags across both feeds before merging.
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
@@ -142,4 +156,4 @@ def live(terms):
         hits=len(words.intersection(w.rstrip('s') for w in re.findall(r'[a-z0-9-]+',r['title'].lower())))
         weight={'guideline':3,'review':3,'trial':2,'observational':1,'other':0}[r['type']]
         return hits*2+weight,r['year'],r['pmid']
-    return {'checked':stamp(),'providers':status,'records':sorted(records,key=rank,reverse=True)}
+    return {'checked':stamp(),'providers':status,'failures':failures,'records':sorted(records,key=rank,reverse=True)}
