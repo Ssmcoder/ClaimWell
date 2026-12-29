@@ -6,7 +6,7 @@
   "functions": {
     "api/research.py": {
       "maxDuration": 35,
-      "includeFiles": "server/**"
+      "excludeFiles": "{public/**,dist/**,node_modules/**,src/**,tests/**,tools/**,extension/**,.git/**,.github/**,server/app.py,server/review.py,server/maintenance.py,server/001.sql}"
     }
   },
   "headers": [
