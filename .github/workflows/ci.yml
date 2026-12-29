@@ -18,4 +18,5 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
       - run: npx --no-install tsc --noEmit
+      - run: node --test tests/scope.mjs
       - run: python tools/export.py

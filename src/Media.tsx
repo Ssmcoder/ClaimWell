@@ -2,13 +2,13 @@ import {useState,useRef,useEffect} from 'react'
 import {UploadCloud,RotateCw,ScanText,Volume2,LoaderCircle,Trash2} from 'lucide-react'
 import {words} from './i18n'
 import type {Lang} from './shared'
-export function compute(data:object,signal:AbortSignal):Promise<any>{
+export function compute(data:object,signal:AbortSignal,progress?:(n:number)=>void):Promise<any>{
   return new Promise((resolve,reject)=>{
    const worker=new Worker(new URL('./local.worker.ts',import.meta.url),{type:'module'})
    const close=()=>{worker.terminate();clearTimeout(timer)}
-   const timer=setTimeout(()=>{close();reject(Error('Local model timed out.'))},120000)
+   const timer=setTimeout(()=>{close();reject(Error('Local model timed out.'))},480000)
    signal.addEventListener('abort',()=>{close();reject(Error('Cancelled'))},{once:true})
-   worker.onmessage=e=>{close();if(e.data.error)reject(Error(e.data.error));else resolve(e.data)}
+   worker.onmessage=e=>{if(typeof e.data.download==='number'){progress?.(e.data.download);return}close();if(e.data.error)reject(Error(e.data.error));else resolve(e.data)}
    worker.onerror=()=>{close();reject(Error('Worker could not start.'))}
    worker.postMessage(data)
   })
@@ -20,6 +20,7 @@ export function Media({mode,lang,onRead,shared}:Props){
  const [file,set]=useState<File>(),[preview,url]=useState(''),[error,fail]=useState(''),[busy,setBusy]=useState(''),[rot,turn]=useState(0),[boxes,mask]=useState<number[][]>([]),[crop,clip]=useState<number[]>(),[tool,toolSet]=useState('Hide'),[chunks,chunk]=useState<any[]>([])
  const board=useRef<HTMLCanvasElement>(null),start=useRef<number[]>([]),controller=useRef(new AbortController()),ocr=useRef<any>(null)
  const image=mode===2, video=mode===4
+ const [mb,download]=useState(0)
  useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview)},[preview])
  useEffect(()=>()=>{controller.current.abort();ocr.current?.terminate()},[])
  function cancel(){controller.current.abort();ocr.current?.terminate();ocr.current=null;setBusy('')}
@@ -49,7 +50,7 @@ export function Media({mode,lang,onRead,shared}:Props){
  function pos(e:React.PointerEvent<HTMLCanvasElement>){const c=e.currentTarget,b=c.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*c.width,Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))*c.height]}
  async function read(frame=false){
   if(!file)return
-  const ctrl=new AbortController();controller.current=ctrl;fail('')
+  const ctrl=new AbortController();controller.current=ctrl;fail('');download(0)
   try{
    let text=''
    if(image||frame){
@@ -80,7 +81,7 @@ export function Media({mode,lang,onRead,shared}:Props){
     if(data.duration>60)throw Error('Only clips up to 60 seconds are supported.')
     const audio=data.getChannelData(0)
     if(!audio.some(x=>Math.abs(x)>.007))throw Error('No audible speech detected.')
-    const out=await compute({audio,lang},ctrl.signal)
+    const out=await compute({audio,lang},ctrl.signal,download)
     text=out.text;chunk(out.chunks||[])
    }
    if(ctrl.signal.aborted)return
@@ -93,7 +94,7 @@ export function Media({mode,lang,onRead,shared}:Props){
  {!file?<label className="drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();select(e.dataTransfer.files[0])}}><UploadCloud/><strong>{w(image?'Choose or drop a screenshot':video?'Choose or drop a short video':'Choose or drop a voice note')}</strong><small>{w(image?'PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans':'Up to 60 seconds · 20 MB · English or Hindi speech · Browser-supported formats')}</small><input className="sr" type="file" accept={image?'image/png,image/jpeg,image/webp':video?'video/*':'audio/*'} onChange={e=>select(e.target.files![0])}/></label>:
  <><div className="between"><b>{w(image?'Drag over a region to hide it or choose a crop.':'Listen and verify the transcript.')}</b><button onClick={clear}><Trash2/> {w("Remove")}</button></div>
  {image?<><canvas ref={board} onPointerDown={e=>{start.current=pos(e);e.currentTarget.setPointerCapture(e.pointerId)}} onPointerUp={e=>{const [x,y]=start.current,[a,b]=pos(e),rect=[Math.min(a,x),Math.min(b,y),Math.abs(a-x),Math.abs(b-y)];if(rect[2]>5&&rect[3]>5)tool==='Hide'?mask([...boxes,rect]):clip(rect)}}/><div className="row">{['Hide','Crop'].map(k=><button key={k} aria-pressed={k===tool} onClick={()=>toolSet(k)}>{w(k)}</button>)}<button onClick={()=>{clip(undefined);mask([])}}>{w("Reset")}</button><button disabled={boxes.length>0||!!crop} onClick={()=>turn(rot+90)}><RotateCw/>{w("Rotate")}</button></div></>:video?<video controls id="player" src={preview}/>:<audio id="player" controls src={preview}/>}
- {busy?<button onClick={cancel}><LoaderCircle className="spin"/>{w(busy)} {w("Cancel")}</button>:<button className="soft" disabled={!image&&lang==='or'} onClick={()=>read()}>{image?<ScanText/>:<Volume2/>}{w(image?'Read screenshot':'Transcribe audio')}</button>}
+ {busy?<button onClick={cancel}><LoaderCircle className="spin"/>{w(busy)} {mb>0&&mb+" MB · "}{w("Cancel")}</button>:<button className="soft" disabled={!image&&lang==='or'} onClick={()=>read()}>{image?<ScanText/>:<Volume2/>}{w(image?'Read screenshot':'Transcribe audio')}</button>}
  {video&&!busy&&<><button className="soft" onClick={()=>read(true)}><ScanText/>{w("Read video frame")}</button><small>{w("Pause on text, then read the frame. Verify names and numbers.")}</small></>}
  {chunks.map((c,i)=><button className="chunk" key={i} onClick={()=>{const m=document.getElementById('player') as HTMLMediaElement;m.currentTime=c.timestamp[0];m.play()}}>{Math.round(c.timestamp[0])}s · {c.text}</button>)}</>}
  <small>{w(image?'Images stay in your browser. Check names, numbers and negations before proceeding.':lang==='or'?'Odia audio is unavailable. Paste a transcript.':'Use recordings you have permission to process. Only the audio track is transcribed. Never submit a personal medical record.')}</small>

@@ -58,3 +58,16 @@ def test_pmc_fallback_license_and_identity(monkeypatch):
     meta['article-id_pmid']='123'
     assert live.pubmed_open(row,'ginger nausea')
     assert row['passage']==sentence and row['sourcePmc']
+
+def test_weight_checksums_and_translations():
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    def load(rel):return json.loads((root/rel).read_text(encoding='utf8'))
+    expected=[{'path':f['path'],'sha256':f['sha256']} for f in load('public/models/manifest.json') if f['path'].endswith('.onnx')]
+    assert expected==load('src/weights.json')
+    assert len(expected)==4
+    notes=load('src/notes.json')
+    for entry in load('server/catalog.json'):
+        assert len(notes[entry['id']])==5+len(entry['sources'])
+    for pair in [*load('src/ui.json').values(),*(v for group in notes.values() for v in group)]:
+        assert len(pair)==2 and all(s.strip() for s in pair)

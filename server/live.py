@@ -96,11 +96,11 @@ def extract(abstract,q):
     for i,part in enumerate(re.split(r'(?<=[.!?])\s+(?=[A-Z])',abstract)):
         part=re.sub(r'^(?:Results?|Conclusions?|Findings|Interpretation)\s*:?\s+','',part)
         if not 48<=len(part)<=390 or not part.endswith(('.','!')):continue
-        if re.search(r'registration|copyright|prospero|clinicaltrials|trial number|further (?:studies|research)|future (?:studies|research)|more (?:studies|research)|we aimed|objective|methods?:|protocol|are needed|will be|systematic review registration',part,re.I):continue
+        if re.search(r'investigated|we propose|suggested that|have been performed|our aim|study aimed|background|registration|copyright|prospero|clinicaltrials|trial number|further (?:studies|research)|future (?:studies|research)|more (?:studies|research)|we aimed|objective|methods?:|protocol|are needed|will be|systematic review registration',part,re.I):continue
         overlap=len(words.intersection(w.rstrip('s') for w in re.findall('[a-z]{3,}',part.lower())))
         result=bool(re.search(r'\b(?:reduc\w*|increas\w*|show\w*|associated|decreas\w*|improv\w*|significant\w*|differ\w*|outcomes?|risk|effective\w*|prevent\w*|evidence|uncertain\w*|inconclusive|effect\w*)\b',part,re.I))
         if not result or not overlap:continue
-        choices.append((overlap,i,part))
+        choices.append((min(overlap,2),i,part))
     return max(choices)[2] if choices else ''
 
 def europe(q):

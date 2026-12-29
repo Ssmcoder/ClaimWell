@@ -1,3 +1,4 @@
+import {directScope} from './scope'
 import {TopicVideo} from './Videos'
 import {useRef,useState,useEffect} from 'react'
 import {Globe2,Search,ArrowUpRight,LoaderCircle,BookOpen,Sparkles,ChevronDown} from 'lucide-react'
@@ -11,18 +12,15 @@ type Paper={pmcid?:string,sourcePmc?:boolean,title:string,pmid:string,url:string
 type Packet={records:Paper[],checked:string,providers:Record<string,string>}
 type Comparison={id:string,relation:'same'|'opposite'|'unclear',relevance:number}
 const newTab={target:'_blank',rel:'noopener noreferrer'}
-const stems=(s:string)=>s.toLowerCase().match(/[a-z]{3,}/g)?.map(w=>w.replace(/(ing|ed|s)$/,''))||[]
 export function compare(p:Paper,claim:string,similarity:number,scores:number[]):Comparison{
- const text=stems(p.title+' '+p.passage)
- const words=[...new Set(stems(keywords(claim)))]
- const overlap=words.filter(w=>text.includes(w)).length
- const eligible=words.length>=2&&overlap/words.length>=.75&&similarity>=.44&&!/\d|always|everyone|never|guarantee|completely|instantly|cures?\b/i.test(claim)
+ const eligible=directScope(claim,keywords(claim),p.passage,p.type,similarity)
  const [against,forIt]=scores
  return {id:p.pmid,relevance:similarity,relation:eligible&&forIt>=.86?'same':eligible&&against>=.86?'opposite':'unclear'}
 }
 export function Live({claim='',note,risk='low'}:{claim?:string,note?:Entry,risk?:string}){
  const {tr,l,date,w}=useLanguage()
  const [q,edit]=useState(()=>note?.query||keywords(claim)),[packet,show]=useState<Packet>(),[busy,work]=useState(''),[err,fail]=useState(''),[comparisons,set]=useState<Comparison[]>([]),[count,more]=useState(4),[filter,choose]=useState('all'),[recent,sort]=useState(false)
+ const [mb,download]=useState(0)
  const current=useRef(new AbortController())
  const stop=()=>{current.current.abort();work('')}
  useEffect(()=>()=>current.current.abort(),[])
@@ -60,12 +58,12 @@ export function Live({claim='',note,risk='low'}:{claim?:string,note?:Entry,risk?
    stop();fail('');set([]);sort(false);choose('all');more(6)
    const ctrl=current.current=new AbortController()
    try{
-     work('rank')
-     const response=await compute({texts:[original,...records.map(r=>r.title+'. '+r.passage)],limit:6},ctrl.signal)
+     work('rank');download(0)
+     const response=await compute({texts:[original,...records.map(r=>r.title+'. '+r.passage)],limit:6},ctrl.signal,download)
      const matches=response.matches as {i:number,score:number}[]
      if(ctrl.signal.aborted)return
-     work('read')
-     const {scores}=await compute({pairs:matches.map(m=>({claim:original,text:records[m.i].passage}))},ctrl.signal)
+     work('read');download(0)
+     const {scores}=await compute({pairs:matches.map(m=>({claim:original,text:records[m.i].passage}))},ctrl.signal,download)
      if(!ctrl.signal.aborted)set(matches.map((m,i)=>compare(records[m.i],original,m.score,scores[i])))
    }catch{if(!ctrl.signal.aborted)fail('model')}
    finally{if(!ctrl.signal.aborted)work('')}
@@ -93,7 +91,7 @@ export function Live({claim='',note,risk='low'}:{claim?:string,note?:Entry,risk?
  <input className="terms" aria-label={tr('Research keywords','खोज शब्द','ଖୋଜା ଶବ୍ଦ')} placeholder={tr('e.g. ginger nausea','जैसे ginger nausea','ଯେପରି ginger nausea')} value={q} autoComplete="off" spellCheck="false" maxLength={90} onChange={e=>{reset();edit(e.target.value)}} disabled={!!busy}/>
  {busy?<button key="stop" type="button" onClick={stop}><LoaderCircle className="spin"/>{w('Cancel')}</button>:<button key="submit" type="submit" disabled={q.trim().length<2} className="primary"><Search/>{tr('Search studies','शोध खोजें','ଗବେଷଣା ଖୋଜନ୍ତୁ')}</button>}
  </form>
- {busy&&<p role="status">{busy==='search'?tr('Checking publication records…','प्रकाशन जाँच रहे हैं…','ପ୍ରକାଶନ ଯାଞ୍ଚ ହେଉଛି…'):busy==='rank'?'MiniLM · '+tr('Finding relevant passages…','अंश खोज रहे हैं…','ଅଂଶ ଖୋଜାଯାଉଛି…'):'DeBERTa · '+tr('Comparing passages…','अंशों की तुलना…','ଅଂଶ ତୁଳନା ହେଉଛି…')}</p>}
+ {busy&&<p role="status">{busy==='search'?tr('Checking publication records…','प्रकाशन जाँच रहे हैं…','ପ୍ରକାଶନ ଯାଞ୍ଚ ହେଉଛି…'):busy==='rank'?'MiniLM · '+tr('Finding relevant passages…','अंश खोज रहे हैं…','ଅଂଶ ଖୋଜାଯାଉଛି…'):'DeBERTa · '+tr('Comparing passages…','अंशों की तुलना…','ଅଂଶ ତୁଳନା ହେଉଛି…')} {busy!=='search'&&mb>0&&<b>{mb} MB</b>}</p>}
  {err&&<p role="alert" className="error">{errText}</p>}
  {packet&&<>
  <div className="provider" role="status">{Object.entries(packet.providers).map(([provider,state])=><span key={provider} className={state==='ok'?'ok':'gap'}>{provider} · {state==='ok'?tr('Connected','जुड़ा','ସଂଯୁକ୍ତ'):state==='empty'?tr('No records','कुछ नहीं मिला','କିଛି ମିଳିଲା ନାହିଁ'):tr('Unavailable','अनुपलब्ध','ଅନୁପଲବ୍ଧ')}</span>)}<small>{date(packet.checked)}</small></div>
@@ -103,7 +101,7 @@ export function Live({claim='',note,risk='low'}:{claim?:string,note?:Entry,risk?
  <p>{tr('Study counts cannot settle a claim. Check the population and outcome, read the whole paper and check for updates on PubMed.','सिर्फ़ संख्या से निष्कर्ष न निकालें। समूह और परिणाम जाँचें, पूरा शोध पढ़ें और PubMed पर नए सुधार देखें।','କେବଳ ସଂଖ୍ୟାରୁ ନିଷ୍କର୍ଷ ନିଅନ୍ତୁ ନାହିଁ। ଗୋଷ୍ଠୀ ଓ ଫଳ ଦେଖନ୍ତୁ, ପୂରା ଗବେଷଣା ପଢ଼ନ୍ତୁ ଓ PubMed ରେ ସଂଶୋଧନ ଦେଖନ୍ତୁ।')}</p>
  {claim&&canRead&&records.length>0&&risk==='low'&&!comparisons.length&&<>
  <button className="soft" disabled={!!busy} onClick={analyze}><Sparkles/>{tr('Compare passages with AI','एआई से अंश मिलाएँ','ଏଆଇ ସହ ଅଂଶ ମିଳାନ୍ତୁ')}</button>
- <small>MiniLM + DeBERTa · {tr('On device, English only, up to 6 open extracts. First use downloads about 135 MB.','इसी डिवाइस पर 6 तक खुले अंग्रेज़ी अंश। पहली बार लगभग 135 MB डाउनलोड।','ଏହି ଯନ୍ତ୍ରରେ ୬ଟି ଯାଏଁ ଖୋଲା ଇଂରାଜୀ ଅଂଶ। ପ୍ରଥମ ଥର ପ୍ରାୟ ୧୩୫ MB ଡାଉନଲୋଡ୍।')}</small></>}
+ <small>MiniLM + DeBERTa · {tr('On device, English only, up to 6 open extracts. First use downloads about 150 MB.','इसी डिवाइस पर 6 तक खुले अंग्रेज़ी अंश। पहली बार लगभग 150 MB डाउनलोड।','ଏହି ଯନ୍ତ୍ରରେ ୬ଟି ଯାଏଁ ଖୋଲା ଇଂରାଜୀ ଅଂଶ। ପ୍ରଥମ ଥର ପ୍ରାୟ ୧୫୦ MB ଡାଉନଲୋଡ୍।')}</small></>}
  {claim&&(!canRead||risk!=='low'||!records.length)&&<small>{tr('AI needs a short, general English statement and reusable extracts. Phrase questions as statements. Higher-risk claims need professional review.','एआई के लिए प्रश्न की जगह छोटा सामान्य अंग्रेज़ी कथन और उपयोग योग्य सार चाहिए। जोखिम भरे दावों पर विशेषज्ञ समीक्षा ज़रूरी है।','ଏଆଇ ପାଇଁ ପ୍ରଶ୍ନ ବଦଳରେ ଛୋଟ ସାଧାରଣ ଇଂରାଜୀ ବାକ୍ୟ ଓ ବ୍ୟବହାରଯୋଗ୍ୟ ସାର ଦରକାର। ବିପଦପୂର୍ଣ୍ଣ ଦାବି ପାଇଁ ବିଶେଷଜ୍ଞ ସମୀକ୍ଷା ଦରକାର।')}</small>}
  {!!comparisons.length&&<div className="comparison" role="status">
  <strong>{tr('AI reading of selected passages','चुने अंशों की एआई तुलना','ବଛା ଅଂଶର ଏଆଇ ତୁଳନା')}</strong>

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "Xenova/whisper-tiny/onnx/encoder_model_quantized.onnx",
+    "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
+  },
+  {
+    "path": "Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx",
+    "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
+  },
+  {
+    "path": "Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx",
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+  },
+  {
+    "path": "Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
+    "sha256": "3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6"
+  }
+]

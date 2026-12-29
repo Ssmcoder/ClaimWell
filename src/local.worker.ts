@@ -1,9 +1,68 @@
+import manifest from './weights.json'
 import {env,pipeline,AutoTokenizer,AutoModelForSequenceClassification} from '@huggingface/transformers'
 env.allowRemoteModels=false
 env.allowLocalModels=true
 env.localModelPath='/models/'
 env.useBrowserCache=false
 env.useWasmCache=false
+
+// Only published weights are cached. Text, files and inference results never enter this cache.
+const downloads=new Map<string,number>()
+const originalFetch=env.fetch
+async function weights(url:URL,sha:string){
+ const key=location.origin+'/models/by-sha256/'+sha
+ let cache:Cache|undefined
+ try{cache=await caches.open('cw-models-1')}catch{}
+ const verify=async(bytes:Uint8Array<ArrayBuffer>)=>{
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+   return hash===sha
+ }
+ const response=(bytes:Uint8Array<ArrayBuffer>)=>new Response(bytes,{headers:{'content-length':String(bytes.length),'content-type':'application/octet-stream'}})
+ try{
+   const old=await cache?.match(key)
+   if(old){
+    const bytes=new Uint8Array(await old.arrayBuffer())
+    if(await verify(bytes))return response(bytes)
+    await cache?.delete(key)
+   }
+ }catch{}
+ const report=(n:number)=>{
+   downloads.set(sha,n)
+   self.postMessage({download:Math.round([...downloads.values()].reduce((a,b)=>a+b,0)/1048576*10)/10})
+ }
+ // A failed transfer retries only its current piece. Hosts that ignore Range may send the full file.
+ const stride=4*1024*1024
+ let bytes:Uint8Array<ArrayBuffer>|undefined
+ let offset=0
+ while(!bytes||offset<bytes.length){
+   const end=Math.min(offset+stride,bytes?.length??Infinity)-1
+   for(let tries=0;;tries++){
+    try{
+     const res=await fetch(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(65000),headers:{Range:'bytes='+offset+'-'+end}})
+     if(res.status===200){
+       const full=new Uint8Array(await res.arrayBuffer())
+       if(full.byteLength<1||full.byteLength>100000000)throw Error('Invalid asset length')
+       bytes=full;offset=full.length;report(offset);break
+     }
+     const header=res.headers.get('content-range')?.match(/^bytes (\d+)-(\d+)\/(\d+)$/)
+     if(res.status!==206||!header||+header[1]!==offset||+header[3]>100000000||+header[2]!==Math.min(end,+header[3]-1))throw Error('Invalid asset range')
+     const piece=new Uint8Array(await res.arrayBuffer())
+     bytes??=new Uint8Array(+header[3])
+     if(bytes.length!==+header[3]||!piece.length||piece.length!==+header[2]-offset+1)throw Error('Incomplete asset')
+     bytes.set(piece,offset);offset+=piece.length;report(offset);break
+    }catch(e){if(tries>=2)throw e;await new Promise(done=>setTimeout(done,700*(tries+1)))}
+   }
+ }
+ if(!await verify(bytes))throw Error('Model failed integrity check')
+ try{await cache?.put(key,response(bytes))}catch{}
+ return response(bytes)
+}
+env.fetch=async(input,init)=>{
+ const url=new URL(input instanceof Request?input.url:String(input),location.origin)
+ const file=manifest.find(m=>'/models/'+m.path===url.pathname)
+ if(url.origin===location.origin&&file?.path.endsWith('.onnx')&&(!init?.method||init.method==='GET'))return weights(url,file.sha256)
+ return originalFetch(input,init)
+}
 const wasm=env.backends.onnx.wasm!
 wasm.wasmPaths=location.origin+'/ort/'
 wasm.numThreads=1
