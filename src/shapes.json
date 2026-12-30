@@ -1,0 +1,558 @@
+[
+  {
+    "id": "vitamin-c",
+    "slots": [
+      [
+        "vitamin c",
+        "ascorbic acid",
+        "vit c",
+        "vitamin c supplements",
+        "vitamin c tablets"
+      ],
+      [
+        "prevents",
+        "catches fewer",
+        "helps avoid",
+        "protects against",
+        "keeps away",
+        "wards off",
+        "stops people catching"
+      ],
+      [
+        "colds",
+        "the common cold",
+        "a cold",
+        "common colds",
+        "the sniffles"
+      ]
+    ]
+  },
+  {
+    "id": "antibiotics",
+    "slots": [
+      [
+        "antibiotics",
+        "antibiotic drugs",
+        "antibiotic treatment",
+        "an antibiotic"
+      ],
+      [
+        "cure",
+        "treat",
+        "work against",
+        "clear up",
+        "get rid of",
+        "help fight",
+        "kill"
+      ],
+      [
+        "a cold",
+        "common colds",
+        "the common cold",
+        "cold viruses",
+        "a viral cold"
+      ]
+    ]
+  },
+  {
+    "id": "walking",
+    "slots": [
+      [
+        "walking",
+        "daily walks",
+        "regular walks",
+        "going for walks",
+        "brisk walking",
+        "strolling",
+        "walking every day",
+        "going on daily walks"
+      ],
+      [
+        "improves",
+        "supports",
+        "is good for",
+        "benefits",
+        "protects",
+        "helps",
+        "strengthens"
+      ],
+      [
+        "heart health",
+        "the heart",
+        "cardiovascular health",
+        "cardiac health",
+        "your heart"
+      ]
+    ]
+  },
+  {
+    "id": "honey",
+    "slots": [
+      [
+        "honey",
+        "feeding honey",
+        "giving honey"
+      ],
+      [
+        "is safe for",
+        "is harmless for",
+        "can be given to",
+        "is okay for"
+      ],
+      [
+        "babies under one",
+        "infants under twelve months",
+        "babies younger than a year",
+        "infants under 12 months"
+      ]
+    ]
+  },
+  {
+    "id": "turmeric",
+    "slots": [
+      [
+        "turmeric",
+        "curcumin",
+        "haldi",
+        "turmeric milk",
+        "golden milk"
+      ],
+      [
+        "cures",
+        "can cure",
+        "gets rid of",
+        "eliminates",
+        "heals"
+      ],
+      [
+        "cancer",
+        "malignant tumors",
+        "malignant tumours"
+      ]
+    ]
+  },
+  {
+    "id": "handwashing",
+    "slots": [
+      [
+        "washing hands",
+        "washing your hands with soap",
+        "washing hands with soap",
+        "clean hands",
+        "handwashing",
+        "hand hygiene",
+        "hand washing"
+      ],
+      [
+        "helps prevent",
+        "reduces",
+        "limits",
+        "lowers the risk of",
+        "can prevent",
+        "cuts down on"
+      ],
+      [
+        "infections",
+        "the spread of infections",
+        "infectious disease",
+        "the spread of germs",
+        "illness from germs"
+      ]
+    ]
+  },
+  {
+    "id": "sleep",
+    "slots": [
+      [
+        "adults",
+        "grown ups",
+        "adult humans",
+        "grownups",
+        "most adults"
+      ],
+      [
+        "need",
+        "should get",
+        "require",
+        "should sleep",
+        "need to sleep"
+      ],
+      [
+        "seven hours of sleep",
+        "at least seven hours",
+        "7 hours of sleep",
+        "a minimum of seven hours",
+        "at least 7 hours"
+      ]
+    ]
+  },
+  {
+    "id": "detox",
+    "slots": [
+      [
+        "detox diets",
+        "detox drinks",
+        "detox teas",
+        "juice cleanses",
+        "detox programs",
+        "detox tea"
+      ],
+      [
+        "flush out",
+        "eliminate",
+        "remove",
+        "wash away",
+        "rid the body of",
+        "clear out"
+      ],
+      [
+        "toxins",
+        "harmful toxins",
+        "toxic substances",
+        "toxins from the body"
+      ]
+    ]
+  },
+  {
+    "id": "hydration",
+    "slots": [
+      [
+        "coffee",
+        "tea and coffee",
+        "caffeinated drinks",
+        "drinking coffee",
+        "coffee and tea"
+      ],
+      [
+        "can help with",
+        "contribute to",
+        "count towards",
+        "count toward",
+        "provide",
+        "help maintain"
+      ],
+      [
+        "hydration",
+        "daily fluids",
+        "daily fluid intake",
+        "water intake",
+        "fluid intake"
+      ]
+    ]
+  },
+  {
+    "id": "sun",
+    "slots": [
+      [
+        "sunburn",
+        "skin burning in the sun",
+        "sun damage"
+      ],
+      [
+        "can happen on",
+        "is possible on",
+        "can occur on",
+        "can still occur on"
+      ],
+      [
+        "cloudy days",
+        "overcast days",
+        "a cloudy day",
+        "an overcast day",
+        "days with cloud cover"
+      ]
+    ]
+  },
+  {
+    "id": "salt",
+    "slots": [
+      [
+        "too much salt",
+        "excess sodium",
+        "a high salt diet",
+        "high sodium intake",
+        "eating lots of salt",
+        "salty foods",
+        "too much sodium",
+        "excess salt",
+        "salt",
+        "sodium"
+      ],
+      [
+        "raises",
+        "increases",
+        "elevates",
+        "can lead to",
+        "can cause",
+        "pushes up",
+        "drives up",
+        "worsens"
+      ],
+      [
+        "blood pressure",
+        "high blood pressure",
+        "hypertension",
+        "bp"
+      ]
+    ]
+  },
+  {
+    "id": "ginger",
+    "slots": [
+      [
+        "ginger",
+        "ginger supplements",
+        "ginger capsules",
+        "ginger root"
+      ],
+      [
+        "helps with",
+        "can reduce",
+        "relieves",
+        "eases",
+        "can settle",
+        "helps prevent",
+        "calms"
+      ],
+      [
+        "morning sickness",
+        "pregnancy nausea",
+        "nausea in pregnancy",
+        "nausea during pregnancy"
+      ]
+    ]
+  },
+  {
+    "id": "cinnamon",
+    "slots": [
+      [
+        "cinnamon",
+        "cinnamon supplements",
+        "cinnamon powder",
+        "dalchini"
+      ],
+      [
+        "can cure",
+        "cures",
+        "reverses",
+        "can reverse",
+        "eliminates",
+        "heals",
+        "gets rid of"
+      ],
+      [
+        "diabetes",
+        "type 2 diabetes",
+        "diabetes mellitus"
+      ]
+    ]
+  },
+  {
+    "id": "garlic",
+    "slots": [
+      [
+        "garlic",
+        "garlic supplements",
+        "garlic pills",
+        "garlic capsules"
+      ],
+      [
+        "lowers",
+        "reduces",
+        "can lower",
+        "helps lower",
+        "helps reduce",
+        "brings down"
+      ],
+      [
+        "high blood pressure",
+        "hypertension",
+        "blood pressure",
+        "bp"
+      ]
+    ]
+  },
+  {
+    "id": "vaccines",
+    "slots": [
+      [
+        "vaccines",
+        "vaccinations",
+        "immunizations",
+        "immunisations",
+        "mmr",
+        "childhood vaccines",
+        "the mmr vaccine",
+        "getting vaccinated"
+      ],
+      [
+        "cause",
+        "causes",
+        "lead to",
+        "increase the risk of",
+        "trigger",
+        "are linked to",
+        "result in"
+      ],
+      [
+        "autism",
+        "autism spectrum disorder",
+        "asd"
+      ]
+    ]
+  },
+  {
+    "id": "creatine",
+    "slots": [
+      [
+        "creatine",
+        "creatine supplements",
+        "creatine monohydrate"
+      ],
+      [
+        "helps",
+        "improves",
+        "can enhance",
+        "boosts",
+        "increases",
+        "benefits"
+      ],
+      [
+        "sprint performance",
+        "repeated sprints",
+        "high intensity exercise",
+        "short intense exercise",
+        "weight lifting performance",
+        "repeated bursts of exercise"
+      ]
+    ]
+  },
+  {
+    "id": "vinegar",
+    "slots": [
+      [
+        "apple cider vinegar",
+        "acv",
+        "drinking apple cider vinegar",
+        "cider vinegar"
+      ],
+      [
+        "helps with",
+        "promotes",
+        "can lead to",
+        "is effective for",
+        "causes",
+        "is good for",
+        "helps people achieve"
+      ],
+      [
+        "weight loss",
+        "losing weight",
+        "fat loss",
+        "slimming down",
+        "shedding pounds"
+      ]
+    ]
+  },
+  {
+    "id": "melatonin",
+    "slots": [
+      [
+        "melatonin",
+        "melatonin supplements",
+        "melatonin tablets"
+      ],
+      [
+        "helps with",
+        "reduces",
+        "can relieve",
+        "eases",
+        "helps prevent",
+        "alleviates"
+      ],
+      [
+        "jet lag",
+        "jetlag",
+        "symptoms of jet lag"
+      ]
+    ]
+  },
+  {
+    "id": "peppermint",
+    "slots": [
+      [
+        "peppermint oil",
+        "peppermint oil capsules",
+        "enteric coated peppermint oil"
+      ],
+      [
+        "relieves",
+        "reduces",
+        "helps with",
+        "can ease",
+        "may improve",
+        "helps manage"
+      ],
+      [
+        "ibs symptoms",
+        "irritable bowel syndrome",
+        "symptoms of ibs",
+        "ibs"
+      ]
+    ]
+  },
+  {
+    "id": "flu",
+    "slots": [
+      [
+        "antibiotics",
+        "antibiotic treatment",
+        "antibiotic pills",
+        "an antibiotic"
+      ],
+      [
+        "cure",
+        "treat",
+        "work for",
+        "fight",
+        "help treat",
+        "get rid of",
+        "are effective against"
+      ],
+      [
+        "the flu",
+        "influenza",
+        "flu",
+        "flu viruses"
+      ]
+    ]
+  },
+  {
+    "id": "smoking",
+    "slots": [
+      [
+        "smoking",
+        "smoking cigarettes",
+        "cigarette smoking",
+        "smoking tobacco",
+        "tobacco smoke",
+        "cigarettes",
+        "smoking tobacco products"
+      ],
+      [
+        "causes",
+        "can lead to",
+        "increases the risk of",
+        "is linked to",
+        "raises the chance of",
+        "can give you"
+      ],
+      [
+        "lung cancer",
+        "cancer of the lungs",
+        "lung tumors",
+        "lung tumours"
+      ]
+    ]
+  }
+]

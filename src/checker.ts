@@ -53,7 +53,7 @@ export function keywords(claim:string){
  if(a.reason==='out_of_scope'||a.text.includes('[removed]'))return ''
  const e=catalog.find(x=>x.id===a.match)
  if(e)return e.query
- const terms=(claim.match(/[a-zA-Z]+(?:-[a-zA-Z0-9]+)?/g)||[]).filter(w=>!/^(a|an|the|do|does|is|are|will|for|of|in|to|at|can|should|could|helps?|treats?|cures?|prevent[s]?|reduce[s]?|cause[s]?|and|or|it|if|from|with|no|not|how|why|really|all|that|true|you|your|this|on|very|by|as|may|taking|drinking|eating|every|day|always|never|people|without|improves?|good|bad)$/i.test(w))
+ const terms=(claim.replace(/\b(?:i (?:heard|read|saw) (?:that )?|is it true that |people say |(?:really|actually|every day) )/gi,'').match(/[a-zA-Z]+(?:-[a-zA-Z0-9]+)?/g)||[]).filter(w=>!/^(a|an|the|do|does|is|are|will|for|of|in|to|at|can|should|could|helps?|treats?|cures?|prevent[s]?|reduce[s]?|cause[s]?|and|or|it|if|from|with|no|not|how|why|really|all|that|true|you|your|this|on|very|by|as|may|taking|drinking|eating|every|day|always|never|people|without|improves?|affects?|lowers?|increases?|boosts?|raises?|eases?|benefits?|safe|good|bad)$/i.test(w))
  if(/[ऀ-ॿ଀-୿]/u.test(claim)){
   terms.push(...words.filter(([re])=>re.test(claim)).map(x=>x[1]))
   for(const id of a.related)terms.push(catalog.find(x=>x.id===id)!.keywords[0])

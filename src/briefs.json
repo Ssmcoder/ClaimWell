@@ -1,0 +1,123 @@
+{
+  "salt": {
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+    "q": "sodium hypertension blood pressure",
+    "answers": [
+      "High sodium intake can raise blood pressure. The effect builds with usual intake and varies between people. One meal cannot establish hypertension.",
+      "अधिक सोडियम से रक्तचाप बढ़ सकता है। असर नियमित सेवन और व्यक्ति पर निर्भर है। एक भोजन से उच्च रक्तचाप का निदान नहीं होता।",
+      "ଅଧିକ ସୋଡିୟମ୍ ରକ୍ତଚାପ ବଢ଼ାଇପାରେ। ପ୍ରଭାବ ନିୟମିତ ଖାଦ୍ୟ ଓ ବ୍ୟକ୍ତି ଅନୁସାରେ ବଦଳେ। ଗୋଟିଏ ଭୋଜନରୁ ଉଚ୍ଚ ରକ୍ତଚାପ ଜଣାଯାଏ ନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "ginger": {
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ginger",
+    "q": "ginger nausea pregnancy",
+    "answers": [
+      "Ginger may ease pregnancy-related nausea. Most research tested supplements. Results may differ for food, motion sickness or chemotherapy. Discuss supplements in pregnancy with a clinician.",
+      "अदरक गर्भावस्था की मतली में कुछ मदद कर सकता है। अधिकतर शोध पूरक पर है। खाने, यात्रा या कीमोथेरेपी में नतीजे अलग हो सकते हैं। गर्भावस्था में पूरक के बारे में डॉक्टर से पूछें।",
+      "ଗର୍ଭାବସ୍ଥାରେ ଅଦା ବାନ୍ତି ଭାବ କମାଇପାରେ। ଅଧିକାଂଶ ଅଧ୍ୟୟନ ପୂରକ ଉପରେ। ଖାଦ୍ୟ, ଯାତ୍ରା ବା କେମୋଥେରାପିରେ ଫଳ ଭିନ୍ନ ହୋଇପାରେ। ଗର୍ଭାବସ୍ଥାରେ ପୂରକ ବିଷୟରେ ଡାକ୍ତରଙ୍କୁ ପଚାରନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "cinnamon": {
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/cinnamon",
+    "q": "cinnamon diabetes glucose",
+    "answers": [
+      "Cinnamon has no established role as a cure for diabetes. A change in a glucose reading would not prove a cure. Keep prescribed treatment in place and discuss supplements with your clinician.",
+      "दालचीनी से मधुमेह ठीक होना सिद्ध नहीं है। शुगर का एक आँकड़ा बदलना इलाज का प्रमाण नहीं। निर्धारित इलाज जारी रखें और पूरक पर डॉक्टर से बात करें।",
+      "ଡାଲଚିନିରେ ମଧୁମେହ ଭଲ ହେବା ପ୍ରମାଣିତ ନୁହେଁ। ଥରେ ଶର୍କରା ମାପ ବଦଳିଲେ ଆରୋଗ୍ୟ ପ୍ରମାଣ ହୁଏନାହିଁ। ଚିକିତ୍ସା ଜାରି ରଖି ପୂରକ ବିଷୟରେ ଡାକ୍ତରଙ୍କୁ ପଚାରନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "garlic": {
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/garlic",
+    "q": "garlic supplements hypertension",
+    "answers": [
+      "Some studies suggest garlic supplements may slightly lower blood pressure in people with hypertension. Evidence is limited and the results do not justify changing prescribed medication.",
+      "सीमित शोध में उच्च रक्तचाप वाले लोगों में लहसुन के पूरक से थोड़ी कमी दिखी। इस आधार पर निर्धारित दवा न बदलें।",
+      "ସୀମିତ ଅଧ୍ୟୟନରେ ଉଚ୍ଚ ରକ୍ତଚାପ ଥିବା ଲୋକଙ୍କୁ ରସୁଣ ପୂରକରୁ ସାମାନ୍ୟ ଲାଭ ଦେଖାଯାଇଛି। ଏହା ଆଧାରରେ ଔଷଧ ବଦଳାନ୍ତୁ ନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "vaccines": {
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-vaccine-safety",
+    "q": "vaccination autism cohort",
+    "answers": [
+      "Vaccines do not cause autism. Large studies across countries have found no causal link. Two events happening at a similar age cannot establish that one caused the other.",
+      "टीकों से ऑटिज़्म नहीं होता। कई देशों के बड़े अध्ययनों में कारण संबंध नहीं मिला। एक ही उम्र में दो घटनाएँ होना कारण साबित नहीं करता।",
+      "ଟିକା ଅଟିଜମ୍ କରେ ନାହିଁ। ବିଭିନ୍ନ ଦେଶର ବଡ଼ ଅଧ୍ୟୟନରେ କାରଣ ସମ୍ପର୍କ ମିଳିନାହିଁ। ଏକ ବୟସରେ ଦୁଇ ଘଟଣା ଘଟିବା କାରଣ ପ୍ରମାଣ କରେନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "creatine": {
+    "source": "NIH · ODS",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+    "q": "creatine repeated sprint performance",
+    "answers": [
+      "Creatine can improve performance during repeated short bursts of intense exercise with breaks. This finding does not promise the same benefit for endurance sports or every athlete.",
+      "बीच में आराम वाली बार-बार की छोटी, तेज़ गतिविधियों में क्रिएटिन प्रदर्शन सुधार सकता है। लंबे खेलों या हर खिलाड़ी में उतना ही लाभ तय नहीं है।",
+      "ବିରତି ସହ ବାରମ୍ବାର ଅଳ୍ପ ସମୟର ତୀବ୍ର ବ୍ୟାୟାମରେ କ୍ରିଏଟିନ୍ ପ୍ରଦର୍ଶନ ସୁଧାରିପାରେ। ଲମ୍ବା ଖେଳ ବା ସବୁ ଖେଳାଳିଙ୍କୁ ସମାନ ଲାଭ ନିଶ୍ଚିତ ନୁହେଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "vinegar": {
+    "source": "Mayo Clinic",
+    "url": "https://www.mayoclinic.org/healthy-lifestyle/weight-loss/expert-answers/apple-cider-vinegar-for-weight-loss/faq-20058394",
+    "q": "apple cider vinegar weight loss",
+    "answers": [
+      "Apple cider vinegar has not been shown to produce reliable, lasting weight loss. A small change in appetite or a short study cannot establish sustained fat loss.",
+      "सेब के सिरके से भरोसेमंद और स्थायी वज़न घटना सिद्ध नहीं। भूख में थोड़े बदलाव या छोटे अध्ययन से दीर्घकालीन असर तय नहीं होता।",
+      "ସେଓ ସିର୍କା ସ୍ଥାୟୀ ଭାବେ ଓଜନ କମାଏ ବୋଲି ଦୃଢ଼ ପ୍ରମାଣ ନାହିଁ। ଭୋକର ଅଳ୍ପ ପରିବର୍ତ୍ତନ ବା ଛୋଟ ଅଧ୍ୟୟନରୁ ସ୍ଥାୟୀ ଫଳ ଜଣାଯାଏ ନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "melatonin": {
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+    "q": "melatonin jet lag",
+    "answers": [
+      "Melatonin may ease jet lag after crossing time zones. This evidence concerns a disrupted sleep schedule. Other sleep problems have different causes and treatment options.",
+      "समय क्षेत्र बदलने पर जेट लैग में मेलाटोनिन मदद कर सकता है। शोध बिगड़ी दिनचर्या का है। नींद की अन्य समस्याओं के कारण और इलाज अलग होते हैं।",
+      "ସମୟ ମଣ୍ଡଳ ବଦଳିଲେ ଜେଟ୍ ଲାଗ୍ କମାଇବାରେ ମେଲାଟୋନିନ ସାହାଯ୍ୟ କରିପାରେ। ଏହି ପ୍ରମାଣ ନିଦ ସମୟ ବଦଳ ବିଷୟରେ। ଅନ୍ୟ ନିଦ ସମସ୍ୟାର କାରଣ ଓ ଚିକିତ୍ସା ଭିନ୍ନ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "peppermint": {
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/peppermint-oil",
+    "q": "peppermint oil irritable bowel syndrome",
+    "answers": [
+      "Some evidence supports enteric-coated peppermint oil capsules for easing IBS symptoms in adults. It does not establish a cure or the same effect from peppermint tea.",
+      "कुछ शोध में विशेष परत वाले पुदीना तेल कैप्सूल से वयस्कों में आईबीएस के लक्षण घटे। बीमारी ठीक होना या चाय से वही लाभ सिद्ध नहीं।",
+      "କିଛି ଅଧ୍ୟୟନରେ ସ୍ୱତନ୍ତ୍ର ଆବରଣ ଥିବା ପୁଦିନା ତେଲ କ୍ୟାପସୁଲରେ ବୟସ୍କଙ୍କ ଆଇବିଏସ୍ ଲକ୍ଷଣ କମିଛି। ରୋଗ ଭଲ ହେବା ବା ଚାରୁ ସମାନ ଲାଭ ପ୍ରମାଣିତ ନୁହେଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "flu": {
+    "source": "CDC",
+    "url": "https://www.cdc.gov/flu/treatment/index.html",
+    "q": "influenza antibiotic treatment",
+    "answers": [
+      "Antibiotics do not treat the influenza virus. A bacterial complication is a separate medical question. A clinician can assess whether antiviral treatment is appropriate.",
+      "एंटीबायोटिक इन्फ्लुएंज़ा वायरस पर असर नहीं करते। साथ में जीवाणु संक्रमण हो तो वह अलग मामला है। डॉक्टर तय कर सकते हैं कि एंटीवायरल इलाज ज़रूरी है या नहीं।",
+      "ଆଣ୍ଟିବାୟୋଟିକ୍ ଫ୍ଲୁ ଭୂତାଣୁ ଉପରେ କାମ କରେନାହିଁ। ଜୀବାଣୁ ସଂକ୍ରମଣ ଅଲଗା ବିଷୟ। ଡାକ୍ତର ଭୂତାଣୁ ଔଷଧର ଆବଶ୍ୟକତା ଯାଞ୍ଚ କରିପାରିବେ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "smoking": {
+    "source": "NIH · NCI",
+    "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco",
+    "q": "cigarette smoking lung cancer",
+    "answers": [
+      "Smoking causes lung cancer. This is a well-established increase in risk across populations. It cannot determine whether an individual has cancer.",
+      "धूम्रपान फेफड़ों के कैंसर का कारण है। आबादी में बढ़ा जोखिम अच्छी तरह स्थापित है। इससे किसी व्यक्ति का निदान नहीं हो सकता।",
+      "ଧୂମପାନ ଫୁସଫୁସ କର୍କଟର କାରଣ। ଜନସଂଖ୍ୟାରେ ବଢ଼ିଥିବା ବିପଦ ସୁପ୍ରମାଣିତ। ଏଥିରୁ କୌଣସି ବ୍ୟକ୍ତିଙ୍କ ରୋଗ ନିର୍ଣ୍ଣୟ ହୁଏନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  }
+}

@@ -19,13 +19,14 @@ def test_duplicate():
     assert record(title='Protocol of a systematic review')['type']=='other'
 
 def test_partial_and_cross_provider_flag(monkeypatch):
+    monkeypatch.setattr(live,'medline',lambda q:[])
     monkeypatch.setattr(live,'pm',lambda q:[record()])
     monkeypatch.setattr(live,'europe',lambda q:[{'excluded':'123'}])
     assert not live.live('ginger nausea')['records']
     def fail(q):raise TimeoutError()
     monkeypatch.setattr(live,'europe',fail)
     d=live.live('ginger nausea')
-    assert d['providers']=={'Europe PMC':'unavailable','PubMed':'ok'}
+    assert d['providers']=={'Europe PMC':'unavailable','PubMed':'ok','MedlinePlus':'empty'}
     assert len(d['records'])==1
 
 def test_no_implicit_consent(monkeypatch):
@@ -71,3 +72,16 @@ def test_weight_checksums_and_translations():
         assert len(notes[entry['id']])==5+len(entry['sources'])
     for pair in [*load('src/ui.json').values(),*(v for group in notes.values() for v in group)]:
         assert len(pair)==2 and all(s.strip() for s in pair)
+def test_medline_tags_and_hosts(monkeypatch):
+    import xml.etree.ElementTree as ET
+    tree=ET.fromstring("""<nlmSearchResult><list>
+    <document url="https://medlineplus.gov/sodium.html"><content name="title">&lt;span&gt;Sodium&lt;/span&gt;</content>
+    <content name="FullSummary">A simulated summary describes the role of sodium in a fictional population.</content></document>
+    <document url="https://example.com/"><content name="title">Sodium</content></document></list></nlmSearchResult>""")
+    monkeypatch.setattr(live,'fetch',lambda *args:tree)
+    rows=live.medline('sodium')
+    assert len(rows)==1 and rows[0]['title']=='Sodium' and rows[0]['passage'].startswith('A simulated')
+    monkeypatch.setattr(live,'pm',lambda q:[])
+    monkeypatch.setattr(live,'europe',lambda q:[])
+    result=live.live('sodium')
+    assert not result['records'] and result['guidance']==rows

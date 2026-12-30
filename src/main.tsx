@@ -6,6 +6,7 @@ import {Media} from './Media'
 import {Safety,SourceNote,LibraryView,Method,Examples,Report} from './Evidence'
 import {desk} from './shared'
 import {Live} from './Live'
+import {Resolution} from './Resolution'
 import {Locale,words,initial} from './i18n'
 const Desk=desk?React.lazy(()=>import('./Staff').then(m=>({default:m.Staff}))):null
 import './style.css'
@@ -146,12 +147,12 @@ function App(){
  const hints=['emergency','urgent','personal'].includes(batch.level)?[]:lib.entries.filter(e=>r.related.includes(e.id))
  return <div className="panel block result" key={i}>
  <div className="eyebrow">{w('Statement')} {i+1}</div><blockquote>{r.text}</blockquote>
- {note?<><SourceNote key={note.id} entry={note} lib={lib} saved={saved} save={save} reload={reload} compact/></>:<>
+ {!desk&&!note&&!['emergency','urgent','personal'].includes(batch.level)?<Resolution key={r.text} result={r} lib={lib} saved={saved} save={save} reload={reload}/>:note?<><SourceNote key={note.id} entry={note} lib={lib} saved={saved} save={save} reload={reload} compact/></>:<>
  <h2>{w("Can’t assess")}</h2><p>{['emergency','urgent','personal'].includes(batch.level)?t.notice:w("No exact evidence note yet. Check the research below for the same people, intervention and outcome.")}</p>
  {hints.length>0&&<><h3>{w("Related topics only")}</h3><Examples list={hints} select={e=>nav('note/'+e.id)} lang={lang}/></>}
  </>}
  {r.level!=='low'&&r.level!==warning&&<Safety level={r.level} region={region} lang={lang}/>}
- {!['emergency','urgent','personal'].includes(batch.level)&&r.reason!=='out_of_scope'&&<Live key={r.text} claim={r.text} note={note} risk={r.level}/>}</div>
+ {!['emergency','urgent','personal'].includes(batch.level)&&(note||desk)&&r.reason!=='out_of_scope'&&<Live key={r.text} claim={r.text} note={note} risk={r.level}/>}</div>
  })}
  {desk&&!['personal','emergency'].includes(batch.level)&&<>
 

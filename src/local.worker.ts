@@ -90,6 +90,7 @@ self.postMessage({text:res.text,chunks:res.chunks})
 }else{
 embed??=await (pipeline as any)('feature-extraction','Xenova/all-MiniLM-L6-v2',{dtype:'q8',device:'wasm',local_files_only:true})
 let out=(await embed(data.texts,{pooling:'mean',normalize:true})).tolist()
+if(data.encode){self.postMessage({vector:out[0]});return}
 let scores=out.slice(1).map((v:number[],i:number)=>({i,score:v.reduce((sum,x,j)=>sum+x*out[0][j],0)}))
 self.postMessage({matches:scores.sort((a:any,b:any)=>b.score-a.score).slice(0,data.limit||3)})}
 }catch(e){self.postMessage({error:String(e).slice(0,220)})}

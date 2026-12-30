@@ -37,7 +37,7 @@ def fetch(base,params,xml=False):
             last=time.monotonic()
     url=base+('?'+parse.urlencode(params) if params else '')
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=8 if base==PMC else (3 if 'pmcoa.cgi' in base else 5)) as f:
+    with request.urlopen(req,timeout=8 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 5)) as f:
         if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
@@ -160,15 +160,59 @@ def merge(rows):
             for k in ['license','passage','author','doi','year','journal','pmcid']:
                 if not e.get(k) and r.get(k):e[k]=r[k]
     return list(unique.values())
+
+MEDLINE='https://wsearch.nlm.nih.gov/ws/query'
+def medline(q):
+    """Official MedlinePlus.gov topic feed. Never trust a publisher URL supplied by a reader."""
+    def search(term):
+        return fetch(MEDLINE,{'db':'healthTopics','term':term,'retmax':5,'rettype':'brief','tool':'ClaimWell'},True)
+    tree=search(q)
+    if tree.find('./list/document') is None and len(q.split())>1:
+        tree=search(' OR '.join(w for w in q.split() if len(w)>2)[:128] or q)
+    terms={w.rstrip('s') for w in re.findall('[a-z]{3,}',q.lower()) if w not in ('common','high','low','daily','intake','study','effect','prevention','risk')}
+    if not terms:return []
+    concepts={'hypertension':'blood pressure','sodium':'salt','hypertensive':'blood pressure','nausea':'nauseous','cancer':'tumor','flu':'influenza'}
+    def overlap_of(s):
+        words=set(re.findall(r'[a-z0-9]+',s.lower()))
+        roots={w.rstrip('s') for w in words}
+        return {w for w in terms if w in roots or (w in concepts and concepts[w] in s.lower())}
+    seen=set();results=[]
+    for row in tree.findall('./list/document'):
+        url=row.get('url','')
+        if url in seen or not re.fullmatch(r'https://medlineplus\.gov/[a-z0-9-]+\.html',url):continue
+        fields={el.get('name','').lower():''.join(el.itertext()) for el in row.findall('content')}
+        title=clean(fields.get('title'),160)
+        if not title:continue
+        # Avoid clipping negatives or splitting sentences at HTML emphasis boundaries.
+        body=clean(re.sub(r'</?(?:span|b|strong|em|a|i)\b[^>]*>','',fields.get('fullsummary',''),flags=re.I),24000)
+        options=[]
+        for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',body):
+            if not 50<=len(s)<=320 or not s.endswith('.') or '?' in s or re.search(r'\b(?:you|your|call|should|must|dial|emergency|911|dose|mg|take|avoid|stop|he|she|it|they|these|this|those)\b',s,re.I):continue
+            overlap=overlap_of(s)
+            if re.match(r'(?i)^(?:lift|drink|eat|do|make|use|have|try|get|follow|keep|cut|choose|exercise|talk|seek|limit|call|start)\b',s):continue
+            if overlap:options.append((len(overlap),s))
+        joined=overlap_of(title)
+        score,excerpt=max(options,default=(0,''))
+        if not joined and score<2:continue
+        if score<min(len(terms),2):excerpt=''
+        if re.search(r'\bvitamin\s+[a-z]\b',q,re.I) and not re.search(r'\b'+re.escape(re.search(r'\bvitamin\s+[a-z]\b',q,re.I)[0])+r'\b',excerpt,re.I):excerpt=''
+        results.append({'title':title,'url':url,'passage':excerpt,'overlap':score})
+        seen.add(url)
+    return sorted(results,key=lambda r:-r['overlap'])[:3]
+
 def live(terms):
     q=normalize_terms(terms)
-    status={};rows=[];failures={}
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        jobs={pool.submit(pm,q):'PubMed',pool.submit(europe,q):'Europe PMC'}
+    status={};rows=[];failures={};guidance=[]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs={pool.submit(pm,q):'PubMed',pool.submit(europe,q):'Europe PMC',pool.submit(medline,q):'MedlinePlus'}
         for j in as_completed(jobs):
             name=jobs[j]
             try:
                 items=[r for r in j.result() if r]
+                if name=='MedlinePlus':
+                    guidance=items
+                    status[name]='ok' if items else 'empty'
+                    continue
                 status[name]='ok' if any('pmid' in r for r in items) else 'empty'
                 rows.extend(items)
             except Exception as exc:
@@ -193,4 +237,4 @@ def live(terms):
         hits=len(words.intersection(w.rstrip('s') for w in re.findall(r'[a-z0-9-]+',r['title'].lower())))
         weight={'guideline':3,'review':3,'trial':2,'observational':1,'other':0}[r['type']]
         return hits*2+weight,r['year'],r['pmid']
-    return {'checked':stamp(),'providers':status,'failures':failures,'records':sorted(records,key=rank,reverse=True)}
+    return {'checked':stamp(),'providers':status,'failures':failures,'guidance':guidance,'records':sorted(records,key=rank,reverse=True)}
