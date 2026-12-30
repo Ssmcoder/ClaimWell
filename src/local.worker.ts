@@ -6,7 +6,7 @@ env.localModelPath='/models/'
 env.useBrowserCache=false
 env.useWasmCache=false
 
-// Only published weights are cached. Text, files and inference results never enter this cache.
+// Only published model weights and the pinned inference runtime are cached. Text, files and inference results never enter this cache.
 const downloads=new Map<string,number>()
 const originalFetch=env.fetch
 async function weights(url:URL,sha:string){
@@ -69,6 +69,9 @@ wasm.numThreads=1
 let speech:any, embed:any
 self.onmessage=async({data})=>{
 try{
+// Load the pinned runtime through the same verified, retryable path as the models.
+const binary=await weights(new URL('/ort/ort-wasm-simd-threaded.asyncify.wasm',location.origin),'ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec')
+wasm.wasmBinary=await binary.arrayBuffer()
 if(data.pairs){
  const path='Xenova/nli-deberta-v3-xsmall'
  const tokenizer=await AutoTokenizer.from_pretrained(path,{local_files_only:true})
