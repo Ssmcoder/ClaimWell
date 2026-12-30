@@ -1,0 +1,4769 @@
+{
+ "source": "https://api.crossref.org/journals/2581-9895/works?rows=1000&select=title,DOI,ISSN,published,update-to",
+ "asof": "2026-12-30",
+ "items": [
+  {
+   "title": [
+    "Protocol of a randomized controlled study to evaluate the efficacy of Shwadanshtradi Taila Abhyanga in pain management of Janusandhigata Vata vis-à-vis knee osteoarthritis"
+   ],
+   "DOI": "10.4103/jras.jras_101_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Natural language processing in Ayurveda: Unlocking the wisdom of ancient Ayurveda texts with artificial intelligence"
+   ],
+   "DOI": "10.4103/jras.jras_101_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Ayurveda interventions and lifestyle versus lifestyle interventions alone in grade I and II non-alcoholic fatty liver disease: Protocol for a multicenter exploratory pilot randomized controlled trial"
+   ],
+   "DOI": "10.4103/jras.jras_106_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Need for therapeutic drug monitoring of Ayurveda medicines, therapy, and probable executable plans"
+   ],
+   "DOI": "10.4103/jras.jras_110_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Kaishora Guggulu and Madhusnuhi Rasayana in the management of gout (Vatarakta): An open-label single-arm prospective study"
+   ],
+   "DOI": "10.4103/jras.jras_115_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic perspective in the management of Angelman syndrome"
+   ],
+   "DOI": "10.4103/jras.jras_117_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Public health research in Ayurveda and Traditional, Complementary, and Integrative Medicine (TCIM): An inclusive framework integrating medical anthropology, behavioral, and social dimensions"
+   ],
+   "DOI": "10.4103/jras.jras_120_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Evaluation of Rajapravartani Vati and Saraswatarishta in dysmenorrhea: A study protocol for a single-arm, multicenter, and community-based study"
+   ],
+   "DOI": "10.4103/jras.jras_124_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrative proteomics and metabolomics for biochemical and immunological insights"
+   ],
+   "DOI": "10.4103/jras.jras_124_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comprehensive Ayurveda Management of Achalasia Cardia: Clinical Insights from a Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_131_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Therapeutic potential of Uttar Basti and Varunshigravadi Ghanvati in the management of urethral stricture: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_133_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda interventions in the management of avascular necrosis of femoral head: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_13_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Guiding principles for determining Panchamahabhuta in new entities"
+   ],
+   "DOI": "10.4103/jras.jras_140_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of urethral stricture with an Ayurvedic treatment regimen including Uttarabasti: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_144_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The imperative of Ayurveda Rasayana in geriatric healthcare: A promising paradigm for enhancing longevity"
+   ],
+   "DOI": "10.4103/jras.jras_144_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A prospective, randomized, parallel-group, comparative clinical trial to evaluate the combined efficacy of Gandhaka Rasayana and Vachadi Lepa compared to standard treatment in the management of Pama (Scabies) in children: A study protocol of a pilot study"
+   ],
+   "DOI": "10.4103/jras.jras_146_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda approaches and current research evidence for senile osteoporosis in the field of Ayurveda: A scoping review"
+   ],
+   "DOI": "10.4103/jras.jras_151_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A scoping review of scholarly publications on association of Prakriti and gut microbiome"
+   ],
+   "DOI": "10.4103/jras.jras_152_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Viruddha Ahara (incompatible foods) with special reference to food combinations in the current era and its impact on health"
+   ],
+   "DOI": "10.4103/jras.jras_157_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of vernal keratoconjunctivitis (Kaphaja Abhishyanda): A case report"
+   ],
+   "DOI": "10.4103/jras.jras_159_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Latent pathologies: The role of Deepana and Pachana in managing Leena Dosha and modern health challenges"
+   ],
+   "DOI": "10.4103/jras.jras_169_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of a Surgical Site Infection using Herbal Fumigation (Vrana Dhoopan) and Ayurvedic Interventions: A Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_171_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Exploring the depth of Ayurvedic healing: A critical review of the book “Saphalamee Vaidya Jeevitham” by Dr MR Vasudevan Namboothiri"
+   ],
+   "DOI": "10.4103/jras.jras_172_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Indigenous ethno-dietary wisdom, ayurveda, and traditional health practices: The public health relevance of the SAMPADA model"
+   ],
+   "DOI": "10.4103/jras.jras_173_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical evaluation of Shvadamstradi Kashaya and Hajarulayahuda Bhasma in the management of Mutrashmari (urolithiasis): A single-arm, prospective, interventional study"
+   ],
+   "DOI": "10.4103/jras.jras_175_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of endometriosis-associated subfertility: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_175_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Maternal–fetal outcomes and safety of Ayurvedic interventions in hypertensive disorders of pregnancy: A systematic review"
+   ],
+   "DOI": "10.4103/jras.jras_177_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of varicose ulcer complicated with class II cellulitis through multimodal Ayurvedic interventions: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_17_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Incompatible diet as a potential contributor to acne: A scoping review with an integrative approach"
+   ],
+   "DOI": "10.4103/jras.jras_180_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Role of Ayurveda therapeutic approach in systemic sclerosis: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_181_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Bridging Ayurveda and modern neurology: A Co.M.S. (collaborative medicine and science) approach to Alzheimer’s disease"
+   ],
+   "DOI": "10.4103/jras.jras_186_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Moringa oleifera as an Ayurvedic Rasayana: Implications for the maternal–placental–fetal axis—A systematic review"
+   ],
+   "DOI": "10.4103/jras.jras_188_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Therapeutic aspect of Yoga therapy for musculoskeletal health of elderly: A mechanistic review"
+   ],
+   "DOI": "10.4103/jras.jras_191_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of ischemic ulcer in peripheral arterial disease using Panchakarma and leech therapy: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_192_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Prajasthapana Mahakashaya Ksheerabasti along with oral medication on low amniotic fluid index: A case series"
+   ],
+   "DOI": "10.4103/jras.jras_193_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Drakshaguduchyadi Kashaya Ghanavati administered as K avala (mouth rinse) in the management of Mukhapaka (stomatitis): Study protocol for an exploratory open-label randomized controlled trial"
+   ],
+   "DOI": "10.4103/jras.jras_194_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical assessment of the efficacy of Ayurvedic management in PCOS: Study protocol for a randomized open-label standard control trial"
+   ],
+   "DOI": "10.4103/jras.jras_199_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrated yoga and Ayurveda therapy for geriatric depression: A case series highlighting the safety and synergistic value of integrative healthcare"
+   ],
+   "DOI": "10.4103/jras.jras_201_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of Golfer’s elbow using Marma therapy and Agnikarma: A Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_206_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "An open-label, randomized, parallel-group, active-controlled clinical trial protocol to evaluate the efficacy and safety of Astangalavana and Srikhandasava as add-on Ayurvedic interventions in alcohol dependence (Madatyaya)"
+   ],
+   "DOI": "10.4103/jras.jras_218_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ten years disease-free survival of stage III squamous cell carcinoma of pyriform fossa in an elderly patient with comorbidities achieved with multimodal Ayurvedic intervention along with conventional cancer treatment: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_219_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "An effective Ayurveda management of Sarvangavata W.S.R. to Guillain–Barre syndrome: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_227_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of fibromyalgia in elderly women: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_228_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Gokshuradi Kwatha and Kakubhadi Churna in newly diagnosed cases of Stage 1 essential hypertension: A protocol for an open-label randomized comparative parallel group study"
+   ],
+   "DOI": "10.4103/jras.jras_228_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Designing and validation of a Yoga protocol for the quality of life and health of the elderly"
+   ],
+   "DOI": "10.4103/jras.jras_233_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Nurturing change: Unraveling breastfeeding trends, implications, and progress paths"
+   ],
+   "DOI": "10.4103/jras.jras_236_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of Bell’s palsy using Murdhni Taila and Shaman Aushadhi: A Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_236_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic functional food as a preventive strategy for mild cognitive impairment in the elderly: A narrative review"
+   ],
+   "DOI": "10.4103/jras.jras_237_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "NAMASTE portal, data analysis, and understanding of Ayurveda medical records: An initial evaluation"
+   ],
+   "DOI": "10.4103/jras.jras_241_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "From Doshas to the biological intelligence of Prakriti: Ayurgenomics as a bridge to intelligent healthcare systems"
+   ],
+   "DOI": "10.4103/jras.jras_244_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrating Panchakarma in contemporary clinical practice: Enhancing therapeutic efficacy"
+   ],
+   "DOI": "10.4103/jras.jras_245_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Physiological effects of Meditation (Dhyana): A short review of study results from the past 5 years"
+   ],
+   "DOI": "10.4103/jras.jras_249_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Mahatiktakam Ghrita as Avapeedak Snehapan in the management of Rakta Arsha (first-degree bleeding hemorrhoids): A study protocol for a single-arm, open-label clinical trial"
+   ],
+   "DOI": "10.4103/jras.jras_251_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of leech therapy (hirudotherapy) combined with Ayurveda intervention in macular branch retinal vein occlusion in a case of sarcoidosis: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_253_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prevention and management of cognitive impairment in the elderly: A review of published studies on Ayurvedic interventions"
+   ],
+   "DOI": "10.4103/jras.jras_255_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Danish ban on Ashwagandha: Truth, evidence, ethics, and regulations"
+   ],
+   "DOI": "10.4103/jras.jras_257_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Systematic exposition of accessibility, affordability, and care-seeking trends in Ayurveda and traditional medicine based health care services in the perspective of health, social and economic indicators: The paramount priority of health systems research"
+   ],
+   "DOI": "10.4103/jras.jras_259_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda intervention in the management of pityriasis versicolor in adolescents: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_263_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The importance of scientific quality writing in clinical research"
+   ],
+   "DOI": "10.4103/jras.jras_264_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Successful management of posterior horseshoe anal fistula with interception of fistulous tract with application of Ksharsutra: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_266_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Network pharmacology with molecular docking-based anti-aging activity of Vayasthapana Mahakashaya: Computational study"
+   ],
+   "DOI": "10.4103/jras.jras_267_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of Guillain–Barre Syndrome through Basti (Medicated Enema) and Composite Ayurveda Treatment: A Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_268_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Ayurvedic interventions on pain management of Vishvachi vis-à-vis cervical radiculopathy in geriatric patients: A case series"
+   ],
+   "DOI": "10.4103/jras.jras_269_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Analysis of Ayurveda Pathya Aahara on geriatrics intrinsic capacity indicators: A review"
+   ],
+   "DOI": "10.4103/jras.jras_270_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Exploring the outcome and safety of Ayurvedic treatments for dry eye disease: A protocol for systematic review"
+   ],
+   "DOI": "10.4103/jras.jras_271_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Closing the evidence-to-policy chasm in TCIM: Through policy research and evidence-informed governance"
+   ],
+   "DOI": "10.4103/jras.jras_271_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A systematic review assessing the potential of Ayurveda and Yoga to enhance cognitive functions in the elderly: Recent trends"
+   ],
+   "DOI": "10.4103/jras.jras_273_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Kaishore Guggulu and Asanadi Kwatha in newly diagnosed mild-to-moderate type 2 diabetes mellitus: Protocol for an open-label, randomized, parallel-group comparative exploratory study"
+   ],
+   "DOI": "10.4103/jras.jras_27_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Nidigdhikadi Kwatha and Ghritayavadi Dhumapana in the management of mild (Grade-I) chronic obstructive pulmonary disease: Study protocol of an open-label randomized parallel-group exploratory study"
+   ],
+   "DOI": "10.4103/jras.jras_280_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Vaidyakulguru Mahakavi Shri Krishnaram Bhatta (1849–1898): A great versifier of Ayurveda therapeutics"
+   ],
+   "DOI": "10.4103/jras.jras_281_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prabhakar Joshi Nana- Vaidya who revolutionized affordable panchakarma treatments"
+   ],
+   "DOI": "10.4103/jras.jras_284_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of Lyme disease through Ayurveda intervention: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_288_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrating Ayurveda strategies in the management of primary open-angle glaucoma in the elderly: Insights and recommendations"
+   ],
+   "DOI": "10.4103/jras.jras_291_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical evaluation of Jatiphaladya Churna and Chitrakadi Gutika in the management of Grahani (Irritable Bowel Syndrome): A prospective, multicentric, open-label study"
+   ],
+   "DOI": "10.4103/jras.jras_292_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Kabiraj Krishna Chandra Tripathy Sharma: The visionary behind Orissa’s first Ayurveda pharmacy"
+   ],
+   "DOI": "10.4103/jras.jras_293_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical evaluation of Pushyanug Churna in the management of bacterial vaginosis: A prospective single-arm multicenter pilot study"
+   ],
+   "DOI": "10.4103/jras.jras_298_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Editorial Board"
+   ],
+   "DOI": "10.4103/jras.jras_298_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparative efficacy of Kushmandaka Ghrita and Brahmi Ghrita in the management of mild neurocognitive disorder: A randomized controlled pilot study"
+   ],
+   "DOI": "10.4103/jras.jras_2_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayush-GMH as an add-on to vitamin E in Grade I and II non-alcoholic fatty liver disease: A study protocol for double-blind randomized placebo-controlled clinical trial"
+   ],
+   "DOI": "10.4103/jras.jras_300_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Pandit Brajabandhu Tripathy Sharma: An eminent luminary in the diverse realms of Orissa’s Ayurveda heritage"
+   ],
+   "DOI": "10.4103/jras.jras_303_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrating Traditions: Dr. Janki Nath Hakim’s Impact on Ayurveda and Unani Medicine in India"
+   ],
+   "DOI": "10.4103/jras.jras_305_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrating Ayush into geriatric care: A holistic approach to address healthcare needs of India’s aging population"
+   ],
+   "DOI": "10.4103/jras.jras_306_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparative efficacy of Panchtikta Guggulu Ghrita and Brihat Marichadya Taila with and without diet and lifestyle advocacy in improving clinical outcomes and QoL in psoriasis: A prospective open-label randomized controlled study"
+   ],
+   "DOI": "10.4103/jras.jras_307_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Vaidya Bapalal G Shah-A botanist Vaidya who made significant contributions to the field of dravyaguna"
+   ],
+   "DOI": "10.4103/jras.jras_308_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Honoring the luminaries of Ayurveda: A legacy of excellence"
+   ],
+   "DOI": "10.4103/jras.jras_308_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic surgical approach for the management of pilonidal sinus with minimally invasive Kshara Karma technique: A case series"
+   ],
+   "DOI": "10.4103/jras.jras_309_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Namaste Portal to Inclusion of Ayush Morbidity Codes in WHO ICD-11 – Global Landmarks in Ayush Informatics"
+   ],
+   "DOI": "10.4103/jras.jras_312_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of primary hypothyroidism-associated hyperprolactinemia through Pradhamana Nasya Karma and Jalakumbhi Kshara: A case series"
+   ],
+   "DOI": "10.4103/jras.jras_314_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda Approach in the Management of Hypertensive Retinal Hemorrhage: A Case Report"
+   ],
+   "DOI": "10.4103/jras.jras_315_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Life of Ashtavaidyan Thaikat Narayanan Mooss: Contributions to Ayurveda and literature"
+   ],
+   "DOI": "10.4103/jras.jras_315_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of oral Swarnaprashana and Ayurveda therapeutic interventions versus occupational therapy in children with autism spectrum disorder and sensory processing abnormalities: A protocol of an open-label, randomized controlled study"
+   ],
+   "DOI": "10.4103/jras.jras_316_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Life profile of Panavally C. Krishnan Vaidyan: His enduring journey as a social reformer and healer"
+   ],
+   "DOI": "10.4103/jras.jras_316_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayush-based medical and wellness tourism: Research and development insights into practices, scope, and assessment of socio-economic impact"
+   ],
+   "DOI": "10.4103/jras.jras_316_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of infantile atopic dermatitis: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_31_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Policy framework for clinical research and healthcare in integrative medicine: Need for harmonizing medical cultures, ethics, and regulations"
+   ],
+   "DOI": "10.4103/jras.jras_31_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Ayurvedic treatment in Asthimajja Vidradhi (chronic osteomyelitis) of maxillary bone: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_320_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Scope of Ayurveda treatment in Myopia: A systematic review of current trends"
+   ],
+   "DOI": "10.4103/jras.jras_321_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Pandit Srinivasa Narayana Iyengar: A pioneer who revived Ayurveda in the Tamil region and advocated for the combined recognition of Ayurveda and Siddha"
+   ],
+   "DOI": "10.4103/jras.jras_322_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Gut–brain axis and cognitive health in the elderly: Contemporary evidence and Ayurvedic perspectives"
+   ],
+   "DOI": "10.4103/jras.jras_323_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Kabiraj Laxman Mishra: A pioneer of Ayurveda and social welfare in Odisha"
+   ],
+   "DOI": "10.4103/jras.jras_324_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of oral polyp with Ksharasutra: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_324_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effectiveness of integrating an Ayurvedic protocol to lifestyle modifications in reducing cardiovascular disease risk: A hospital-based randomized trial"
+   ],
+   "DOI": "10.4103/jras.jras_326_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Bridging tradition and innovation: The imperative role of translational research in Ayurveda clinical practice"
+   ],
+   "DOI": "10.4103/jras.jras_328_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Padma Shri Dr. K. Rajagopalan: An exemplary physician who blended the wisdom of traditional Ayurveda with the advancements of modern medicine"
+   ],
+   "DOI": "10.4103/jras.jras_329_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prevalence of Ayurvedic etiological factors associated with cardiovascular disease risk among adolescents: A cross-sectional study"
+   ],
+   "DOI": "10.4103/jras.jras_330_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Sarvatantra Swatantra Kaikulangara Rama Varier - An illustrious polymath who enriched the Ayurveda literature"
+   ],
+   "DOI": "10.4103/jras.jras_333_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Dr. B. Vaidyanathan: A torchbearer of classical Ayurveda and integrative healing in modern India"
+   ],
+   "DOI": "10.4103/jras.jras_334_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Rasacharya Pandit Chivukula Satyanarayanasastry: A proponent of Rasa Chikitsa and a distinguished litterateur who enriched Ayurveda through Telugu literature"
+   ],
+   "DOI": "10.4103/jras.jras_336_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical management of intratonsillar abscess (Tundikeri) using Ayurvedic interventions: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_338_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A journey through the inspiring life of Brahmasri VMC Sankaran Namboodirippad: An eminent toxicologist and an ardent guru"
+   ],
+   "DOI": "10.4103/jras.jras_339_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Ayurveda interventions in the management of Anantavata (trigeminal neuralgia): A case report"
+   ],
+   "DOI": "10.4103/jras.jras_340_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A walk through the life of luminary Prof. Madhusudan Shastri"
+   ],
+   "DOI": "10.4103/jras.jras_342_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical evaluation of Indukanta ghrita and Trayodashanga guggulu in the management of rheumatoid arthritis: A prospective open-label single-arm multicentric clinical trial"
+   ],
+   "DOI": "10.4103/jras.jras_346_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of post-herpetic neuralgia following Herpes Zoster Maxillaris: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_347_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Life profile of Chittattinkara N. Krishna Pillai Vaidyan: A genius and compassionate legend of Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_348_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The effects of complementary and alternative medicine therapies on individuals with autism spectrum disorder: A systematic review"
+   ],
+   "DOI": "10.4103/jras.jras_349_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of leech therapy on biomarkers of angiogenesis in chronic non-healing ulcers: A pilot randomized study"
+   ],
+   "DOI": "10.4103/jras.jras_34_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Padmasree Dr. P.R. Krishnakumar – A life truly ahead of time"
+   ],
+   "DOI": "10.4103/jras.jras_351_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Professor Namburi Hanumanta Rao: A master innovator who shaped Ayurveda Pharmaceutics"
+   ],
+   "DOI": "10.4103/jras.jras_352_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Vaidya Brahmasree O. Kesavan Nadar Swami: The pioneer who has elevated the prominence of Marma Sastra in the curriculum of Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_355_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Strengthening traditional medicine through collaboration: A glimpse into the CCRAS–WHO-SEARO and Country Office India initiatives"
+   ],
+   "DOI": "10.4103/jras.jras_355_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Life profile of Vaidyabhooshanam K. Raghavan Thirumulpadu – An exemplary legend in Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_357_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of multiple traumatic wounds (Sadyovrana) using an Ayurvedic approach: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_357_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prof. Dinkar Govind Thatte - An exceptional educator and a renowned researcher in Ayurvedic Anatomy"
+   ],
+   "DOI": "10.4103/jras.jras_358_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Arya Vaidyan N Rama Varier: Proponent of Ayurveda traditions in Tami Nadu"
+   ],
+   "DOI": "10.4103/jras.jras_366_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Ayurveda interventions in the treatment of Kitibha Kushta (psoriasis) in a pediatric patient: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_366_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Efficacy of Yashtimadhu Ghrita anal infiltration versus topical diltiazem in chronic anal fissure: Protocol for an open-label randomized controlled trial"
+   ],
+   "DOI": "10.4103/jras.jras_366_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Dr. Roop Lal Sharma: A pioneer who revived Ayurveda education in Jammu and Kashmir"
+   ],
+   "DOI": "10.4103/jras.jras_369_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Conservative Ayurvedic management of pediatric hematochezia (Sahaja Arsha): A case report"
+   ],
+   "DOI": "10.4103/jras.jras_370_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Ayurveda interventions on benign prostate hyperplasia: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_371_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Professor Damodar Joshi: A life that shaped the Ayurveda Pharmaceutics"
+   ],
+   "DOI": "10.4103/jras.jras_372_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparing the therapeutic potential of Drakshadi Kashaya against Mrudweekadi kashaya as adjunct to a multimodal Ayurveda approach in alcohol dependence: A parallel-arm randomized controlled study"
+   ],
+   "DOI": "10.4103/jras.jras_373_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The legacy of Kaviraj Gananath Sen: Bridging traditions in Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_374_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Life profile of Prof. Premvati Tewari: A visionary who pioneered the specialties of Prasuti Tantra, Stree-Roga, and Balaroga"
+   ],
+   "DOI": "10.4103/jras.jras_375_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Kaviraj Gangadhar Roy: Catalyst of Ayurveda’s revival in the 19th century"
+   ],
+   "DOI": "10.4103/jras.jras_376_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Evaluation of the therapeutic effect of Vishwadi Kwatha in the management of post-operative pain: An exploratory randomized controlled clinical trial"
+   ],
+   "DOI": "10.4103/jras.jras_377_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prof. G Srinivasa Acharya: A guiding light and a skilled practitioner"
+   ],
+   "DOI": "10.4103/jras.jras_379_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Study protocol of a prospective randomized, double-blind, placebo-controlled clinical trial on the efficacy and safety of AYUSH-SR tablet in the management of stress among university students"
+   ],
+   "DOI": "10.4103/jras.jras_382_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Dr. Sitikantha Das: A legacy of healing, education, and innovation in Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_384_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda clinical methods series-II: Standardized Ayurveda-based clinical methods for diagnosis of Kasa and Shwasa—A book review"
+   ],
+   "DOI": "10.4103/jras.jras_388_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Prevalence of diabetic peripheral neuropathy and its relationship with Prakriti among patients with type 2 diabetes mellitus in Bengaluru: A cross-sectional study"
+   ],
+   "DOI": "10.4103/jras.jras_389_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Anjana Karma in ocular therapy: Clinical insights into a topical and noninvasive approach: A narrative review"
+   ],
+   "DOI": "10.4103/jras.jras_394_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Operationalizing patient-centred cross-referral frameworks for integrative healthcare: Aligning patient preferences with continuity of care"
+   ],
+   "DOI": "10.4103/jras.jras_395_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Real-world adherence and tolerability of an Ayurvedic regimen in rheumatoid arthritis: Study protocol for a multicenter, single-arm, open-label clinical study"
+   ],
+   "DOI": "10.4103/jras.jras_396_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Establishing clinical standards for traditional medicine: The imperative for transparent evidence-to-consensus methodologies"
+   ],
+   "DOI": "10.4103/jras.jras_396_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Panchakarma in the management of cerebral palsy: A systematic review"
+   ],
+   "DOI": "10.4103/jras.jras_397_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of chronic exfoliative cheilitis (Vataja Oshthagata Roga): A case report"
+   ],
+   "DOI": "10.4103/jras.jras_410_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical evaluation of an Ayurvedic formulation, Drakshavaleha, in the management of iron deficiency anemia: An open-label prospective clinical study"
+   ],
+   "DOI": "10.4103/jras.jras_413_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda based clinical methods for examination of Prameha Roga: A book review of Ayurveda clinical methods series-IV"
+   ],
+   "DOI": "10.4103/jras.jras_414_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of bee-humming breathing (Bhramari Pranayama) and alternate nostril breathing (Nadishudhi Pranayama) on the level of concentration: A randomized controlled trial"
+   ],
+   "DOI": "10.4103/jras.jras_416_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Geriatric healthcare: Exploring the preventive and therapeutic potential of Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_421_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The convergence of empirical Ayurveda and evidence based research: Redefining modern healthcare through Ayurveda"
+   ],
+   "DOI": "10.4103/jras.jras_422_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparative evaluation of quality of life in Bhagandara (fistula-in-ano) patients treated with manually and mechanically prepared Ksharasutra: A double-blind randomized controlled trial"
+   ],
+   "DOI": "10.4103/jras.jras_425_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurveda: Integrating scientific advances and technological developments for a global future"
+   ],
+   "DOI": "10.4103/jras.jras_447_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Implementing a translational approach in the Ayurveda curriculum – Illuminating Ayurveda wisdom with scientific and technological advancements"
+   ],
+   "DOI": "10.4103/jras.jras_448_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The integration of modern scientific advances and technological developments in Ayurveda: The need for an inclusive approach"
+   ],
+   "DOI": "10.4103/jras.jras_451_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Health status and non communicable disease profile of women and children belonging to scheduled castes in selected areas of Thiruvanathapuram district of Kerala: Findings from the 2021-2022 cross sectional survey"
+   ],
+   "DOI": "10.4103/jras.jras_452_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "“Ayurveda-based clinical methods for examination of skin diseases (Twak Vikara)”: An approach featuring relevance of Ayurveda diagnostic methods—A book review"
+   ],
+   "DOI": "10.4103/jras.jras_465_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "The science and strategy of Ayurveda combination therapy: Opportunities, challenges, and future directions"
+   ],
+   "DOI": "10.4103/jras.jras_46_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Conceptual and scientific dimensions of Ayurveda biology: Relevance, research trajectories and way forward"
+   ],
+   "DOI": "10.4103/jras.jras_478_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Reinforcing the scientific and public health values of the Central Council for Research in Ayurvedic Sciences–World Health Organization collaboration: A focused commentary"
+   ],
+   "DOI": "10.4103/jras.jras_492_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Development and validation of the questionnaire to assess the knowledge, attitude, and practice of pharmacovigilance among registered Ayurvedic practitioners in India"
+   ],
+   "DOI": "10.4103/jras.jras_51_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic therapy as an adjunct in the management of Parkinson’s disease: A case report of symptom improvement and reduction in L-DOPA requirement"
+   ],
+   "DOI": "10.4103/jras.jras_56_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Reinterpreting Ayurvedic fundamentals in the light of modern science: Rationale and imperatives"
+   ],
+   "DOI": "10.4103/jras.jras_57_26",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Role of Ayurveda multimodal therapy in the management of acute-on-chronic bilateral subdural hematoma with mass effect: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_59_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of chronic plaque psoriasis with Ayurveda therapeutic regimen: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_5_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of iontophoresis with Dashamoola Kwatha: A unique approach in the management of Vatakantaka (plantar fasciitis)—A case report"
+   ],
+   "DOI": "10.4103/jras.jras_60_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Review of published case reports on diagnostic and therapeutic approach of chronic kidney disease through Ayurveda: A scoping review"
+   ],
+   "DOI": "10.4103/jras.jras_70_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparative efficacy of Punarnavadi Kwath and Sadabhadradi Churna with conventional standard of care in the management of chronic kidney disease: Protocol of an open-label randomized controlled pilot study"
+   ],
+   "DOI": "10.4103/jras.jras_72_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Effect of Kasisadi oil and oral Ayurvedic medications in the management of venous leg ulcer: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_73_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Expansion of the scope of Srotas with respect to its synonyms"
+   ],
+   "DOI": "10.4103/jras.jras_77_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of acoustic blast trauma-induced unilateral sensorineural hearing loss in child through Ayurveda: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_79_24",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Expanding the scope of Agni: Principles and clinical applications in modern digestive and metabolic perspectives"
+   ],
+   "DOI": "10.4103/jras.jras_79_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Expanding the Scope of Ama: A Systems Biology Framework for Metabolic and Immune Disorders"
+   ],
+   "DOI": "10.4103/jras.jras_80_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Broadening the operational framework of Bija, Bijabhaga, Bijabhagavayava, and Bijadushti concepts for the prevention and management of genetic disorders"
+   ],
+   "DOI": "10.4103/jras.jras_83_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Developing experimental models for analyzing Panchamahabhuta: A conceptual and methodological framework"
+   ],
+   "DOI": "10.4103/jras.jras_84_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integration and interpretation of X-ray in Ayurveda diagnosis: A perspective"
+   ],
+   "DOI": "10.4103/jras.jras_85_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Functional and systems perspectives on Ayurveda Dosha subtypes"
+   ],
+   "DOI": "10.4103/jras.jras_86_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A perspective on excreted metabolites (Malas) as a non-invasive tool for assessing Dosha-Dhatu balance"
+   ],
+   "DOI": "10.4103/jras.jras_88_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Consideration of structural and functional entities of modern biology under the Ayurvedic concept of Dhatu"
+   ],
+   "DOI": "10.4103/jras.jras_90_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "An observational cross-sectional survey study on the health-related demographic profile of women and children from the scheduled caste community in Gwalior District, Madhya Pradesh, India"
+   ],
+   "DOI": "10.4103/jras.jras_93_23",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic management of Terminal ileitis: A case report"
+   ],
+   "DOI": "10.4103/jras.jras_9_25",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Editorial"
+   ],
+   "DOI": "10.4103/jras_20170101_vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Punarnavadi Mandura and Dadimadi Ghrita in the Management of Iron Deficiency Anemia: A Prospective Open-label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0001",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Ashokarishta, Ashvagandha Churna and Pravala Pishti in the Management of Menopausal Syndrome: A Prospective Open-label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0002",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Vyoshadi Guggulu and Haritaki Churna in the Management of Obesity: A Prospective Open-label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0003",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "An Open Label Efficacy Study of Amrita Guggulu and Pinda Taila in the Management of Hyperuricemia in Gout (Vatarakta) Patients"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0004",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A Cross-sectional Community-based Study on Healthcare seeking Behavior of Elderly Women for Urogenital Symptoms"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0005",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Approaches for integrating Ayurveda with Conventional System in a Multispeciality Hospital for Management of Osteoarthritis (Knee)"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0006",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CCRAS RESEARCH POLICY: A PROFILE"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0007",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Chyavanaprasha on Aging in Apparently Healthy Elderly Subjects: A Prospective, Open-label, Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0008",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy of Ayurvedic Formulations<i>Rajahpravartini Vati, Varunadi Kashaya</i>and<i>Kanchanar Guggulu</i>in the Management of Polycystic Ovary Syndrome: A Prospective, Open-label, Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0009",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Iron Deficiency Anemia"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0010",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Rheumatoid Arthritis"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0011",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of<i>Navayasa Churna</i>in the Management of Iron Deficiency Anemia"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0012",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CCRAS Vision Document 2030: A Short Appraisal"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0013",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Observation of<i>Haridrakhanda</i>in the Management of<i>Sheetapitta</i>with respect to Urticaria: A Retrospective Cohort"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0014",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Management of Irritable Bowel Syndrome"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0015",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Obesity and Dyslipidemia"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0016",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Osteopenia/Osteoporosis"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0017",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of Premature Ejaculation (<i>Shukragata vata</i>) with<i>Erandamoola basti</i>and<i>Vanari kalpa</i>: A Clinical Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0018",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Development of Standardized Prakriti Assessment Tool: An Overview of Ongoing CCRAS Initiatives"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0019",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Health Care seeking Trends in Ayurveda Clinical Research Facilities: A Central Council for Research in Ayurvedic Sciences Standpoint"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0020",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "National AYUSH Morbidity and Standardized Terminology Portal: A Short Appraisal"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0021",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Common Eye Diseases"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0022",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of “Vasavaleha” in the Management of Stable Chronic Bronchitis: A Prospective Open Label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0023",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of Classical Ayurvedic Formulations <i>Simhanada Guggulu</i> and <i>Brihat Saindhavadi Taila in</i> the Management of Rheumatoid Arthritis (<i>Amavata</i>): A Multicentric Open Label Prospective Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0024",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of <i>Mahatriphaladya Ghrita</i> in the Management of Allergic Conjunctivitis: A Prospective Open Label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0025",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Selected Ayurvedic Formulations in Gynecological Disorders: A Clinical Safety and Pharmacoepidemiological Perspective"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0026",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comprehensive Integrated Format for Systematic Documentation of Cancer Management through Ayurveda Interventions"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0027",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Nonhealing Ulcer treated with <i>Jalaukāvacāraṇa</i> (Bloodletting): A Single Case Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0028",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Spinal Injury-induced Paraplegia Improvement after Panchakarma"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0029",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integrated Ayurvedic and Allopathy Module of Management in Avaranajanya Madhumeha with Vibanda: Type II Diabetes with Metabolic Syndrome and Chronic Constipation"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0030",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Consequences of <i>Madhurarasa Atiyoga</i>: A Case–Control Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0031",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic Clinical Case Reporting: Need for Development of Consensus-based Supplementary Guidelines to Case Reporting Guidelines"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0032",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy of Classical Ayurvedic Formulations<i>Vatari Guggulu, Rasnasaptaka Kashaya</i>, and<i>Brihat Saindhavadya Taila</i>in the Management of Rheumatoid Arthritis<i>(Amavata)</i>: An Open-label Prospective Randomized Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0033",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Evaluation of<i>Vyoshadi Guggulu</i>and<i>Haritaki Churna</i>in the Management of Dyslipidemia: A Multicenter Prospective Clinical Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0034",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of Three Source Drugs of Trivrut on Purishaja Anaha (Constipation): Randomized Comparative Double-blind Clinical Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0035",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Integration of AYUSH (Ayurveda and Yoga) with National Programme for Prevention and Control of Cancer, Diabetes, Cardiovascular Diseases and Stroke (NPCDCS): An Appraisal of Central Council for Research in Ayurvedic Sciences Research and Development Initiatives"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0036",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "An Analytical Review of<i>Acharya</i>Charaka\\'s Perspective of Diet in Pramehi W.S.R. to Honey, Semidigested Foods, and Aged Grains"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0037",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "<i>Garbha Samskar:</i>Ayurveda Way of Epigenetic Programming"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0038",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Abhighataja Katigraha: A Case Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0039",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Idiopathic Isolated (Right) Complete Oculomotor Nerve Palsy Management with Ayurvedic Treatment"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0040",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of <i>Sarasvata Ghrita</i> in the Management of Cognitive Deficit–A Prospective Open Label Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0041",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of <i>Ashwagandha</i> and <i>Mandookaparni</i> in the Management of <i>Manodwega</i> (Generalized Anxiety Disorder)"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0042",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of<i>Brahmi Ghrita</i>and<i>Jyotishmati Taila</i>in the Management of Cognitive Deficit in Children"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0043",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy/Safety of Therapeutic Combination;<i>Kshirbala Taila Matra Basti, Vatari Guggulu, Maharasnadi Kwatha</i>and<i>Narayan Taila</i>in the Management of Osteoarthritis Knee (<i>Sandhivata</i>): A Prospective Open Label Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0044",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "<i>Jalaukavacharana</i> (Leech Application) in Pain Management: A Pilot Open-Label Clinical Trial"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0045",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of <i>Nisha Katakadi Kashaya</i> and <i>Yashada Bhasma</i> in the Management of Type-2 Diabetes Mellitus (<i>Madhumeha</i>) : A Multicentre, Open Label Prospective Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0046",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations as <i>Rasayana</i> in Apparently Healthy Elderly Persons: A Pharmacoepidemiological Perspective"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0047",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of <i>Agantuja Vrana</i> (Non-healing Traumatic Wound) by <i>Madhukadi Yoga</i>: A Single Case Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0048",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy of an Ayurvedic Formulation in the Management of Dengue: A Short Report"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0049",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Generation of Evidence on Clinical Safety and Efficacy of Classical Ayurveda Formulations: A Short Appraisal of CCRAS Initiatives"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0050",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Comparative Efficacy of Shirishavaleha Prepared by Water and Kanji as Liquid Media in the Management of Bronchial Asthma&amp;mdash;A Double-blind Randomized Clinical Trial"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0051",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of Efficacy of Mahatriphaladya Ghrita and Anu Taila Nasya in the Management of Computer Vision Syndrome"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0052",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "A Standard Controlled Clinical Study of Varuna Shigru Guggulu and Bala Taila Matra Basti in the Management of Mootraghata (Benign Prostatic Hyperplasia)"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0053",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Impact of Availability of Services on Health Care Seeking Behavior for Antenatal Care: A Cross-Sectional Study of Himachal Pradesh"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0054",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Observation of Panchamrit Lauha Guggulu and Panchguna Taila in the Management of Greevastambha (Cervical Spondylosis): Retrospective Analysis"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0055",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Safety of Selected Ayurvedic Formulations in Diabetes Mellitus&amp;ndash;A Pharmaco-epidemiological Perspective"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0056",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Status of Evidence-based Ayurveda Dietetics and Challenges in Research: A Review"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0057",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Scope of Ayurveda Interventions to Improve Palliative Care Practices in Terminally Ill Cancer Patients"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0058",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of Venous Ulcer through Ayurveda: A Case Report"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0059",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Evaluation of Yogaraj Guggulu, Gandharvahasta Taila, and Dhanwantara Taila in the Management of Osteoarthritis Knees"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0060",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Brahma Rasayana in Apparently Healthy Elderly Persons: A Prospective Multicenter Open-label Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0061",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Clinical Efficacy and Safety of Kushmandaka Rasayana in the Management of Chronic Bronchitis: A Prospective Open Label Multicenter Study"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0062",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Role of<i>Shodhana</i>with<i>Haritakyadi Yoga</i>in Increasing Sperm Count in the Case of Oligozoospermia: An Open-labeled Clinical Trial"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0063",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Ayurvedic Management of Osteoarthritis Knee with Grade IV Severity and Obesity (Avaranajanya Janu-Sandhigatavata with Sthoulya)"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0064",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Management of Garbhastravi Vandhya (Repeated Abortion) with Ayurvedic Intervention: A Case Report"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0065",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Conservative Management of Young Age Onset Pelvic Organ Prolapse through Ayurvedic Management: A Case Report"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0066",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Focus on Capacity Building in R&amp;amp;D of AYUSH"
+   ],
+   "DOI": "10.5005/jp-journals-10064-0204-iv",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Book Review"
+   ],
+   "DOI": "10.5005/jp-jras-2-1-60",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "LIST OF CCRAS PUBLICATIONS AVAILABLE BOOKS FOR SALE"
+   ],
+   "DOI": "10.5005/jras-1-1-73",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Editorial"
+   ],
+   "DOI": "10.5005/jras-1-1-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Book Review"
+   ],
+   "DOI": "10.5005/jras-1-4-i",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CCRAS R&amp;D Policy toward Translational Research"
+   ],
+   "DOI": "10.5005/jras-1-4-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "EDITORIAL"
+   ],
+   "DOI": "10.5005/jras-2-2-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CENTRAL COUNCIL FOR RESEARCH IN AYURVEDIC SCIENCES"
+   ],
+   "DOI": "10.5005/jras-2-3-1",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Pharmacoepidemiology: A Requisite for evidence-based Ayurveda"
+   ],
+   "DOI": "10.5005/jras-2-3-iv",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Pharmacoepidemiology: A Requisite for evidence-based Ayurveda"
+   ],
+   "DOI": "10.5005/jras-2-3-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Re-establishing Ayurveda Principles &amp;ndash; The Way Forward"
+   ],
+   "DOI": "10.5005/jras-3-1-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Taking Standardized Prakriti Assessment Scale and AYUR Prakriti Web Portal to mainstream Ayurveda Education and Practice"
+   ],
+   "DOI": "10.5005/jras-3-2-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Editorial"
+   ],
+   "DOI": "10.5005/jras-3-3-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Swasthya Assessment Scale &amp;ndash; CCRAS Initiative"
+   ],
+   "DOI": "10.5005/jras-3-3-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CCRAS - Chaturvidha Agni Assessment Scale (CAAS)"
+   ],
+   "DOI": "10.5005/jras-3-4-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "People-centric Health Approach through Ayurveda in the Wake of Covid-19 Pandemic"
+   ],
+   "DOI": "10.5005/jras-4-1-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "People Centric Health Approach Through Ayurveda in the Wake of Covid 19 Pandemic"
+   ],
+   "DOI": "10.5005/jras-4-1-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Standardization of Ayurveda Terminologies&amp;mdash;A way forward for globalization"
+   ],
+   "DOI": "10.5005/jras-4-2-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "Novel COVID-19 Pandemic: CCRAS R&amp;amp;D Initiatives"
+   ],
+   "DOI": "10.5005/jras-4-3-v",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   }
+  },
+  {
+   "title": [
+    "CCRAS Initiatives against COVID-19 Pandemic"
+   ],
+   "DOI": "10.5005/jras-4-4-vi",
+   "ISSN": [
+    "2456-5601",
+    "2581-9895"
+   ],
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   }
+  }
+ ]
+}

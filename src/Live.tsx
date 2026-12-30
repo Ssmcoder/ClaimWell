@@ -268,7 +268,7 @@ export function Live({
     guides.some((g) => g.passage) ||
     extra.some((r) => r.inspected)
   const available = !!packet && Object.values(packet.providers).some((v) => v !== 'unavailable')
-  const incomplete = !!packet && Object.values(packet.providers).some((v) => v === 'unavailable')
+  const incomplete = !!packet && Object.values(packet.providers).some((v) => v === 'unavailable' || v === 'snapshot')
   const usableFeed = packet?.providers?.PubMed === 'ok' || packet?.providers?.['Europe PMC'] === 'ok'
   const sorted = [...papers].sort((a, b) => Number(b.year) - Number(a.year))
   const summary = decision(claim, q, sorted, [...guides, ...extra], risk === 'low')
@@ -425,7 +425,9 @@ export function Live({
                       ? tr('Connected', 'जुड़ा', 'ସଂଯୁକ୍ତ')
                       : state === 'empty'
                         ? tr('No records', 'कुछ नहीं मिला', 'କିଛି ମିଳିଲା ନାହିଁ')
-                        : tr('Unavailable', 'अनुपलब्ध', 'ଅନୁପଲବ୍ଧ')}
+                        : state === 'snapshot'
+                          ? tr('Saved index', 'सहेजी हुई सूची', 'ସଞ୍ଚିତ ସୂଚୀ')
+                          : tr('Unavailable', 'अनुपलब्ध', 'ଅନୁପଲବ୍ଧ')}
                   </span>
                 ))}
                 <small>{date(packet.checked)}</small>

@@ -1,5 +1,8 @@
 """Official directories, CCRAS via Crossref and public health web references."""
 import html, re, time, threading
+from pathlib import Path
+import json
+from datetime import date
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
@@ -80,15 +83,30 @@ def references(name,q):
 
 def ccras(q):
     rows=fetch('https://api.crossref.org/journals/2581-9895/works',{'query.title':q,'rows':6,'select':'title,DOI,ISSN,published,abstract,update-to'})['message']['items']
+    return journal_rows(q,rows)
+
+def journal_backup(q):
+    # Metadata only. Expire the snapshot rather than implying historical entries are current.
+    data=json.loads(Path(__file__).with_name('jras.json').read_text(encoding='utf8'))
+    age=(date.today()-date.fromisoformat(data['asof'])).days
+    if not 0<=age<=90:return []
+    items=journal_rows(q,data['items'])
+    for item in items:
+        item['source']+=' · '+data['asof']
+        item['snapshot']=data['asof']
+    return items
+
+def journal_rows(q,rows):
     refs=[]
+    terms=roots(q)
     for row in rows:
         if not {'2456-5601','2581-9895'}.intersection(row.get('ISSN',[])):continue
         title=clean(html.unescape((row.get('title') or [''])[0]))
         doi=row.get('DOI','').lower()
         if not re.fullmatch(r'10\.\d{4,9}/[-._;()/:a-z0-9]+',doi) or not kind([],title) or row.get('update-to') or row.get('updated-by'):continue
-        if not roots(q)&roots(title):continue
+        if not terms&roots(title):continue
         if re.search(r'\b(?:protocol|in vitro|rats|mice|animal study|case report)\b',title,re.I):continue
         abstract=clean(row.get('abstract',''),15000)
         year=str((row.get('published') or {}).get('date-parts',[['']])[0][0])
         refs.append(dict(title=title,url='https://doi.org/'+doi,source='CCRAS · JRAS',year=year,inspected=bool(abstract),signals=findings(abstract,title,q)))
-    return refs[:5]
+    return sorted(refs,key=lambda r:(len(terms & roots(r['title'])),r['year']),reverse=True)[:5]

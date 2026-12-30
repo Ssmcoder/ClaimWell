@@ -74,3 +74,18 @@ def test_review_deadline():
     checked=dt.date.fromisoformat(policy.CATALOG[0]['checked'])
     assert policy.CATALOG[0]['id'] not in dates(checked+dt.timedelta(days=75))
     assert policy.CATALOG[0]['id'] in dates(checked+dt.timedelta(days=76))
+
+def test_journal_backup_is_background_only(monkeypatch):
+    from datetime import date
+    file=json.loads(sources.Path('server/jras.json').read_text(encoding='utf8'))
+    class Clock(date):
+        @classmethod
+        def today(cls):return date.fromisoformat(file['asof'])
+    monkeypatch.setattr(sources,'date',Clock)
+    rows=sources.journal_backup('bitter melon diabetes')
+    assert rows and all(not r['signals'] and not r['inspected'] and r['snapshot']==file['asof'] for r in rows)
+    class Later(Clock):
+        @classmethod
+        def today(cls):return super().today()+dt.timedelta(days=91)
+    monkeypatch.setattr(sources,'date',Later)
+    assert not sources.journal_backup('diabetes')

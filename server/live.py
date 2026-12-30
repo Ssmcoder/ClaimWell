@@ -51,7 +51,7 @@ def fetch(base,params,xml=False):
             last=time.monotonic()
     url=base+('?'+parse.urlencode(params) if params else '')
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=12 if 'api.crossref.org' in base else 6 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 4)) as f:
+    with request.urlopen(req,timeout=7 if 'api.crossref.org' in base else 6 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 4)) as f:
         if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
@@ -262,6 +262,13 @@ def live(terms):
                 status[name]='unavailable'
                 failures[name]=type(exc).__name__ if not isinstance(exc,request.URLError) else type(exc.reason).__name__
                 if hasattr(exc,'code'):failures[name]='http-'+str(exc.code)
+                if name=='CCRAS · JRAS':
+                    try:
+                        backup=sources.journal_backup(q)
+                        if backup:
+                            extra.extend(backup)
+                            status[name]='snapshot'
+                    except (OSError,ValueError,KeyError,TypeError):pass
     # Apply warning flags across both feeds before merging.
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
