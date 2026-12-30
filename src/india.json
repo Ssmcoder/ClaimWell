@@ -1,0 +1,101 @@
+{
+  "dengue": {
+    "q": "papaya leaf dengue",
+    "verdict": "unproven",
+    "source": "Systematic review · PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31601215/",
+    "answers": [
+      "Papaya leaf has not been shown to cure dengue. Some studies found higher platelet counts, but that alone does not show fewer serious complications. Seek medical care for suspected dengue.",
+      "पपीते के पत्तों से डेंगू ठीक होने का प्रमाण नहीं है। कुछ अध्ययनों में प्लेटलेट बढ़ीं, पर इससे गंभीर जटिलताएँ घटने का पता नहीं चलता। डेंगू का संदेह हो तो डॉक्टर को दिखाएँ।",
+      "ଅମୃତଭଣ୍ଡା ପତ୍ର ଡେଙ୍ଗୁ ଭଲ କରେ ବୋଲି ପ୍ରମାଣ ନାହିଁ। କିଛି ଅଧ୍ୟୟନରେ ପ୍ଲେଟଲେଟ ବଢ଼ିଛି, ହେଲେ ଗୁରୁତର ଜଟିଳତା କମିବା ସ୍ପଷ୍ଟ ନୁହେଁ। ଡେଙ୍ଗୁ ସନ୍ଦେହ ହେଲେ ଡାକ୍ତର ଦେଖାନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30",
+    "more": "https://pubmed.ncbi.nlm.nih.gov/41214477/"
+  },
+  "platelet": {
+    "q": "papaya leaf dengue platelets",
+    "verdict": "limited",
+    "source": "Systematic review · PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31601215/",
+    "answers": [
+      "Some studies found a rise in platelets with papaya leaf extract during dengue. The evidence is weak and does not show reliable protection against bleeding. Do not delay medical care.",
+      "डेंगू में पपीते के पत्ते के अर्क से कुछ अध्ययनों में प्लेटलेट बढ़ीं। प्रमाण कमजोर हैं और रक्तस्राव से सुरक्षा साबित नहीं हुई। इलाज में देर न करें।",
+      "ଡେଙ୍ଗୁରେ ଅମୃତଭଣ୍ଡା ପତ୍ର ନିର୍ଯାସରେ କିଛି ଅଧ୍ୟୟନରେ ପ୍ଲେଟଲେଟ ବଢ଼ିଛି। ରକ୍ତସ୍ରାବରୁ ସୁରକ୍ଷା ପ୍ରମାଣିତ ନୁହେଁ। ଚିକିତ୍ସାରେ ବିଳମ୍ବ କରନ୍ତୁ ନାହିଁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "karela": {
+    "q": "bitter melon diabetes",
+    "verdict": "unproven",
+    "source": "NCCIH",
+    "url": "https://www.nccih.nih.gov/health/diabetes-and-dietary-supplements-what-you-need-to-know",
+    "answers": [
+      "Karela juice has no proven role as a diabetes cure. A change in blood sugar is different from curing diabetes. Keep taking prescribed treatment and discuss supplements with your clinician.",
+      "करेले का रस मधुमेह ठीक करता है, यह साबित नहीं है। शुगर में बदलाव से रोग खत्म होना सिद्ध नहीं होता। निर्धारित इलाज जारी रखें और पूरक लेने से पहले डॉक्टर से पूछें।",
+      "କଲରା ରସ ମଧୁମେହ ଭଲ କରିବା ପ୍ରମାଣିତ ନୁହେଁ। ରକ୍ତ ଶର୍କରାର ପରିବର୍ତ୍ତନ ମାନେ ରୋଗ ଭଲ ହେବା ନୁହେଁ। ଡାକ୍ତରଙ୍କ ଚିକିତ୍ସା ଜାରି ରଖନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30",
+    "more": "https://pubmed.ncbi.nlm.nih.gov/41280283/"
+  },
+  "cow": {
+    "q": "cow urine cancer",
+    "verdict": "unproven",
+    "source": "NCI",
+    "url": "https://www.cancer.gov/about-cancer/treatment/cam/diets-supplements",
+    "answers": [
+      "No reliable human evidence here establishes cow urine as a cancer cure. Lab findings cannot show that a treatment cures cancer in people. Do not replace cancer care with this remedy.",
+      "गोमूत्र से कैंसर ठीक होने का विश्वसनीय मानव प्रमाण नहीं मिला। प्रयोगशाला के नतीजे लोगों में इलाज साबित नहीं करते। इसकी वजह से कैंसर का इलाज न छोड़ें।",
+      "ଗୋମୂତ୍ର କର୍କଟ ଭଲ କରେ ବୋଲି ମଣିଷଙ୍କ ଉପରେ ନିର୍ଭରଯୋଗ୍ୟ ପ୍ରମାଣ ମିଳିନି। ପରୀକ୍ଷାଗାର ଫଳ ଚିକିତ୍ସାର ପ୍ରମାଣ ନୁହେଁ। କର୍କଟ ଚିକିତ୍ସା ଛାଡ଼ନ୍ତୁ ନାହିଁ।"
+    ],
+    "checked": "2026-12-30",
+    "more": "https://www.vishvasnews.com/english/health/fact-check-post-claiming-that-consuming-turmeric-juice-cow-urine-in-certain-proportions-can-cure-cancer-completely-is-fake/"
+  },
+  "ors": {
+    "q": "oral rehydration salts diarrhoea dehydration",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+    "answers": [
+      "ORS replaces water and salts lost through diarrhoea. It helps prevent or treat dehydration. Severe dehydration needs urgent medical care.",
+      "ओआरएस दस्त में खोए पानी और लवण की भरपाई करता है। इससे निर्जलीकरण रोकने या ठीक करने में मदद मिलती है। गंभीर निर्जलीकरण में तुरंत इलाज चाहिए।",
+      "ଓଆରଏସ ଝାଡ଼ାରେ ହରାଇଥିବା ପାଣି ଓ ଲବଣ ପୂରଣ କରେ। ଏହା ଜଳଶୂନ୍ୟତା ରୋକେ ବା କମାଏ। ଗୁରୁତର ଜଳଶୂନ୍ୟତା ପାଇଁ ତୁରନ୍ତ ଚିକିତ୍ସା ଦରକାର।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "ashwagandha": {
+    "q": "ashwagandha stress",
+    "verdict": "limited",
+    "source": "NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ashwagandha",
+    "answers": [
+      "Some ashwagandha preparations may help with stress. Trials are small and products differ. Check with a clinician about side effects and medicine interactions before using it.",
+      "अश्वगंधा के कुछ उत्पाद तनाव घटाने में मदद कर सकते हैं। अध्ययन छोटे हैं और उत्पाद अलग हैं। उपयोग से पहले दुष्प्रभाव और दवाओं पर असर के बारे में डॉक्टर से पूछें।",
+      "କିଛି ଅଶ୍ୱଗନ୍ଧା ଉତ୍ପାଦ ଚାପ କମାଇପାରେ। ଅଧ୍ୟୟନ ଛୋଟ ଏବଂ ଉତ୍ପାଦ ଭିନ୍ନ। ବ୍ୟବହାର ଆଗରୁ ଔଷଧ ସହ ପ୍ରତିକ୍ରିୟା ବିଷୟରେ ଡାକ୍ତରଙ୍କୁ ପଚାରନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "yoga": {
+    "q": "yoga anxiety",
+    "verdict": "limited",
+    "source": "NCCIH",
+    "url": "https://www.nccih.nih.gov/health/anxiety-and-complementary-health-approaches",
+    "answers": [
+      "Yoga may reduce anxiety symptoms for some people. Results vary, and relief of symptoms does not establish a cure for an anxiety disorder. Seek professional help if anxiety disrupts daily life.",
+      "योग कुछ लोगों में चिंता के लक्षण कम कर सकता है। लक्षणों में राहत से विकार का इलाज साबित नहीं होता। रोज़मर्रा का जीवन प्रभावित हो तो विशेषज्ञ से मिलें।",
+      "ଯୋଗ କେତେକ ଲୋକଙ୍କ ଉଦ୍ବେଗ ଲକ୍ଷଣ କମାଇପାରେ। ଲକ୍ଷଣ କମିଲେ ରୋଗ ଭଲ ହେବା ପ୍ରମାଣିତ ହୁଏ ନାହିଁ। ଦୈନନ୍ଦିନ ଜୀବନ ପ୍ରଭାବିତ ହେଲେ ବିଶେଷଜ୍ଞଙ୍କୁ ଦେଖାନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30"
+  },
+  "snake": {
+    "q": "snakebite traditional remedies",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+    "answers": [
+      "Herbal treatments cannot replace urgent hospital care for a snakebite. A person may need antivenom. If a bite is suspected, get emergency help immediately.",
+      "साँप काटने पर जड़ी-बूटी अस्पताल के आपात इलाज की जगह नहीं ले सकती। एंटीवेनम की जरूरत हो सकती है। काटने का संदेह भी हो तो तुरंत आपात सहायता लें।",
+      "ସାପ କାମୁଡ଼ିଲେ ଜଡ଼ିବୁଟି ଜରୁରୀ ଡାକ୍ତରୀ ଚିକିତ୍ସାର ବିକଳ୍ପ ନୁହେଁ। ବିଷ ପ୍ରତିଷେଧକ ଦରକାର ହୋଇପାରେ। ସନ୍ଦେହ ହେଲେ ତୁରନ୍ତ ସହାୟତା ନିଅନ୍ତୁ।"
+    ],
+    "checked": "2026-12-30"
+  }
+}

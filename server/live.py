@@ -4,26 +4,40 @@ No persistence. No generative model supplies bibliographic fields.
 import datetime as dt, re, html, json, urllib.request as request, urllib.parse as parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading,time,os
-from collections import deque
+from .reading import findings
+from collections import deque, OrderedDict
+import hashlib, secrets, ipaddress
 import xml.etree.ElementTree as ET
 
 EUTILS='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 PMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 lock=threading.Lock()
 last=0
-jobs=deque()
+jobs=OrderedDict()
+salt=secrets.token_bytes(24)
 def stamp():return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 def normalize_terms(value):
     if not isinstance(value,str):raise ValueError()
     s=' '.join(value.strip().split())
-    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9 -]{1,93}',s) or len(s.split())>12 or re.search(r'\d{4}|\b(?:i|me|my|ours?|patient|name|address|phone|mobile|email|mr|dr|ms|mrs|street|called|zipcode|born|hospital|daughter|son|mother|father|near|home|school|emergency|overdose|suicide|prescription|dosage|id|you|your|and|or|not)\b',s,re.I):raise ValueError()
-    return s
-def allow():
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9 -]{1,93}',s) or len(s.split())>12 or re.search(r'\d{4}|\b(?:i|me|my|ours?|patient|name|address|phone|mobile|email|mr|dr|ms|mrs|street|called|zipcode|born|hospital|daughter|son|father|near|emergency|overdose|suicide|prescription|dosage|id|you|your|or|not)\b',s,re.I):raise ValueError()
+    terms=[w for w in s.split() if w.lower() not in {'and','for','the','of','home','mother','school','a','an','at','to','with','in'}]
+    if not terms or len(' '.join(terms))<2:raise ValueError()
+    return ' '.join(terms)
+def allow(client='local'):
+    try:
+        addr=ipaddress.ip_address(client.strip())
+        ident=addr.packed[:8] if addr.version==6 else addr.packed
+    except (ValueError,AttributeError):
+        ident=b'local'
+    token=hashlib.blake2b(ident,key=salt,digest_size=16).digest()
     t=time.monotonic()
     with lock:
-        while jobs and jobs[0]<t-60:jobs.popleft()
-        if len(jobs)>=24:return False
-        jobs.append(t)
+        recent=jobs.setdefault(token,deque())
+        jobs.move_to_end(token)
+        if len(jobs)>4096:jobs.popitem(last=False)
+        while recent and recent[0]<=t-60:recent.popleft()
+        if len(recent)>=24:return False
+        recent.append(t)
         return True
 def clean(s,limit=440):
     return ' '.join(re.sub(r'<[^>]{1,400}>',' ',html.unescape(str(s or ''))).split())[:limit]
@@ -33,11 +47,11 @@ def fetch(base,params,xml=False):
         params['tool']='claimwell'
         if os.getenv('NCBI_API_KEY'):params['api_key']=os.environ['NCBI_API_KEY']
         with lock:
-            time.sleep(max(0,.39-(time.monotonic()-last)))
+            time.sleep(max(0,(.12 if os.getenv("NCBI_API_KEY") else .39)-(time.monotonic()-last)))
             last=time.monotonic()
     url=base+('?'+parse.urlencode(params) if params else '')
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=8 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 5)) as f:
+    with request.urlopen(req,timeout=12 if 'api.crossref.org' in base else 6 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 4)) as f:
         if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
@@ -65,8 +79,12 @@ def make(pmid,title,year,doi,journal,types,source,snippet='',license=''):
 def pm(q):
     # Fetch original PubMed records by returned ID, including indexed corrections and publication types.
     query='('+q+') AND (systematic[sb] OR practice guideline[pt] OR randomized controlled trial[pt]) NOT retracted publication[pt]'
-    def search(term):return fetch(EUTILS+'esearch.fcgi',{'db':'pubmed','term':term,'sort':'relevance','retmax':9,'retmode':'json'})['esearchresult']['idlist']
-    ids=search(query) or search(q+' NOT retracted publication[pt]')
+    def search(term,order='relevance'):return fetch(EUTILS+'esearch.fcgi',{'db':'pubmed','term':term,'sort':order,'retmax':12,'retmode':'json'})['esearchresult']['idlist']
+    ids=search(query)
+    if ids:
+        try:ids=list(dict.fromkeys(ids+search(query,'pub date')))
+        except (TimeoutError,request.URLError,KeyError,ValueError):pass
+    else:ids=search(q+' NOT retracted publication[pt]','pub date')
     if not ids:return []
     data=fetch(EUTILS+'efetch.fcgi',{'db':'pubmed','retmode':'xml','id':','.join(ids)},True)
     result=[]
@@ -81,6 +99,11 @@ def pm(q):
         if a is None or a.find('ArticleTitle') is None:continue
         item=make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed')
         if item:
+            parts=a.findall('Abstract/AbstractText')
+            body=clean(' '.join(''.join(x.itertext()) for x in parts),18000)
+            item['inspected']=bool(body)
+            item['signals']=findings(body,item['title'],q)
+            item['lead']=clean(a.findtext('AuthorList/Author/LastName'),65)
             pmcid=node.findtext('.//ArticleId[@IdType="pmc"]','')
             if re.fullmatch('PMC[1-9][0-9]{1,9}',pmcid):
                 item['pmcid']=pmcid
@@ -121,6 +144,9 @@ def europe(q):
             snippet=extract(abstract,q)
         r=make(x.get('pmid') or x.get('id'),x.get('title'),x.get('pubYear'),x.get('doi'),x.get('journalTitle') or (x.get('journalInfo') or {}).get('journal',{}).get('title'),(x.get('pubTypeList') or {}).get('pubType',[]),'Europe PMC',snippet,license if snippet else '')
         if r:
+            if snippet:
+                r['signals']=findings(abstract,r['title'],q)
+                r['inspected']=True
             r['author']=clean(x.get('authorString'),190)
             result.append(r)
     return result
@@ -139,6 +165,8 @@ def pubmed_open(item,q):
     parts=[p['text'] for p in doc['passages'] if p['infons'].get('section_type')=='ABSTRACT' and p['infons'].get('type') in ('abstract','paragraph')]
     passage=extract(clean(' '.join(parts),9000),q)
     if not passage:return False
+    item['inspected']=True
+    item['signals']=findings(clean(' '.join(parts),9000),item['title'],q)
     item.update({'passage':passage,'license':license,'sourcePmc':True})
     item['providers'].append('PubMed Central')
     return True
@@ -157,7 +185,7 @@ def merge(rows):
             if re.sub(r'\W','',r['title'].lower())!=re.sub(r'\W','',e['title'].lower()):continue
             if e['doi'] and r['doi'] and e['doi']!=r['doi']:continue
             e['providers']=sorted(set(e['providers']+r['providers']))
-            for k in ['license','passage','author','doi','year','journal','pmcid']:
+            for k in ['license','passage','author','doi','year','journal','pmcid','inspected','signals','lead']:
                 if not e.get(k) and r.get(k):e[k]=r[k]
     return list(unique.values())
 
@@ -210,13 +238,20 @@ def medline(q):
 
 def live(terms):
     q=normalize_terms(terms)
-    status={};rows=[];failures={};guidance=[]
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    from . import sources
+    status={};rows=[];failures={};guidance=[];extra=[]
+    with ThreadPoolExecutor(max_workers=8) as pool:
         jobs={pool.submit(pm,q):'PubMed',pool.submit(europe,q):'Europe PMC',pool.submit(medline,q):'MedlinePlus'}
+        jobs.update({pool.submit(sources.references,name,q):name for name in sources.BASE})
+        jobs[pool.submit(sources.ccras,q)]='CCRAS · JRAS'
         for j in as_completed(jobs):
             name=jobs[j]
             try:
                 items=[r for r in j.result() if r]
+                if name in sources.BASE or name=='CCRAS · JRAS':
+                    extra.extend(items)
+                    status[name]='ok' if items else 'empty'
+                    continue
                 if name=='MedlinePlus':
                     guidance=items
                     status[name]='ok' if items else 'empty'
@@ -231,7 +266,7 @@ def live(terms):
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
     # A provider outage must not transform into a negative verdict.
-    candidates=[r for r in records if r.get('pmcid') and not r['passage']][:3]
+    candidates=[r for r in records if r.get('pmcid') and not r['passage']][:2]
     if candidates and sum(bool(r['passage']) for r in records)<3:
         found=0
         for i,r in enumerate(candidates):
@@ -240,9 +275,13 @@ def live(terms):
             except (TimeoutError,request.URLError):break
             except (KeyError,ValueError,TypeError,IndexError):continue
         if found:status['PubMed Central']='ok'
+    for row in guidance:
+        if row.get('passage'):
+            relation=findings(row['passage'],row['title'],q)
+            if relation:row['signals']=relation
     words={w.lower().rstrip('s') for w in q.split() if len(w)>1}
     def rank(r):
         hits=len(words.intersection(w.rstrip('s') for w in re.findall(r'[a-z0-9-]+',r['title'].lower())))
         weight={'guideline':3,'review':3,'trial':2,'observational':1,'other':0}[r['type']]
-        return hits*2+weight,r['year'],r['pmid']
-    return {'checked':stamp(),'providers':status,'failures':failures,'guidance':guidance,'records':sorted(records,key=rank,reverse=True)}
+        return hits*2+weight+int(bool(r.get("signals")))*3,r['year'] or '',r['pmid']
+    return {'checked':stamp(),'providers':status,'failures':failures,'guidance':guidance,'references':sorted(extra,key=lambda r:r['source']),'records':sorted(records,key=rank,reverse=True)}

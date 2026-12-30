@@ -1,6 +1,14 @@
 import json
 import pytest
-from server import live, gateway
+from server import live, gateway, sources
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    monkeypatch.setattr(sources,'references',lambda *args:[])
+    monkeypatch.setattr(sources,'ccras',lambda q:[])
+    gateway._cache.clear()
+    live.jobs.clear()
+
 
 @pytest.mark.parametrize('bad',['','  ',None,123, 'name bob','someone@example.com','my illness', 'private 1234567','https://bad.example', 'flu OR cancer', 'X '*13, 'phone 123'])
 def test_terms_reject(bad):
@@ -26,7 +34,7 @@ def test_partial_and_cross_provider_flag(monkeypatch):
     def fail(q):raise TimeoutError()
     monkeypatch.setattr(live,'europe',fail)
     d=live.live('ginger nausea')
-    assert d['providers']=={'Europe PMC':'unavailable','PubMed':'ok','MedlinePlus':'empty'}
+    assert {k:d['providers'][k] for k in ('Europe PMC','PubMed','MedlinePlus')}=={'Europe PMC':'unavailable','PubMed':'ok','MedlinePlus':'empty'}
     assert len(d['records'])==1
 
 def test_no_implicit_consent(monkeypatch):

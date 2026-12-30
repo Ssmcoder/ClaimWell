@@ -1,20 +1,49 @@
 """Stateless API shared between loopback and Vercel. Never log bodies."""
-import json
+import json, secrets
 from . import live
 
-def dispatch(body):
+from threading import Lock
+from collections import OrderedDict
+from time import monotonic
+from hashlib import sha256
+_cache=OrderedDict()
+_lock=Lock()
+
+# Keep public research packets briefly in process. No text, addresses or article URLs as keys.
+def cached(terms):
+    key=sha256(terms.casefold().encode()).digest()
+    with _lock:
+        prior=_cache.get(key)
+        if prior and monotonic()-prior[0]<180:return dict(prior[1],cached=True)
+    data=live.live(terms)
+    sources=data.get('providers',{})
+    if sources.get('PubMed')=='ok' and sources.get('Europe PMC')!='unavailable':
+        with _lock:
+            _cache[key]=(monotonic(),data)
+            if len(_cache)>64:_cache.popitem(last=False)
+    return data
+
+def dispatch(body,client='local'):
     if len(body)>1024:return 413,{'error':'size'}
     try:
         data=json.loads(body)
         if not isinstance(data,dict) or data.get('confirm') is not True:raise ValueError()
+        if set(data)=={'confirm','issue','topic'}:
+            if data['issue'] not in ['wording','source','translation','safety','missing']:raise ValueError()
+            if data['topic'] not in ['general','research','india','checker','library','media']:raise ValueError()
+            if not live.allow(client):return 429,{'error':'limit'}
+            receipt=secrets.token_hex(5)
+            # Finite categories only. No personal data, source text, address or query.
+            print(json.dumps(dict(event='correction',area=data['topic'],kind=data['issue'],receipt=receipt)),flush=True)
+            return 200,{'receipt':receipt}
         if set(data)=={'confirm','terms'}:
             terms=live.normalize_terms(data['terms'])
-            if not live.allow():return 429,{'error':'limit'}
-            return 200,live.live(terms)
+            if not live.allow(client):return 429,{'error':'limit'}
+            return 200,cached(terms)
         if set(data)=={'confirm','url'} and isinstance(data['url'],str):
             from .connectors import article,article_parts
             article_parts(data['url'])
-            if not live.allow():return 429,{'error':'limit'}
+            if not live.allow(client):return 429,{'error':'limit'}
             return 200,{'text':article(data['url'])}
     except (ValueError,TypeError,RecursionError):pass
     except Exception:return 503,{'error':'unavailable'}

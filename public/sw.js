@@ -1,7 +1,15 @@
-// No private message, health result or user-specific response is cached.
-const version='cw-shell-1', pending=new Map()
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['/offline.html','/mark.svg'])).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+// Only cache fingerprinted public files. Never intercept health requests, query strings or API traffic.
+const version='cw-shell-REVISION', pending=new Map()
+const files=['/','/offline.html','/mark.svg','/hero.svg','/font/dm.woff2','/manifest.webmanifest','/semantic/topics.json','/semantic/index.json','/semantic/mini.bin', .../* FILES */[]]
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(version)
+ await cache.addAll(files.map(file=>new Request(file,{cache:'reload',credentials:'omit'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith('cw-shell-')&&key!==version)await caches.delete(key)
+ await self.clients.claim()
+})()))
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url)
  if(u.origin!==location.origin)return
@@ -15,7 +23,14 @@ self.addEventListener('fetch',event=>{
      return Response.redirect('/#incoming-'+id,303)
    })());return
  }
- if(r.mode==='navigate'&&r.method==='GET')event.respondWith(fetch(r).catch(()=>caches.match('/offline.html')))
+ if(r.method!=='GET'||u.search||!files.includes(u.pathname))return
+ event.respondWith((async()=>{
+   const cache=await caches.open(version)
+   if(r.mode==='navigate'){
+     try{const fresh=await fetch(r);if(fresh.ok)return fresh}catch{}
+   }
+   return (await cache.match(u.pathname))||fetch(r)
+ })())
 })
 self.addEventListener('message',e=>{
  if(e.data?.key&&e.ports[0]){

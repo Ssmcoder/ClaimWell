@@ -438,5 +438,17 @@
   "Pause on text, then read the frame. Verify names and numbers.": [
     "लिखे हिस्से पर रोकें और फ़्रेम पढ़ें। नाम और अंक जाँचें।",
     "ଲେଖା ଥିବା ସ୍ଥାନରେ ରୋକି ଫ୍ରେମ୍ ପଢ଼ନ୍ତୁ। ନାମ ଓ ସଂଖ୍ୟା ଦେଖନ୍ତୁ।"
+  ],
+  "Automatically check current research": [
+    "नए शोध अपने आप जाँचें",
+    "ନୂଆ ଗବେଷଣା ସ୍ୱୟଂଚାଳିତ ଯାଞ୍ଚ କରନ୍ତୁ"
+  ],
+  "Checking sends the keywords below and related public topics to medical indexes. Remove names and private details.": [
+    "जाँच में नीचे के खोज शब्द और संबंधित सार्वजनिक विषय चिकित्सा स्रोतों को भेजे जाते हैं। नाम व निजी विवरण हटाएँ।",
+    "ଯାଞ୍ଚ ପାଇଁ ତଳର ଶବ୍ଦ ଓ ସମ୍ପର୍କିତ ସାର୍ବଜନୀନ ବିଷୟ ଡାକ୍ତରୀ ସୂଚୀକୁ ପଠାଯାଏ। ନାମ ଓ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ହଟାନ୍ତୁ।"
+  ],
+  "Local sources only. No live updates.": [
+    "केवल स्थानीय स्रोत। नए शोध नहीं खोजे जाएँगे।",
+    "କେବଳ ସ୍ଥାନୀୟ ସୂତ୍ର। ନୂଆ ତଥ୍ୟ ଖୋଜା ହେବନି।"
   ]
 }

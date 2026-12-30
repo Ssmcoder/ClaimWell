@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "node tools/assets.mjs && tsc --noEmit && vite build",
+    "build": "node tools/assets.mjs && tsc --noEmit && vite build && node tools/shell.mjs",
     "dev": "vite --host 127.0.0.1",
-    "test": "python -m pytest -q",
+    "test": "python -m pytest -q && node --test tests/*.mjs",
     "start": "python start.py"
   },
   "dependencies": {
@@ -15,7 +15,7 @@
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/hin": "1.0.0",
     "@tesseract.js-data/ori": "1.0.0",
-    "lucide-react": "latest",
+    "lucide-react": "1.96.0",
     "qrcode": "^1.5.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

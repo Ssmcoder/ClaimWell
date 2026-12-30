@@ -22,7 +22,8 @@ class handler(BaseHTTPRequestHandler):
         size=h.get('Content-Length','')
         if not size.isdecimal() or len(size)>4 or not 1<=int(size)<=1024:
             return self.answer(413,{'error':'size'})
-        self.answer(*dispatch(self.rfile.read(int(size))))
+        client=h.get('X-Vercel-Forwarded-For') or h.get('X-Forwarded-For') or self.client_address[0]
+        self.answer(*dispatch(self.rfile.read(int(size)),client.split(',')[0]))
 
     def do_GET(self):
         self.answer(405,{'error':'post_required'})
