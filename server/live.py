@@ -176,6 +176,15 @@ def medline(q):
         words=set(re.findall(r'[a-z0-9]+',s.lower()))
         roots={w.rstrip('s') for w in words}
         return {w for w in terms if w in roots or (w in concepts and concepts[w] in s.lower())}
+    # Do not count "blood pressure" as two independent matches, or let a single
+    # matched entity stand in for a complete exposure/outcome relationship.
+    def covers(sentence):
+        covered=overlap_of(sentence)
+        if 'hypertension' in covered:covered.update(('blood','pressure'))
+        if not terms.issubset(covered):return False
+        nutrient=re.search(r'\bvitamin\s+[a-z]\d*\b',q,re.I)
+        if nutrient and not re.search(r'\b'+re.escape(nutrient[0])+r'\b',sentence,re.I):return False
+        return True
     seen=set();results=[]
     for row in tree.findall('./list/document'):
         url=row.get('url','')
@@ -187,15 +196,14 @@ def medline(q):
         body=clean(re.sub(r'</?(?:span|b|strong|em|a|i)\b[^>]*>','',fields.get('fullsummary',''),flags=re.I),24000)
         options=[]
         for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',body):
-            if not 50<=len(s)<=320 or not s.endswith('.') or '?' in s or re.search(r'\b(?:you|your|call|should|must|dial|emergency|911|dose|mg|take|avoid|stop|he|she|it|they|these|this|those)\b',s,re.I):continue
+            if not 50<=len(s)<=320 or not s.endswith('.') or '?' in s or re.search(r'\b(?:you|call|should|must|dial|emergency|911|dose|mg|take|avoid|stop|he|she|it|they|these|this|those)\b',s,re.I):continue
             overlap=overlap_of(s)
             if re.match(r'(?i)^(?:lift|drink|eat|do|make|use|have|try|get|follow|keep|cut|choose|exercise|talk|seek|limit|call|start)\b',s):continue
-            if overlap:options.append((len(overlap),s))
+            if overlap and covers(s):options.append((len(overlap),s))
         joined=overlap_of(title)
         score,excerpt=max(options,default=(0,''))
         if not joined and score<2:continue
-        if score<min(len(terms),2):excerpt=''
-        if re.search(r'\bvitamin\s+[a-z]\b',q,re.I) and not re.search(r'\b'+re.escape(re.search(r'\bvitamin\s+[a-z]\b',q,re.I)[0])+r'\b',excerpt,re.I):excerpt=''
+        if not covers(excerpt):excerpt=''
         results.append({'title':title,'url':url,'passage':excerpt,'overlap':score})
         seen.add(url)
     return sorted(results,key=lambda r:-r['overlap'])[:3]

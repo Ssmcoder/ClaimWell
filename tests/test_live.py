@@ -85,3 +85,13 @@ def test_medline_tags_and_hosts(monkeypatch):
     monkeypatch.setattr(live,'europe',lambda q:[])
     result=live.live('sodium')
     assert not result['records'] and result['guidance']==rows
+
+def test_medline_requires_the_relationship(monkeypatch):
+    import xml.etree.ElementTree as ET
+    xml=ET.fromstring("""<nlmSearchResult><list><document url="https://medlineplus.gov/sodium.html">
+    <content name="title">Sodium</content><content name="FullSummary">High blood pressure alone is mentioned in the context of this demonstration.</content>
+    </document></list></nlmSearchResult>""")
+    monkeypatch.setattr(live,'fetch',lambda *args:xml)
+    assert live.medline('sodium hypertension blood pressure')[0]['passage']==''
+    xml.find(".//content[@name='FullSummary']").text="A synthetic example examining dietary sodium and blood pressure in adults."
+    assert live.medline('sodium hypertension blood pressure')[0]['passage'].startswith('A synthetic example')
