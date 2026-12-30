@@ -168,9 +168,10 @@ def test_batch_reads_use_one_connection_and_wal(monkeypatch):
     c.headers.update({'Authorization':'Bearer '+s.TOKEN})
     for path in ('library','staff'):
         calls.clear()
-        assert c.get('/v1/'+path).status_code==200
+        response=c.get('/v1/'+path)
+        assert response.status_code==200
+        assert "'unsafe-inline'" not in response.headers['content-security-policy']
         assert len(calls)==1
     calls.clear()
     assert post(c,'staff/action',{'action':'reset','subject':'walking','reason':'Sources checked'}).status_code==200
     assert len(calls)==1
-    assert "'unsafe-inline'" not in c.get('/').headers['content-security-policy']
