@@ -77,7 +77,8 @@ export function makeIndex(index:Model,topics:string[][],bytes:Int8Array,shapes:R
 let pending:Promise<ReturnType<typeof makeIndex>>|undefined
 export function indexForBrowser(shapes:Row[]){
  if(pending)return pending
- const read=async (file:string)=>{const r=await fetch('/semantic/'+file,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error();return r}
+ const signal=AbortSignal.timeout(9000)
+ const read=async (file:string)=>{const r=await fetch('/semantic/'+file,{credentials:'omit',referrerPolicy:'no-referrer',signal});if(!r.ok)throw Error();return r}
  pending=Promise.all([read('index.json').then(r=>r.json()),read('topics.json').then(r=>r.json()),read('mini.bin').then(r=>r.arrayBuffer())]).then(async ([index,topics,buffer])=>{
    const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('')
    if(index.hash!==sum)throw Error('Vector checksum')

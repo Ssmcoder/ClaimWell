@@ -172,13 +172,15 @@ export function Live({
         !data.guidance?.some((r: { passage?: string }) => r.passage) &&
         !ctrl.signal.aborted
       ) {
-        try {
-          const other = await external({ terms: related }, ctrl.signal)
-          if (!ctrl.signal.aborted)
-            expand(
-              [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(0, 4),
-            )
-        } catch {}
+        // Related references cannot affect this verdict. Load them independently.
+        void external({ terms: related }, ctrl.signal)
+          .then((other) => {
+            if (!ctrl.signal.aborted)
+              expand(
+                [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(0, 4),
+              )
+          })
+          .catch(() => {})
       }
       if (ctrl.signal.aborted) return
       if (!ctrl.signal.aborted) {

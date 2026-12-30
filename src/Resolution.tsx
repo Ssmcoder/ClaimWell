@@ -31,8 +31,15 @@ export function Resolution({ online, result: r, lib, saved, save, reload }: Prop
   const ctrl = useRef(new AbortController())
   const typed = r.text.trim(),
     raw = keywords(typed)
+  const known = r.match || regional(typed)
   const input = /[ऀ-ॿ଀-୿]/u.test(typed) ? raw : typed
   useEffect(() => {
+    // Recognized claims already have the search terms and a dated source.
+    // Never let a large vector transfer hold up their evidence check.
+    if (known) {
+      stage('')
+      return
+    }
     let active = true
     indexForBrowser(shapes)
       .then((x) => {
@@ -48,7 +55,7 @@ export function Resolution({ online, result: r, lib, saved, save, reload }: Prop
       active = false
       ctrl.current.abort()
     }
-  }, [input])
+  }, [input, known])
   async function deep() {
     const run = (ctrl.current = new AbortController())
     fail(false)
@@ -69,7 +76,7 @@ export function Resolution({ online, result: r, lib, saved, save, reload }: Prop
       }
     }
   }
-  const id = skip ? '' : r.match || regional(typed) || (input === typed ? hit?.found : '') || ''
+  const id = skip ? '' : known || (input === typed ? hit?.found : '') || ''
   const article = lib.entries.find((e) => e.id === id)
   const brief = prepared[id]
   const matched = !!article || !!brief
