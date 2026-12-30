@@ -154,3 +154,23 @@ def test_db_immutable():
     with s.db() as db:
         db.execute("INSERT INTO audit(subject,version,action,reason,created) VALUES('x','1','hold','test','x')")
         with pytest.raises(sqlite3.DatabaseError):db.execute("DELETE FROM audit")
+
+def test_batch_reads_use_one_connection_and_wal(monkeypatch):
+    db=s.db
+    with db() as conn:
+        assert conn.execute('PRAGMA journal_mode').fetchone()[0].lower()=='wal'
+    calls=[]
+    def tracked():
+        calls.append(1)
+        return db()
+    monkeypatch.setattr(s,'db',tracked)
+    c=client()
+    c.headers.update({'Authorization':'Bearer '+s.TOKEN})
+    for path in ('library','staff'):
+        calls.clear()
+        assert c.get('/v1/'+path).status_code==200
+        assert len(calls)==1
+    calls.clear()
+    assert post(c,'staff/action',{'action':'reset','subject':'walking','reason':'Sources checked'}).status_code==200
+    assert len(calls)==1
+    assert "'unsafe-inline'" not in c.get('/').headers['content-security-policy']

@@ -12,6 +12,7 @@ import type { Entry } from './shared'
 
 type RecordType = 'review' | 'guideline' | 'trial' | 'observational' | 'other'
 type Paper = {
+  corrected?: boolean
   inspected?: boolean
   signals?: Signal[]
   lead?: string
@@ -80,6 +81,7 @@ export function Live({
   const [auto, enable] = useState(false)
   const [mb, download] = useState(0)
   const current = useRef(new AbortController())
+  const relatedCtrl = useRef(new AbortController())
   const stop = () => {
     current.current.abort()
     work('')
@@ -89,9 +91,12 @@ export function Live({
     if (automatic && q.trim().length >= 2 && navigator.onLine) void run()
     else if (automatic) {
       work('')
-      fail('offline')
+      fail(navigator.onLine ? 'invalid' : 'offline')
     }
-    return () => current.current.abort()
+    return () => {
+      current.current.abort()
+      relatedCtrl.current.abort()
+    }
   }, [automatic])
   const papers = packet?.records || []
   const equivalent = sources[answerId]?.phrases[0] || claim
@@ -101,6 +106,7 @@ export function Live({
   const usable = (papers: Paper[]) =>
     papers.filter(
       (p) =>
+        !p.corrected &&
         p.passage &&
         p.passage.length >= 48 &&
         !/\b(protocol|in vitro|mice|rats|murine|animal model|cell lines?)\b/i.test(p.title + ' ' + p.passage),
@@ -151,6 +157,8 @@ export function Live({
     ),
   }
   function reset() {
+    relatedCtrl.current.abort()
+    expand([])
     show(undefined)
     set([])
     fail('')
@@ -161,6 +169,14 @@ export function Live({
   async function run() {
     stop()
     reset()
+    if (!navigator.onLine) {
+      fail('offline')
+      return
+    }
+    if (q.trim().length < 2) {
+      fail('invalid')
+      return
+    }
     const ctrl = (current.current = new AbortController())
     work('search')
     try {
@@ -177,9 +193,11 @@ export function Live({
         !ctrl.signal.aborted
       ) {
         // Related references cannot affect this verdict. Load them independently.
-        void external({ terms: related }, ctrl.signal)
+        relatedCtrl.current.abort()
+        const relCtrl = (relatedCtrl.current = new AbortController())
+        void external({ terms: related }, relCtrl.signal)
           .then((other) => {
-            if (!ctrl.signal.aborted)
+            if (!relCtrl.signal.aborted)
               expand(
                 [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(
                   0,
@@ -196,7 +214,7 @@ export function Live({
         if (auto && canRead && risk === 'low' && next.length) await analyze(next)
       }
     } catch (e: any) {
-      if (!ctrl.signal.aborted) fail(e.message || 'offline')
+      if (!ctrl.signal.aborted) fail(!navigator.onLine ? 'offline' : e.message || 'unavailable')
     } finally {
       if (!ctrl.signal.aborted) work('')
     }
@@ -283,29 +301,35 @@ export function Live({
   const sorted = [...papers].sort((a, b) => Number(b.year) - Number(a.year))
   const summary = decision(equivalent, q, sorted, [...guides, ...extra], risk === 'low')
   const errText =
-    err === 'model'
+    err === 'offline'
       ? tr(
-          'Local model could not run. You can still read every paper.',
-          'स्थानीय मॉडल नहीं चला। सभी शोध फिर भी पढ़ सकते हैं।',
-          'ସ୍ଥାନୀୟ ମଡେଲ ଚାଲିଲା ନାହିଁ। ସବୁ ଗବେଷଣା ପଢ଼ିପାରିବେ।',
+          'You are offline. Connect to check current research.',
+          'आप ऑफ़लाइन हैं। नए शोध के लिए इंटरनेट से जुड़ें।',
+          'ଆପଣ ଅଫଲାଇନ ଅଛନ୍ତି। ନୂଆ ଗବେଷଣା ପାଇଁ ଇଣ୍ଟରନେଟ ସହ ଯୋଡ଼ନ୍ତୁ।',
         )
-      : err === 'invalid'
+      : err === 'model'
         ? tr(
-            'Use up to 12 general English keywords. Remove personal words, punctuation and search operators.',
-            '12 तक सामान्य अंग्रेज़ी शब्द दें। निजी जानकारी, विराम चिह्न और खोज ऑपरेटर हटाएँ।',
-            '୧୨ଟି ପର୍ଯ୍ୟନ୍ତ ସାଧାରଣ ଇଂରାଜୀ ଶବ୍ଦ ଦିଅନ୍ତୁ। ନିଜ ତଥ୍ୟ, ବିରାମ ଚିହ୍ନ ଓ ସର୍ଚ୍ଚ ଅପରେଟର ହଟାନ୍ତୁ।',
+            'Local model could not run. You can still read every paper.',
+            'स्थानीय मॉडल नहीं चला। सभी शोध फिर भी पढ़ सकते हैं।',
+            'ସ୍ଥାନୀୟ ମଡେଲ ଚାଲିଲା ନାହିଁ। ସବୁ ଗବେଷଣା ପଢ଼ିପାରିବେ।',
           )
-        : err === 'limit'
+        : err === 'invalid'
           ? tr(
-              'Search limit reached. Try again in a minute.',
-              'एक मिनट बाद फिर कोशिश करें।',
-              'ଏକ ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+              'Use up to 12 general English keywords. Remove personal words, punctuation and search operators.',
+              '12 तक सामान्य अंग्रेज़ी शब्द दें। निजी जानकारी, विराम चिह्न और खोज ऑपरेटर हटाएँ।',
+              '୧୨ଟି ପର୍ଯ୍ୟନ୍ତ ସାଧାରଣ ଇଂରାଜୀ ଶବ୍ଦ ଦିଅନ୍ତୁ। ନିଜ ତଥ୍ୟ, ବିରାମ ଚିହ୍ନ ଓ ସର୍ଚ୍ଚ ଅପରେଟର ହଟାନ୍ତୁ।',
             )
-          : tr(
-              'Search unavailable. Try again later.',
-              'खोज उपलब्ध नहीं। बाद में प्रयास करें।',
-              'ଖୋଜା ଉପଲବ୍ଧ ନାହିଁ। ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।',
-            )
+          : err === 'limit'
+            ? tr(
+                'Search limit reached. Try again in a minute.',
+                'एक मिनट बाद फिर कोशिश करें।',
+                'ଏକ ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+              )
+            : tr(
+                'Search unavailable. Try again later.',
+                'खोज उपलब्ध नहीं। बाद में प्रयास करें।',
+                'ଖୋଜା ଉପଲବ୍ଧ ନାହିଁ। ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।',
+              )
   return (
     <section className={'live ' + (result ? '' : 'research')}>
       {result && (
@@ -630,6 +654,15 @@ export function Live({
                     )
                     return (
                       <article key={p.pmid} className="record">
+                        {p.corrected && (
+                          <strong className="warning">
+                            {tr(
+                              'Correction published. Check PubMed before using this paper.',
+                              'सुधार प्रकाशित हुआ है। इस शोध का उपयोग करने से पहले PubMed जाँचें।',
+                              'ସଂଶୋଧନ ପ୍ରକାଶିତ। ଏହି ଗବେଷଣା ବ୍ୟବହାର ପୂର୍ବରୁ PubMed ଦେଖନ୍ତୁ।',
+                            )}
+                          </strong>
+                        )}
                         <div className="between">
                           <b>
                             {p.year} · {recordTypes[p.type]}

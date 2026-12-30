@@ -6,7 +6,7 @@ import { captions, publicLink, playerPage } from './transcript'
 type Mode = 'camera' | 'mic' | 'tab'
 type Props = {
   video: boolean
-  receive: (file: File, recording: boolean) => void
+  receive: (file: File) => void
   onText: (value: string) => void
   lock: (busy: boolean) => void
 }
@@ -66,19 +66,48 @@ export function Capture({ video, receive, onText, lock }: Props) {
     let stream: MediaStream | undefined,
       recorder: MediaRecorder | undefined,
       timer = 0,
+      flush = 0,
+      stopping = false,
       cancelled = false
     const release = () => {
       clearInterval(timer)
+      clearTimeout(flush)
       stream?.getTracks().forEach((t) => t.stop())
-      if (preview.current) preview.current.srcObject = null
-    }
-    const stop = () => {
-      if (recorder?.state === 'recording') recorder.stop()
-      release()
+      if (preview.current && preview.current.srcObject === stream) preview.current.srcObject = null
     }
     const cancel = () => {
       cancelled = true
-      stop()
+      try {
+        if (recorder && recorder.state !== 'inactive') recorder.stop()
+      } catch {
+        /* the device may already be disconnected */
+      }
+      release()
+    }
+    const stop = () => {
+      if (cancelled || stopping || !recorder) return
+      stopping = true
+      clearInterval(timer)
+      // Normal stop waits for dataavailable and onstop. If the browser loses
+      // the device without sending onstop, never leave it open indefinitely.
+      const failed = () => {
+        if (cancelled) return
+        cancel()
+        reset()
+        fail(
+          tr(
+            'Recording could not finish. Try again.',
+            'रिकॉर्डिंग पूरी नहीं हुई। फिर कोशिश करें।',
+            'ରେକର୍ଡିଂ ସମ୍ପୂର୍ଣ୍ଣ ହେଲାନି। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+          ),
+        )
+      }
+      flush = window.setTimeout(failed, 10000)
+      try {
+        if (recorder.state !== 'inactive') recorder.stop()
+      } catch {
+        failed()
+      }
     }
     job.current = { cancel, stop }
     try {
@@ -102,9 +131,10 @@ export function Capture({ video, receive, onText, lock }: Props) {
       if (!stream.getAudioTracks().length) throw Error()
       if (mode === 'tab') {
         const track = stream.getVideoTracks()[0]
-        if (track?.getSettings().displaySurface !== 'browser') throw Error()
+        const surface = track?.getSettings?.().displaySurface
+        if (surface && surface !== 'browser') throw Error()
         // Browsers require requesting video. Never keep or encode screen pixels.
-        track.stop()
+        stream.getVideoTracks().forEach((t) => t.stop())
       }
       const withVideo = mode === 'camera'
       if (withVideo && preview.current) preview.current.srcObject = stream
@@ -113,7 +143,7 @@ export function Capture({ video, receive, onText, lock }: Props) {
         withVideo
           ? ['video/webm;codecs=vp8,opus', 'video/mp4']
           : ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus']
-      ).find((t) => MediaRecorder.isTypeSupported(t))
+      ).find((t) => MediaRecorder.isTypeSupported?.(t))
       const r = (recorder = new MediaRecorder(input, {
         ...(mimeType ? { mimeType } : {}),
         audioBitsPerSecond: 64000,
@@ -145,7 +175,11 @@ export function Capture({ video, receive, onText, lock }: Props) {
         if (!bytes) return reject()
         release()
         reset()
-        receive(new File(parts, 'recording', { type: parts[0].type || r.mimeType }), true)
+        receive(
+          new File(parts, 'recording', {
+            type: parts[0].type || r.mimeType || (withVideo ? 'video/webm' : 'audio/webm'),
+          }),
+        )
       }
       input.getTracks().forEach((t) => t.addEventListener('ended', stop, { once: true }))
       r.start(500)
@@ -200,9 +234,21 @@ export function Capture({ video, receive, onText, lock }: Props) {
         file ||
         (await new Promise<File>((resolve, reject) => {
           worker = new Worker('/media-fetch.js')
-          timeout = window.setTimeout(reject, 40000)
-          worker.onmessage = (e) => (e.data instanceof File ? resolve(e.data) : reject())
-          worker.onerror = () => reject()
+          timeout = window.setTimeout(() => reject(Error('timeout')), 40000)
+          worker.onmessage = (e) => {
+            if (e.data instanceof File) resolve(e.data)
+            else
+              reject(
+                Error(
+                  e.data?.error === 'http'
+                    ? 'http ' + Number(e.data.status)
+                    : typeof e.data?.error === 'string'
+                      ? e.data.error
+                      : 'cors',
+                ),
+              )
+          }
+          worker.onerror = () => reject(Error('worker'))
           worker.postMessage(link)
         }))
       if (cancelled) return
@@ -214,9 +260,68 @@ export function Capture({ video, receive, onText, lock }: Props) {
           onText(text)
           ready(true)
         }
-      } else receive(clip, false)
-    } catch {
-      if (!cancelled) fail(subtitle ? subtitleError : linkError)
+      } else receive(clip)
+    } catch (e: any) {
+      if (!cancelled) {
+        const code = e?.message || ''
+        if (subtitle) fail(subtitleError)
+        else if (code === 'size')
+          fail(
+            tr(
+              'This file is larger than the limit (20 MB for media, 512 KB for captions).',
+              'यह फ़ाइल सीमा से बड़ी है (मीडिया 20 MB, उपशीर्षक 512 KB)।',
+              'ଏହି ଫାଇଲ ସୀମାରୁ ବଡ଼ (ମିଡିଆ 20 MB, ଉପଶୀର୍ଷକ 512 KB)।',
+            ),
+          )
+        else if (code === 'timeout')
+          fail(
+            tr(
+              'The link took too long to respond. Try a smaller clip or upload the file.',
+              'लिंक से जवाब में अधिक समय लगा। छोटी क्लिप या फ़ाइल अपलोड करें।',
+              'ଲିଙ୍କ ଉତ୍ତର ଦେବାକୁ ବେଶି ସମୟ ନେଲା। ଛୋଟ କ୍ଲିପ ବା ଫାଇଲ ଅପଲୋଡ କରନ୍ତୁ।',
+            ),
+          )
+        else if (code === 'mime')
+          fail(
+            tr(
+              'This link did not return a supported MP4, WebM, VTT or SRT file.',
+              'इस लिंक से समर्थित MP4, WebM, VTT या SRT फ़ाइल नहीं मिली।',
+              'ଏହି ଲିଙ୍କରୁ ସମର୍ଥିତ MP4, WebM, VTT ବା SRT ଫାଇଲ ମିଳିଲା ନାହିଁ।',
+            ),
+          )
+        else if (code === 'redirect')
+          fail(
+            tr(
+              'This link redirects. Paste the final public file link or choose a file.',
+              'लिंक दूसरी जगह भेजता है। अंतिम सार्वजनिक लिंक दें या फ़ाइल चुनें।',
+              'ଲିଙ୍କ ଅନ୍ୟ ଠିକଣାକୁ ପଠାଉଛି। ଅନ୍ତିମ ସାର୍ବଜନୀନ ଲିଙ୍କ ବା ଫାଇଲ ଦିଅନ୍ତୁ।',
+            ),
+          )
+        else if (code === 'cors')
+          fail(
+            tr(
+              'Network error or browser access blocked by the host (CORS). Choose a file or share tab audio.',
+              'नेटवर्क समस्या है या होस्ट ने ब्राउज़र को रोका (CORS)। फ़ाइल चुनें या टैब का ऑडियो दें।',
+              'ନେଟୱର୍କ ସମସ୍ୟା ବା ହୋଷ୍ଟ ଅନୁମତି ଦେଇନି (CORS)। ଫାଇଲ ବା ଟ୍ୟାବ ଅଡିଓ ଦିଅନ୍ତୁ।',
+            ),
+          )
+        else if (/^http \d{3}$/.test(code))
+          fail(
+            tr('The host could not serve the file.', 'होस्ट फ़ाइल नहीं दे सका।', 'ହୋଷ୍ଟ ଫାଇଲ ଦେଇ ପାରିଲାନି।') +
+              ' HTTP ' +
+              code.slice(-3),
+          )
+        else if (code === 'empty') fail(tr('The file is empty.', 'फ़ाइल खाली है।', 'ଫାଇଲ ଖାଲି ଅଛି।'))
+        else if (code === 'worker')
+          fail(
+            tr(
+              'Link reader unavailable. Reload the app.',
+              'लिंक रीडर उपलब्ध नहीं है। ऐप फिर खोलें।',
+              'ଲିଙ୍କ ରିଡର ଉପଲବ୍ଧ ନାହିଁ। ଆପ୍ ପୁଣି ଖୋଲନ୍ତୁ।',
+            ),
+          )
+        else fail(linkError)
+      }
     } finally {
       clean()
       if (!cancelled) reset()

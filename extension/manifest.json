@@ -4,7 +4,8 @@
   "description": "Bring an explicitly selected message into your local ClaimWell checker for editing.",
   "version": "0.1.0",
   "permissions": [
-    "contextMenus"
+    "contextMenus",
+    "storage"
   ],
   "background": {
     "service_worker": "menu.js"

@@ -450,5 +450,45 @@
   "Local sources only. No live updates.": [
     "केवल स्थानीय स्रोत। नए शोध नहीं खोजे जाएँगे।",
     "କେବଳ ସ୍ଥାନୀୟ ସୂତ୍ର। ନୂଆ ତଥ୍ୟ ଖୋଜା ହେବନି।"
+  ],
+  "Choose a clip under two minutes.": [
+    "दो मिनट से छोटी क्लिप चुनें।",
+    "ଦୁଇ ମିନିଟରୁ ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।"
+  ],
+  "Cannot decode the audio track. Try a WAV, MP3 or a video with supported audio.": [
+    "ऑडियो पढ़ा नहीं जा सका। WAV, MP3 या समर्थित ऑडियो वाला वीडियो चुनें।",
+    "ଅଡିଓ ପଢ଼ି ହେଲାନି। WAV, MP3 ବା ସମର୍ଥିତ ଅଡିଓ ଥିବା ଭିଡିଓ ବାଛନ୍ତୁ।"
+  ],
+  "This browser could not convert the sound to 16 kHz. Try another browser.": [
+    "यह ब्राउज़र आवाज़ को 16 kHz में नहीं बदल सका। दूसरा ब्राउज़र आज़माएँ।",
+    "ଏହି ବ୍ରାଉଜର ଶବ୍ଦକୁ ୧୬ kHzରେ ବଦଳାଇ ପାରିଲାନି। ଅନ୍ୟ ବ୍ରାଉଜର ଚେଷ୍ଟା କରନ୍ତୁ।"
+  ],
+  "Missing model files (404). Reload the app. For local development, run npm run build.": [
+    "मॉडल फ़ाइलें नहीं मिलीं (404)। ऐप फिर खोलें। स्थानीय विकास में npm run build चलाएँ।",
+    "ମଡେଲ ଫାଇଲ ମିଳିଲାନି (404)। ଆପ୍ ପୁଣି ଖୋଲନ୍ତୁ। ସ୍ଥାନୀୟ ବିକାଶରେ npm run build ଚଲାନ୍ତୁ।"
+  ],
+  "The model download was incomplete. Check your connection and retry.": [
+    "मॉडल पूरा डाउनलोड नहीं हुआ। कनेक्शन जाँचें और फिर कोशिश करें।",
+    "ମଡେଲ ଡାଉନଲୋଡ ସମ୍ପୂର୍ଣ୍ଣ ହେଲାନି। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  ],
+  "The downloaded model failed verification and was blocked. Reload to try again.": [
+    "डाउनलोड किए मॉडल का सत्यापन विफल हुआ। फिर से लोड करें।",
+    "ଡାଉନଲୋଡ ହୋଇଥିବା ମଡେଲ ଯାଞ୍ଚ ବିଫଳ ହେଲା। ପୁଣି ଲୋଡ କରନ୍ତୁ।"
+  ],
+  "The local AI engine (ONNX/WebAssembly) could not start. Close other tabs or try another browser.": [
+    "स्थानीय AI इंजन (ONNX/WebAssembly) शुरू नहीं हुआ। अन्य टैब बंद करें या दूसरा ब्राउज़र आज़माएँ।",
+    "ସ୍ଥାନୀୟ AI ଇଞ୍ଜିନ (ONNX/WebAssembly) ଚାଲିଲାନି। ଅନ୍ୟ ଟ୍ୟାବ ବନ୍ଦ କରନ୍ତୁ ବା ବ୍ରାଉଜର ବଦଳାନ୍ତୁ।"
+  ],
+  "Transcription timed out. Use a shorter clip.": [
+    "लिखने का समय समाप्त हुआ। छोटी क्लिप चुनें।",
+    "ଲେଖା ତିଆରି ସମୟ ସରିଗଲା। ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।"
+  ],
+  "No speech recognized. Check the spoken language and try a clearer recording.": [
+    "बोली पहचान नहीं सके। भाषा जाँचें और साफ़ रिकॉर्डिंग आज़माएँ।",
+    "କଥା ଚିହ୍ନି ପାରିଲୁନି। ଭାଷା ଯାଞ୍ଚ କରି ସ୍ପଷ୍ଟ ରେକର୍ଡିଂ ଦିଅନ୍ତୁ।"
+  ],
+  "Audio transcription failed on this device. Try a shorter clip or paste the transcript.": [
+    "इस डिवाइस पर ऑडियो का टेक्स्ट नहीं बन सका। छोटी क्लिप चुनें या टेक्स्ट पेस्ट करें।",
+    "ଏହି ଡିଭାଇସରେ ଅଡିଓରୁ ଲେଖା ତିଆରି ହେଲାନି। ଛୋଟ କ୍ଲିପ ବା ଲେଖା ଦିଅନ୍ତୁ।"
   ]
 }

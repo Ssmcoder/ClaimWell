@@ -1,3 +1,4 @@
+import { publicTerms, sensitive } from './terms'
 import { sources, sourcedId } from './sourced'
 import { glossary, regional } from './regional'
 import indian from './india.json'
@@ -95,6 +96,7 @@ export async function external(
   body: { terms: string } | { url: string } | { topic: string; issue: string },
   signal?: AbortSignal,
 ) {
+  if ('terms' in body && !publicTerms(body.terms)) throw Error('invalid')
   const r = await fetch('/api/research', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-ClaimWell': '1' },
@@ -169,18 +171,21 @@ export function keywords(claim: string) {
   if (
     a.reason === 'out_of_scope' ||
     a.text.includes('[removed]') ||
-    /\b(?:patient|name|address:|phone|contact|mail|mobile|mr|mrs|ms|dr|aged|born|hospital|near|road|street|reports?|diagnosed|clinic|hospital|prescription|you live|years? old)\b|\d{4}|[@/\\]/i.test(
-      claim,
-    )
+    sensitive(
+      claim
+        .replace(/^(?:I (?:heard|saw|read) (?:that )?|is it true that )/i, '')
+        .replace(/\b(?:or|not|you)\b/gi, ' '),
+    ) ||
+    /[@/\\]/.test(claim)
   )
     return ''
   const e = catalog.find((x) => x.id === a.match)
-  if (e) return e.query
+  if (e) return publicTerms(e.query)
   if (['emergency', 'personal', 'urgent'].includes(a.level)) return ''
   const ref = sourcedId(claim)
-  if (ref) return sources[ref].q
+  if (ref) return publicTerms(sources[ref].q)
   const id = regional(claim)
-  if (id) return (indian as Record<string, { q: string }>)[id].q
+  if (id) return publicTerms((indian as Record<string, { q: string }>)[id].q)
   const terms = (
     claim
       .replace(/\b(?:karela|bitter gourd)\b/gi, 'bitter melon')
@@ -193,7 +198,9 @@ export function keywords(claim: string) {
         /\b(?:i (?:heard|read|saw) (?:that )?|is it true that |people say |(?:really|actually|every day) )/gi,
         '',
       )
-      .match(/[a-zA-Z]+(?:-[a-zA-Z0-9]+)?/g) || []
+      .match(
+        /[a-zA-Z]+[0-9]*(?:-[a-zA-Z0-9]+)?|\b[0-9]{1,4}(?=\s*(?:iu|mg|mcg|ug|ml|units?|grams?|g|kcal)\b)/gi,
+      ) || []
   ).filter(
     (w) =>
       !/^(a|an|the|namely|address|home|mother|school|regular|daily|use|using|helpful|effective|decreases?|relieves?|reverses?|regularly|drinks?|treating|do|does|is|are|will|for|of|in|to|at|can|should|could|helps?|treats?|cures?|prevent[s]?|reduce[s]?|cause[s]?|and|or|it|if|from|with|no|not|how|why|really|all|that|true|you|your|this|on|very|by|as|may|taking|drinking|eating|every|day|always|never|people|without|improves?|affects?|lowers?|increases?|boosts?|raises?|eases?|benefits?|safe|good|bad)$/i.test(
@@ -204,5 +211,7 @@ export function keywords(claim: string) {
     terms.push(...glossary(claim), ...words.filter(([re]) => re.test(claim)).map((x) => x[1]))
     if (!terms.length) for (const id of a.related) terms.push(catalog.find((x) => x.id === id)!.keywords[0])
   }
-  return [...new Set(terms.join(' ').toLowerCase().split(/\s+/))].slice(0, 9).join(' ').slice(0, 90)
+  return publicTerms(
+    [...new Set(terms.join(' ').toLowerCase().split(/\s+/))].slice(0, 9).join(' ').slice(0, 90),
+  )
 }

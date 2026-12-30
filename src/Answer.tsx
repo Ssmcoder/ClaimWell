@@ -88,7 +88,7 @@ export function Answer({
   const current = age >= -1 && age < 90
   const titles = verdictLabels(tr)
   const problem = off || failed
-  const prior = b?.verdict || labels[id]
+  const prior = b?.verdict || labels[id] || 'unclear'
   const recentConflict =
     summary.key === 'mixed' ||
     (current &&
@@ -229,7 +229,6 @@ export function Answer({
             )}
           </div>
           <div className="row statusline">
-            {loading && <LoaderCircle className="spin" />}
             <small>
               {status}
               {checked

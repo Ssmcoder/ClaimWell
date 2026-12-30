@@ -3,6 +3,7 @@ type Finding = {
   type: string
   pmid: string
   year: string
+  corrected?: boolean
   lead?: string
   signals?: Signal[]
   title: string
@@ -85,9 +86,11 @@ export function decision(
   const limited = new Map<string, Finding>()
   const oppositeOf: Record<string, string> = { up: 'down', down: 'up' }
   let weakConflict = false
+  const conflicts: (Finding | Ref)[] = []
   for (const p of items) {
     const age = now - Number(p.year)
     if (
+      p.corrected ||
       !['trial', 'review', 'guideline'].includes(p.type) ||
       age < 0 ||
       age > 8 ||
@@ -101,6 +104,7 @@ export function decision(
         reverse = sig.effect === oppositeOf[target]
       if (!match && !reverse) continue
       if (sig.strength === 'null') {
+        conflicts.push(p)
         weakConflict = true
         continue
       }
@@ -114,13 +118,24 @@ export function decision(
       ;(match ? same : opposite).set(id, p)
     }
   }
-  const agency = refs.filter(
-    (r) =>
-      r.signals?.some((s) => s.split === split && s.effect === target && s.strength === 'direct') &&
-      r.url.match(/^https:\/\/(?:medlineplus\.gov|www\.who\.int|www\.nccih\.nih\.gov)\//),
+  const official = refs.filter((r) =>
+    /^https:\/\/(?:medlineplus\.gov|www\.who\.int|www\.nccih\.nih\.gov)\//.test(r.url),
   )
-  if (refs.some((r) => r.signals?.some((s) => s.split === split && s.effect === oppositeOf[target])))
-    weakConflict = true
+  const agency = official.filter((r) =>
+    r.signals?.some((s) => s.split === split && s.effect === target && s.strength === 'direct'),
+  )
+  for (const ref of official) {
+    if (
+      ref.signals?.some(
+        (s) =>
+          s.split === split &&
+          (s.effect === oppositeOf[target] || (s.effect === target && s.strength === 'null')),
+      )
+    ) {
+      weakConflict = true
+      conflicts.push(ref)
+    }
+  }
   const a = [...same.values()],
     b = [...opposite.values()],
     c = [...limited.values()]
@@ -131,7 +146,15 @@ export function decision(
   if (a.length + c.length + agency.length && (b.length || weakConflict))
     return {
       key: 'mixed',
-      links: links([...a.slice(0, 1), ...b.slice(0, 1), ...c.slice(0, 1)]),
+      links: links([
+        ...new Set([
+          ...a.slice(0, 1),
+          ...agency.slice(0, 1),
+          ...conflicts.slice(0, 1),
+          ...b.slice(0, 1),
+          ...c.slice(0, 1),
+        ]),
+      ]),
       reason: 'conflict',
     }
   if (a.length >= 2 || (a.length && agency.length))

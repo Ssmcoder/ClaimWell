@@ -99,8 +99,16 @@ function App() {
     checking = home && !reviewing && !batch
   useEffect(() => {
     if (!page.startsWith('incoming-')) return
+    const key = page.slice(9)
     const channel = new MessageChannel()
-    channel.port1.onmessage = ({ data }) => {
+    let active = true
+    const finish = (data?: { image?: File; url?: string; text?: string }) => {
+      if (!active) return
+      active = false
+      clearTimeout(timeout)
+      channel.port1.close()
+      history.replaceState(null, '', '#check')
+      go('check')
       if (!data) {
         fail('The share expired. Please paste the text.')
         return
@@ -111,12 +119,29 @@ function App() {
       } else if (data.url) {
         tab(1)
         link(data.url)
-      } else write(scrub(data.text))
+      } else write(scrub(data.text || ''))
       notify('Check the shared material and remove any personal details before continuing.')
     }
-    navigator.serviceWorker?.controller?.postMessage({ key: page.slice(9) }, [channel.port2])
-    history.replaceState(null, '', '#check')
-    go('check')
+    const timeout = window.setTimeout(() => finish(), 15000)
+    channel.port1.onmessage = ({ data }) => finish(data)
+    channel.port1.onmessageerror = () => finish()
+    void (async () => {
+      try {
+        if (!navigator.serviceWorker) return finish()
+        const reg = await navigator.serviceWorker.ready
+        if (!active) return
+        const target = navigator.serviceWorker.controller || reg.active
+        if (!target) return finish()
+        target.postMessage({ key }, [channel.port2])
+      } catch {
+        finish()
+      }
+    })()
+    return () => {
+      active = false
+      clearTimeout(timeout)
+      channel.port1.close()
+    }
   }, [page])
   async function reload() {
     try {
@@ -137,8 +162,16 @@ function App() {
       reload()
       window.speechSynthesis?.cancel()
     }
+    let lastFocus = 0
+    const onFocus = () => {
+      if (!desk) return
+      const now = Date.now()
+      if (now - lastFocus < 30000) return
+      lastFocus = now
+      void reload()
+    }
     window.addEventListener('hashchange', change)
-    window.addEventListener('focus', reload)
+    window.addEventListener('focus', onFocus)
     const timer = setInterval(() => {
       if (desk && !document.hidden) reload()
     }, 60000)
@@ -147,7 +180,7 @@ function App() {
     return () => {
       clearInterval(timer)
       window.removeEventListener('hashchange', change)
-      window.removeEventListener('focus', reload)
+      window.removeEventListener('focus', onFocus)
     }
   }, [])
   useEffect(() => {
@@ -249,8 +282,8 @@ function App() {
       if (!c.signal.aborted) wait('')
     }
   }
-  function prepare(s = text) {
-    if (processing) return
+  function prepare(s = text, fastPath = false) {
+    if (processing && !fastPath) return
     if (!s.trim()) {
       fail('Enter a health statement to check.')
       input.current?.focus()
@@ -261,7 +294,13 @@ function App() {
       return
     }
     task('Finding statements…', async (signal) => {
-      const d = await api('intake', { text: scrub(s), source: types[mode] }, 'POST', '', signal)
+      const d = await api(
+        'intake',
+        { text: scrub(s), source: fastPath ? 'text' : types[mode] },
+        'POST',
+        '',
+        signal,
+      )
       if (signal.aborted) return
       if (localLevel(s) === 'urgent') d.level = 'urgent'
       if (!d.count) {
@@ -275,10 +314,10 @@ function App() {
       window.scrollTo(0, 0)
       if (
         !desk &&
-        mode === 0 &&
+        (fastPath || mode === 0) &&
         d.count === 1 &&
         d.claims[0].length <= 4000 &&
-        s === text &&
+        (fastPath || s === text) &&
         !s.includes('[removed]') &&
         scrub(s) === s
       ) {
@@ -319,11 +358,12 @@ function App() {
     })
   }
   function example(e: Entry) {
+    if (processing) return
     tab(0)
     link('')
     const q = lang === 'en' ? e.title : e[lang]
     write(q)
-    prepare(q)
+    prepare(q, true)
   }
   function toggle(i: number) {
     if (selected.includes(i)) select(selected.filter((x) => x !== i))
@@ -337,11 +377,13 @@ function App() {
     if (how === 'split') {
       const area = document.getElementById('part' + i) as HTMLTextAreaElement
       const k = area.selectionStart
-      if (k <= 0 || k >= parts[i].length) {
+      const left = parts[i].slice(0, k).trim()
+      const right = parts[i].slice(k).trim()
+      if (k <= 0 || k >= parts[i].length || !left || !right) {
         fail('Put the cursor inside the statement before splitting.')
         return
       }
-      a.splice(i, 1, parts[i].slice(0, k).trim(), parts[i].slice(k).trim())
+      a.splice(i, 1, left, right)
     }
     edit(a)
     select(a.slice(0, 5).map((_, j) => j))
@@ -522,6 +564,7 @@ function App() {
                     <Media
                       key={mode + '-' + epoch}
                       shared={shared}
+                      onSharedUsed={() => incoming(undefined)}
                       mode={mode}
                       lang={lang}
                       onRead={update}
@@ -531,6 +574,7 @@ function App() {
                   <div className="field">
                     <textarea
                       ref={input}
+                      data-claimwell-input="1"
                       readOnly={processing}
                       aria-busy={processing}
                       aria-label={w('Health claim')}
@@ -893,6 +937,7 @@ function App() {
               )}
             </section>
           )}
+          {page.startsWith('incoming-') && <p role="status">{w('Finding statements…')}</p>}
           {page === 'library' && (
             <LibraryView lib={lib} lang={lang} saved={saved} choose={(s) => nav('note/' + s)} />
           )}
@@ -912,12 +957,14 @@ function App() {
               <Desk reload={reload} />
             </React.Suspense>
           )}
-          {!['library', 'how', 'check', ...(desk ? ['staff'] : [])].includes(page) && !item && (
-            <section>
-              <h1>{w('Topic unavailable')}</h1>
-              <a href="#library">{w('Browse sources')}</a>
-            </section>
-          )}
+          {!page.startsWith('incoming-') &&
+            !['library', 'how', 'check', ...(desk ? ['staff'] : [])].includes(page) &&
+            !item && (
+              <section>
+                <h1>{w('Topic unavailable')}</h1>
+                <a href="#library">{w('Browse sources')}</a>
+              </section>
+            )}
         </div>
       </main>
       <footer>

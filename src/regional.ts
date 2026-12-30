@@ -20,7 +20,7 @@ const terms: [RegExp, string][] = [
   [/मेथी|ମେଥି/u, 'fenugreek'],
   [/नीम|ନିମ୍ବ/u, 'neem'],
   [/तुलसी|ତୁଳସୀ/u, 'holy basil'],
-  [/गिलोय|ଗୁଡୁଚି/u, 'Tinospora cordifolia'],
+  [/गिलोय|गुडूची|ଗିଲୋୟ|ଗୁଡୁଚି|ଗୁଡ଼ୁଚି/u, 'Tinospora cordifolia'],
   [/आयुर्वेद|ଆୟୁର୍ବେଦ/u, 'ayurveda'],
   [/कोलेस्ट्रॉल|କୋଲେଷ୍ଟେରଲ/u, 'cholesterol'],
   [/थायरॉइड|ଥାଇରଏଡ/u, 'thyroid'],

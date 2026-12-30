@@ -25,17 +25,23 @@ def db():
         with c:yield c
     finally:c.close()
 with db() as con:con.executescript((BASE/'server'/'001.sql').read_text(encoding='utf8'))
-def cleanup():
+def _expire_sessions():
     t=time.monotonic()
     for cache in [JOBS,NOTES,LIMITS]:
         for key,item in list(cache.items()):
             if item['expires']<=t:cache.pop(key,None)
+def _expire_reports():
     with db() as c:c.execute("DELETE FROM reports WHERE created < ?",((dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=30)).isoformat(),))
+def cleanup():
+    _expire_sessions()
+    _expire_reports()
+
 @contextlib.asynccontextmanager
 async def startup(app):
     async def sweep():
         while True:
-            cleanup()
+            _expire_sessions()
+            await asyncio.to_thread(_expire_reports)
             await asyncio.sleep(60)
     tasks=[asyncio.create_task(sweep())]
     if os.getenv("CW_MONITOR")=="1":tasks.append(asyncio.create_task(maintenance.schedule()))
@@ -71,7 +77,7 @@ async def shield(req:Request,call_next):
         req.state.sid=sid if re.fullmatch(r'[a-zA-Z0-9_-]{43}',sid) else secrets.token_urlsafe(32)
     response=await call_next(req)
     if api and req.cookies.get('cw')!=req.state.sid:response.set_cookie('cw',req.state.sid,httponly=True,samesite='strict',path='/v1')
-    response.headers.update({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store' if api else 'no-cache','Permissions-Policy':'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()','Content-Security-Policy':"default-src 'none'; connect-src https:; frame-ancestors 'none'; base-uri 'none'" if req.url.path=='/media-fetch.js' else "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    response.headers.update({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store' if api else 'no-cache','Permissions-Policy':'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()','Content-Security-Policy':"default-src 'none'; connect-src https:; frame-ancestors 'none'; base-uri 'none'" if req.url.path=='/media-fetch.js' else "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
     return response
 @app.post('/api/research')
 async def public_search(req: Request):
@@ -114,28 +120,43 @@ def staff(req:Request):
     if not auth.isascii() or not secrets.compare_digest(auth,'Bearer '+TOKEN) or time.monotonic()>DEADLINE:
         if limit('auth',8):raise HTTPException(429,'Try again in a minute.')
         raise HTTPException(403,'Use the private reviewer code from the local launcher.')
-def status(entry):
-    with db() as c:
-        rows=[dict(x) for x in c.execute('SELECT action,reason,created FROM audit WHERE subject=? AND version=? ORDER BY id DESC',(entry['id'],p.digest(entry)))]
+def _status_from_rows(entry,rows):
     state=next((r['action'] for r in rows if r['action'] in ['hold','withdraw','reset','request_review','verify']),'draft')
     if not p.fresh(entry):state='expired'
     return state,rows
-def visible(entry):
-    state,rows=status(entry)
+def status(entry,con=None):
+    params=(entry['id'],p.digest(entry))
+    if con is not None:
+        rows=[dict(x) for x in con.execute('SELECT action,reason,created FROM audit WHERE subject=? AND version=? ORDER BY id DESC',params)]
+    else:
+        with db() as c:
+            rows=[dict(x) for x in c.execute('SELECT action,reason,created FROM audit WHERE subject=? AND version=? ORDER BY id DESC',params)]
+    return _status_from_rows(entry,rows)
+def _all_audits(con=None):
+    def load(c):
+        grouped={}
+        for x in c.execute('SELECT subject,version,action,reason,created FROM audit ORDER BY id DESC'):
+            grouped.setdefault((x['subject'],x['version']),[]).append({'action':x['action'],'reason':x['reason'],'created':x['created']})
+        return grouped
+    if con is not None:return load(con)
+    with db() as c:return load(c)
+def visible(entry,rows=None):
+    state,rows=_status_from_rows(entry,rows) if rows is not None else status(entry)
     d={k:entry[k] for k in ['id','title','category','art','checked','query','version','hi','or']}
     if state not in ('withdraw','hold','expired'):
         d.update({k:entry[k] for k in ['summary','explanation','population','outcome','lesson','sources']})
     d.update(state=state,revisions=rows[:12],reviewed=False,shareable=False)
     return d
 @app.get('/v1/library')
-async def library():
-    return {'entries':[visible(c) for c in p.CATALOG],'topics':net.TOPICS,'hosts':sorted(net.HOSTS),'mode':'local_preview','instant':now()}
+def library():
+    audits=_all_audits()
+    return {'entries':[visible(c,audits.get((c['id'],p.digest(c)),[])) for c in p.CATALOG],'topics':net.TOPICS,'hosts':sorted(net.HOSTS),'mode':'local_preview','instant':now()}
 @app.get('/v1/library/{slug}')
-async def entry(slug:str):
+def entry(slug:str):
     if slug not in p.CAT:raise HTTPException(404)
     return visible(p.CAT[slug])
 @app.get('/v1/library/{slug}/revisions')
-async def revisions(slug:str):return (await entry(slug))['revisions']
+def revisions(slug:str):return entry(slug)['revisions']
 @app.post('/v1/intake')
 async def intake(i:Intake):
     safe=p.redact(i.text)
@@ -174,7 +195,7 @@ async def followup(uid:str,b:Followup,req:Request):
     if b.index>=len(doc['claims']):raise HTTPException(404)
     k=doc['claims'][b.index]['match']
     if not k:return {'answer':'There is no verified match. Recheck the wording or search the research sources.'}
-    item=visible(p.CAT[k])
+    item=await asyncio.to_thread(visible,p.CAT[k])
     return {'answer':item.get(b.field,'This summary is on hold.'),'sources':item.get('sources',[])}
 @app.post('/v1/checks/{uid}/review')
 async def send(uid:str,b:ReviewJob,req:Request):
@@ -193,7 +214,14 @@ async def read(b:URL):
 @app.post('/v1/research')
 async def search(b:Query):
     if b.topic=='custom':
-        if not b.allow_search or not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9 -]{2,89}',b.keywords) or p.redact(b.keywords)!=b.keywords or p.risk(b.keywords) in ('personal','urgent','emergency') or re.search(r'\b(i|my|me|name|patient|email|address|phone|call|born|from|live|doctor|hospital|mr|mrs|at|home|account|dr)\b|\d{4}',b.keywords,re.I):
+        from .live import normalize_terms
+        try:
+            if (not b.allow_search or p.redact(b.keywords)!=b.keywords
+                    or p.risk(b.keywords) in ('personal','urgent','emergency')
+                    or re.search(r'\b(call|from|live|doctor|at|home)\b',b.keywords,re.I)):
+                raise ValueError()
+            b.keywords=normalize_terms(b.keywords)
+        except ValueError:
             raise HTTPException(422,'Use general English research terms only. Remove names, dates and personal details and confirm the sharing notice.')
     elif b.topic not in net.TOPICS or b.keywords:raise HTTPException(422,'Select an available public topic.')
     if limit('research',12):raise HTTPException(429,'Research limit reached. Try later.')
@@ -202,6 +230,8 @@ async def search(b:Query):
 async def submit(b:Report):
     if b.subject not in [*p.CAT,'general']:raise HTTPException(400)
     if limit('reports',12):raise HTTPException(429,'Please retry later.')
+    return await asyncio.to_thread(_store_report,b)
+def _store_report(b):
     code=secrets.token_hex(10)
     with db() as c:
         c.execute('INSERT INTO reports VALUES(?,?,?,?,?)',(code,b.subject,b.issue,'open',now()))
@@ -211,17 +241,24 @@ async def submit(b:Report):
 class Receipt(Strict):
     receipt:str=Field(min_length=20,max_length=20)
 @app.post('/v1/receipt')
-async def receipt(b:Receipt):
+def receipt(b:Receipt):
     with db() as c:r=c.execute('SELECT status FROM reports WHERE receipt=?',(b.receipt,)).fetchone()
     if not r:raise HTTPException(404,'No current receipt.')
     return dict(r)
 @app.get('/v1/staff',dependencies=[Depends(staff)])
 async def queue():
-    cleanup()
+    _expire_sessions()
+    data=await asyncio.to_thread(_queue)
+    data['packets']=[{'claims':x['claims'],'level':x['level']} for x in NOTES.values() if x['expires']>time.monotonic()]
+    return data
+
+def _queue():
     with db() as c:
+        c.execute("DELETE FROM reports WHERE created < ?",((dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=30)).isoformat(),))
         reports=[dict(x) for x in c.execute('SELECT * FROM reports ORDER BY created DESC LIMIT 100')]
         validators=[dict(x) for x in c.execute('SELECT source,status,checked FROM monitor')]
-    return {'models':review.enabled(),'validators':validators,'reports':reports,'packets':[{'claims':x['claims'],'level':x['level']} for x in NOTES.values()],'records':[dict(**c,state=status(c)[0]) for c in p.CATALOG]}
+        audits=_all_audits(c)
+    return {'models':review.enabled(),'validators':validators,'reports':reports,'records':[dict(**c,state=_status_from_rows(c,audits.get((c['id'],p.digest(c)),[]))[0]) for c in p.CATALOG]}
 @app.post('/v1/staff/challenge/{slug}',dependencies=[Depends(staff)])
 async def challenge(slug:str):
     if slug not in p.CAT:raise HTTPException(404)
@@ -230,12 +267,13 @@ async def challenge(slug:str):
     try:return await review.second_read(p.CAT[slug])
     except Exception:raise HTTPException(503,'Independent check failed. Manual review required.')
 @app.post('/v1/staff/action',dependencies=[Depends(staff)])
-async def action(b:Action):
+def action(b:Action):
     with db() as c:
+        c.execute('BEGIN IMMEDIATE')
         if b.action=='resolve':
             if not c.execute("UPDATE reports SET status='resolved' WHERE receipt=? AND subject=?",(b.receipt,b.subject)).rowcount:raise HTTPException(404)
         elif b.subject not in p.CAT:raise HTTPException(400)
-        elif status(p.CAT[b.subject])[0] in ('hold','withdraw') and b.action not in ('hold','withdraw','reset'):raise HTTPException(409,'Restore the draft first.')
+        elif status(p.CAT[b.subject],c)[0] in ('hold','withdraw') and b.action not in ('hold','withdraw','reset'):raise HTTPException(409,'Restore the draft first.')
         version=p.digest(p.CAT[b.subject]) if b.subject in p.CAT else '-'
         c.execute('INSERT INTO audit(subject,version,action,reason,created) VALUES(?,?,?,?,?)',(b.subject,version,b.action,b.reason,now()))
     return {'saved':True}

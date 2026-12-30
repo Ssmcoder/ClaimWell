@@ -47,7 +47,18 @@ The public server exposes a single POST endpoint at `/api/research`. It accepts 
 - Interface and library translations require independent medical and native-language review. Original submissions, queries, names, research titles and quotes stay in their source language. Audio transcription is limited to English and Hindi. Only a small set of claim phrasings has educational assessments. ClaimWell never generates a diagnosis or auto-publishes AI judgments.
 - Clinical review workflows, independent native-language validation, broader coverage, measured medical accuracy, multi-region rate limiting and a supervised user pilot remain open. Use the correction form to flag a problem category without an account. For source-specific feedback a public GitHub issue can include a topic ID and publisher URL only. Do not include patient details.
 
+### Recovery and privacy
+
+When sharing to the installed app, the share target limits streamed requests to 9 MB, with an 8 MB image limit. It stores a one-use encrypted copy locally so a restarted service worker can finish the handoff. The decryption key travels in the URL fragment and is cleared after delivery. The app rejects shares older than 60 seconds and removes expired entries on subsequent worker activity if the timer could not run. Avoid sharing private records.
+
+The optional local Chrome extension opens the editor at `http://127.0.0.1:8743/#check`. It keeps the selected text in extension session storage for a 15-second handoff to that tab, asks before inserting it, and never starts a search. Reload the unpacked extension after an upgrade to pick up its storage permission.
+
+If the host redirects a video or blocks a browser read, choose a file, use an authorized final public link or share tab audio when available. Private media stays on the device. If local model files are missing, run `npm run build` to recreate the runtime assets. The development command now prepares these files before starting Vite.
+
 ## Deploy and maintain
+
+The checked-in Vercel function region is Mumbai (`bom1`). Official directory lookups can use the saved index during refresh or an outage. Corrected papers are marked in the study list and excluded from automated conclusions pending review. Research search terms are filtered in both the browser and the server using `server/terms.json`.
+
 
 Import this repository on Vercel with the Vite preset. Use the checked-in configuration and no secrets. Never set `VITE_DESK` in production. The API uses the Python runtime. Run `npm test` and `npm run build` before release. Test the alias after deployment, especially live search and browser inference. For a rollback, restore the previous deployment and revert the change in Git. Update reviewed evidence in `server/catalog.json` and translations in `src/notes.json` together. Source summaries expire after 90 days. A content reviewer must verify updated primary links, scope and dates. A change to the local review database should be preceded by a private backup. Its initial schema is in `server/001.sql`. No hosted database migration is needed.
 

@@ -3,59 +3,21 @@ import { UploadCloud, RotateCw, ScanText, Volume2, LoaderCircle, Trash2 } from '
 import { Capture } from './Capture'
 import { useLanguage, words } from './i18n'
 import type { Lang } from './shared'
-// Serialize requests so media and claim checks cannot receive each other's results.
-let shared: Worker | undefined, idle: number | undefined
-let pending = Promise.resolve()
-function release() {
-  window.clearTimeout(idle)
-  shared?.terminate()
-  shared = undefined
-}
-export function compute(data: object, signal: AbortSignal, progress?: (n: number) => void): Promise<any> {
-  const next = pending.then(
-    () =>
-      new Promise((resolve, reject) => {
-        if (signal.aborted) {
-          reject(Error('Cancelled'))
-          return
-        }
-        window.clearTimeout(idle)
-        const worker = (shared ??= new Worker(new URL('./local.worker.ts', import.meta.url), {
-          type: 'module',
-        }))
-        const finish = (e?: Error, value?: unknown) => {
-          signal.removeEventListener('abort', cancel)
-          clearTimeout(timeout)
-          worker.onmessage = null
-          worker.onerror = null
-          if (e) {
-            release()
-            reject(e)
-          } else {
-            idle = window.setTimeout(release, 180000)
-            resolve(value)
-          }
-        }
-        const cancel = () => finish(Error('Cancelled'))
-        const timeout = setTimeout(() => finish(Error('Local model timed out.')), 480000)
-        signal.addEventListener('abort', cancel, { once: true })
-        worker.onmessage = (e) => {
-          if (typeof e.data.download === 'number') {
-            progress?.(e.data.download)
-            return
-          }
-          if (e.data.error) finish(Error(e.data.error))
-          else finish(undefined, e.data)
-        }
-        worker.onerror = () => finish(Error('Worker could not start.'))
-        worker.postMessage(data)
-      }),
-  )
-  pending = next.then(
-    () => {},
-    () => {},
-  )
-  return next
+import { compute } from './compute'
+export { compute } from './compute'
+import { mediaType, decodeSpeech } from './audio'
+const messages: Record<string, string> = {
+  duration: 'Choose a clip under two minutes.',
+  decode: 'Cannot decode the audio track. Try a WAV, MP3 or a video with supported audio.',
+  resample: 'This browser could not convert the sound to 16 kHz. Try another browser.',
+  missing: 'Missing model files (404). Reload the app. For local development, run npm run build.',
+  download: 'The model download was incomplete. Check your connection and retry.',
+  integrity: 'The downloaded model failed verification and was blocked. Reload to try again.',
+  runtime: 'The local AI engine (ONNX/WebAssembly) could not start. Close other tabs or try another browser.',
+  timeout: 'Transcription timed out. Use a shorter clip.',
+  empty: 'No speech recognized. Check the spoken language and try a clearer recording.',
+  speech: 'Audio transcription failed on this device. Try a shorter clip or paste the transcript.',
+  worker: 'The local AI engine (ONNX/WebAssembly) could not start. Close other tabs or try another browser.',
 }
 type Props = {
   mode: number
@@ -63,16 +25,19 @@ type Props = {
   onRead: (s: string) => void
   onBusy: (b: boolean) => void
   shared?: File
+  onSharedUsed?: () => void
 }
-export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
+export function Media({ mode, lang, onRead, shared, onSharedUsed, onBusy }: Props) {
   const w = words(lang)
   const { tr } = useLanguage()
   const [locked, lock] = useState(false),
     [speech, speak] = useState(lang === 'hi' ? 'hi' : 'en')
-  const captured = useRef<File | undefined>(undefined)
   const selection = useRef(0)
   useEffect(() => {
-    if (shared && mode === 2) select(shared)
+    if (shared && mode === 2) {
+      select(shared)
+      onSharedUsed?.()
+    }
   }, [shared])
   const [file, set] = useState<File>(),
     [preview, url] = useState(''),
@@ -84,6 +49,7 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
     [tool, toolSet] = useState('Hide'),
     [chunks, chunk] = useState<any[]>([])
   const board = useRef<HTMLCanvasElement>(null),
+    player = useRef<HTMLMediaElement | null>(null),
     start = useRef<number[]>([]),
     controller = useRef(new AbortController()),
     ocr = useRef<any>(null)
@@ -116,7 +82,6 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
   }
   function clear() {
     selection.current++
-    captured.current = undefined
     cancel()
     fail('')
     url('')
@@ -127,7 +92,7 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
     chunk([])
     onRead('')
   }
-  async function select(f: File, auto = false, recording = false) {
+  async function select(f: File, auto = false) {
     if (!f) return
     clear()
     const token = selection.current
@@ -162,19 +127,19 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
         fail('Invalid image or over 16 megapixels.')
         return
       }
-    } else if (
-      !(f.type.startsWith('audio/') || (video && f.type.startsWith('video/'))) ||
-      !(/ftyp|OggS|RIFF|ID3|\x1aE\xdf\xa3|fLaC/.test(head) || bytes[0] === 255)
-    ) {
-      fail('Use a supported audio or video file.')
-      return
+    } else {
+      const mime = mediaType(head, f.type, video)
+      if (!mime) {
+        fail('Use a supported audio or video file.')
+        return
+      }
+      if (mime !== f.type) f = new File([f], f.name, { type: mime })
     }
     if (token !== selection.current) return
     set(f)
-    if (recording) captured.current = f
     const address = URL.createObjectURL(f)
     url(address)
-    if (auto) void read(false, f, address)
+    if (auto) void read(false, f)
   }
   useEffect(() => {
     if (!image || !preview) return
@@ -212,7 +177,7 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
       Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)) * c.height,
     ]
   }
-  async function read(frame = false, input = file, address = preview) {
+  async function read(frame = false, input = file) {
     if (!input) return
     const ctrl = new AbortController()
     controller.current = ctrl
@@ -246,7 +211,8 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
           : undefined
         let surface = board.current
         if (frame) {
-          const movie = document.getElementById('player') as HTMLVideoElement
+          const movie = player.current as HTMLVideoElement | null
+          if (!movie) throw Error()
           movie.pause()
           if (!movie.videoWidth || movie.videoWidth * movie.videoHeight > 16000000) throw Error()
           surface = document.createElement('canvas')
@@ -261,59 +227,11 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
       } else {
         setBusy('Transcribing on this device…')
         chunk([])
-        if (input !== captured.current) {
-          const duration = await new Promise<number>((resolve, reject) => {
-            const media = document.createElement('audio')
-            const timer = setTimeout(() => finish(), 9000)
-            const finish = (seconds?: number) => {
-              clearTimeout(timer)
-              ctrl.signal.removeEventListener('abort', abort)
-              media.onloadedmetadata = null
-              media.ondurationchange = null
-              media.onerror = null
-              media.removeAttribute('src')
-              media.load()
-              if (!seconds || !Number.isFinite(seconds)) reject(Error())
-              else resolve(seconds)
-            }
-            const abort = () => finish()
-            ctrl.signal.addEventListener('abort', abort, { once: true })
-            media.preload = 'metadata'
-            media.onloadedmetadata = () => {
-              if (media.duration !== Infinity) return finish(media.duration)
-              // Browser-recorded WebM can omit duration. Seek to the end of
-              // the bounded local blob and still enforce the decoded limit.
-              media.ondurationchange = () => {
-                if (Number.isFinite(media.duration)) finish(media.duration)
-              }
-              try {
-                media.currentTime = 1e8
-              } catch {
-                finish()
-              }
-            }
-            media.onerror = abort
-            media.src = address
-          })
-          if (duration > 120) throw Error('duration')
-        }
         if (ctrl.signal.aborted) return
-        const c = new AudioContext({ sampleRate: 16000 })
-        let data
-        try {
-          data = await c.decodeAudioData(await input.arrayBuffer())
-        } finally {
-          await c.close()
-        }
-        if (data.duration > 120) throw Error('duration')
+        const audio = await decodeSpeech(input, ctrl.signal)
         if (ctrl.signal.aborted) return
-        const audio = new Float32Array(data.length)
-        for (let ch = 0; ch < data.numberOfChannels; ch++) {
-          const channel = data.getChannelData(ch)
-          for (let i = 0; i < channel.length; i++) audio[i] += channel[i] / data.numberOfChannels
-        }
         if (!audio.some((x) => Math.abs(x) > 0.007)) throw Error('No audible speech detected.')
-        const out = await compute({ audio, lang: speech }, ctrl.signal, download)
+        const out = await compute({ audio, lang: speech }, ctrl.signal, download, [audio.buffer])
         text = out.text
         if (!ctrl.signal.aborted)
           chunk((out.chunks || []).filter((c: any) => Number.isFinite(c.timestamp?.[0])))
@@ -326,11 +244,12 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
       ocr.current = null
       if (!ctrl.signal.aborted)
         fail(
-          e.message === 'duration'
-            ? tr('Choose a clip under two minutes.', 'दो मिनट से छोटी क्लिप चुनें।', 'ଦୁଇ ମିନିଟରୁ ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।')
-            : e.message?.startsWith('Only') || e.message?.startsWith('No ')
+          messages[e?.message] ||
+            (e?.message?.startsWith('No ')
               ? e.message
-              : 'Could not read this file locally. Paste the wording instead.',
+              : image || frame
+                ? 'Could not read this file locally. Paste the wording instead.'
+                : messages.decode),
         )
     } finally {
       if (!ctrl.signal.aborted) setBusy('')
@@ -363,8 +282,8 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
                 lock(value)
                 if (value) fail('')
               }}
-              receive={(f, recorded) => {
-                void select(f, true, recorded)
+              receive={(f) => {
+                void select(f, true)
               }}
               onText={(text) => {
                 fail('')
@@ -401,7 +320,11 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
           <input
             className="sr"
             type="file"
-            accept={image ? 'image/png,image/jpeg,image/webp' : video ? 'video/*' : 'audio/*'}
+            accept={
+              image
+                ? 'image/png,image/jpeg,image/webp'
+                : 'audio/*,video/*,.wav,.mp3,.m4a,.mp4,.mov,.webm,.ogg,.flac'
+            }
             onChange={(e) => select(e.target.files![0])}
           />
         </label>
@@ -457,9 +380,24 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
               </div>
             </>
           ) : video && file.type.startsWith('video/') ? (
-            <video playsInline controls id="player" src={preview} />
+            <video
+              ref={(node) => {
+                player.current = node
+              }}
+              playsInline
+              controls
+              id="player"
+              src={preview}
+            />
           ) : (
-            <audio id="player" controls src={preview} />
+            <audio
+              ref={(node) => {
+                player.current = node
+              }}
+              id="player"
+              controls
+              src={preview}
+            />
           )}
           {busy ? (
             <button onClick={cancel}>
@@ -487,9 +425,10 @@ export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
               className="chunk"
               key={i}
               onClick={() => {
-                const m = document.getElementById('player') as HTMLMediaElement
+                const m = player.current
+                if (!m) return
                 m.currentTime = c.timestamp[0]
-                m.play()
+                void m.play().catch(() => fail(messages.decode))
               }}
             >
               {Math.round(c.timestamp[0])}s · {c.text}

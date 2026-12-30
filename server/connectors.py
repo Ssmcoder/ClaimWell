@@ -1,5 +1,6 @@
 """Read-only research adapters. No upload paths, arbitrary redirects or raw search strings."""
 import asyncio, time, html, os, re, socket, ssl, http.client, ipaddress
+from collections import OrderedDict
 from urllib.parse import urlsplit, urlencode
 import httpx
 from bs4 import BeautifulSoup
@@ -13,19 +14,32 @@ def article_parts(url):
     return u.hostname,u.path
 def article(url):
     host,path=article_parts(url)
-    ips={r[4][0] for r in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+    ips=sorted({r[4][0] for r in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)},key=lambda ip:(ipaddress.ip_address(ip).version,ip))
     if not ips or any(not ipaddress.ip_address(ip).is_global or ipaddress.ip_address(ip).is_multicast for ip in ips):raise ValueError('Restricted address.')
-    conn=http.client.HTTPSConnection(host,443,timeout=6)
-    raw=socket.create_connection((sorted(ips)[0],443),timeout=6)
-    try:
-        conn.sock=ssl.create_default_context().wrap_socket(raw,server_hostname=host)
-        conn.request('GET',path,headers={'Accept':'text/html','Accept-Encoding':'identity','User-Agent':'ClaimWell/0.1 public article reader'})
-        res=conn.getresponse()
-        if res.status!=200 or res.headers.get_content_type()!='text/html' or res.getheader('Content-Encoding','identity')!='identity':
-            raise ValueError('This page is restricted, redirected or unavailable. Paste the article text.')
-        buf=res.read(1_000_001)
-        if len(buf)>1_000_000:raise ValueError('This article is too large. Paste the passage you want to check.')
-    finally:conn.close();raw.close()
+    deadline=time.monotonic()+9
+    last_err=None
+    buf=None
+    for ip in ips:
+        remaining=deadline-time.monotonic()
+        if remaining<=0:break
+        raw=None
+        conn=http.client.HTTPSConnection(host,443,timeout=min(6,remaining))
+        try:
+            raw=socket.create_connection((ip,443),timeout=min(4,remaining))
+            conn.sock=ssl.create_default_context().wrap_socket(raw,server_hostname=host)
+            conn.request('GET',path,headers={'Accept':'text/html','Accept-Encoding':'identity','User-Agent':'ClaimWell/0.1 public article reader'})
+            res=conn.getresponse()
+            if res.status!=200 or res.headers.get_content_type()!='text/html' or res.getheader('Content-Encoding','identity')!='identity':
+                raise ValueError('This page is restricted, redirected or unavailable. Paste the article text.')
+            buf=res.read(1_000_001)
+            if len(buf)>1_000_000:raise ValueError('This article is too large. Paste the passage you want to check.')
+            break
+        except OSError as exc:
+            last_err=exc
+        finally:
+            conn.close()
+            if raw is not None:raw.close()
+    if buf is None:raise ValueError('This page is restricted, redirected or unavailable. Paste the article text.') from last_err
     doc=BeautifulSoup(buf,'html.parser')
     for part in doc.select('script, style, noscript, footer, header, nav, aside, [hidden], iframe, form, svg'):part.decompose()
     root=doc.find('article') or doc.find('main') or doc
@@ -37,15 +51,19 @@ TOPICS={k:v['query'] for k,v in CAT.items()}
 TOPICS.update({'diabetes':'type 2 diabetes remission supplements','fasting':'intermittent fasting safety','blood-pressure':'hypertension dietary sodium','pregnancy':'pregnancy dietary supplements','vaccines':'vaccination safety immunization','iron':'iron supplementation anemia','fever':'fever management','kidney':'kidney disease supplements safety','paracetamol':'acetaminophen','ibuprofen':'ibuprofen','aspirin':'aspirin','metformin':'metformin','vitamin-d':'vitamin D supplementation','nutrition':'nutrition dietary guidelines','mental-health':'mental health sleep','caffeine':'caffeine cardiovascular safety'})
 DRUGS={'paracetamol','aspirin','metformin','ibuprofen'}
 NCBI='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
-CACHE={}
+CACHE=OrderedDict()
 LOCK=asyncio.Lock()
+_ncbi_next=0.0
 async def get(client,url,params):
+    global _ncbi_next
     for attempt in range(2):
         if url.startswith(NCBI):
             async with LOCK:
-                await asyncio.sleep(.36)
-                r=await client.get(url,params=params)
-        else:r=await client.get(url,params=params)
+                now=time.monotonic()
+                wait=max(0.0,_ncbi_next-now)
+                _ncbi_next=now+wait+0.36
+            if wait>0:await asyncio.sleep(wait)
+        r=await client.get(url,params=params)
         if r.status_code==404:return {}
         if r.status_code==429 or 500<=r.status_code<600:
             if not attempt:await asyncio.sleep(1.2);continue
@@ -62,17 +80,18 @@ async def query(client,src,key,custom=''):
     if src=='PubMed':
         p={'db':'pubmed','retmode':'json','retmax':6,'sort':'relevance','tool':'claimwell'}
         if os.getenv('NCBI_API_KEY'):p['api_key']=os.environ['NCBI_API_KEY']
+        ids=[]
         for q in [f'({term}) AND (systematic[sb] OR practice guideline[pt] OR randomized controlled trial[pt])',term]:
-            ids=(await get(client,NCBI+'esearch.fcgi',{**p,'term':q+' NOT retracted publication[pt]'}))['esearchresult']['idlist']
+            ids=(await get(client,NCBI+'esearch.fcgi',{**p,'term':q+' NOT retracted publication[pt]'})).get('esearchresult',{}).get('idlist',[])
             if ids:break
         if not ids:return []
-        data=(await get(client,NCBI+'esummary.fcgi',{**p,'id':','.join(ids)}))['result']
-        return [ref(src,data[i]['title'],'https://pubmed.ncbi.nlm.nih.gov/'+i+'/',data[i]['pubdate']) for i in ids if i.isdigit() and 'retract' not in str(data[i]).lower()][:4]
+        data=(await get(client,NCBI+'esummary.fcgi',{**p,'id':','.join(ids)})).get('result',{})
+        return [ref(src,data[i]['title'],'https://pubmed.ncbi.nlm.nih.gov/'+i+'/',data[i]['pubdate']) for i in ids if i.isdigit() and i in data and 'retract' not in str(data[i]).lower()][:4]
     if src=='Europe PMC':
-        items=(await get(client,'https://www.ebi.ac.uk/europepmc/webservices/rest/search',{'query':term+' AND OPEN_ACCESS:Y','format':'json','pageSize':5}))['resultList']['result']
+        items=(await get(client,'https://www.ebi.ac.uk/europepmc/webservices/rest/search',{'query':term+' AND OPEN_ACCESS:Y','format':'json','pageSize':5})).get('resultList',{}).get('result',[])
         return [ref(src,s['title'],'https://europepmc.org/article/'+s['source']+'/'+s['id'],s.get('pubYear','')) for s in items if 'retract' not in str(s).lower() and re.fullmatch(r'[A-Z0-9]+',s['source']+s['id'])][:3]
     if src=='Trials':
-        items=(await get(client,'https://clinicaltrials.gov/api/v2/studies',{'query.term':term,'pageSize':2,'fields':'NCTId,BriefTitle'}))['studies']
+        items=(await get(client,'https://clinicaltrials.gov/api/v2/studies',{'query.term':term,'pageSize':2,'fields':'NCTId,BriefTitle'})).get('studies',[])
         return [ref(src,x['briefTitle'],'https://clinicaltrials.gov/study/'+x['nctId'],scope='Registration only') for x in [s['protocolSection']['identificationModule'] for s in items]]
     if src=='Fact checks':
         items=(await get(client,'https://factchecktools.googleapis.com/v1alpha1/claims:search',{'query':term,'key':os.environ['FACT_CHECK_KEY'],'pageSize':3})).get('claims',[])
@@ -90,7 +109,11 @@ async def query(client,src,key,custom=''):
     return []
 async def research(key,custom=''):
     when=time.monotonic()
-    if not custom and key in CACHE and when-CACHE[key][0]<900:return CACHE[key][1]
+    for expired in [k for k,(at,_) in CACHE.items() if when-at>=900]:
+        del CACHE[expired]
+    if not custom and key in CACHE:
+        CACHE.move_to_end(key)
+        return CACHE[key][1]
     sources=['PubMed','Europe PMC','Trials']
     if key in DRUGS:
         sources.extend(['RxNorm','DailyMed'])
@@ -103,5 +126,8 @@ async def research(key,custom=''):
                 return {'provider':src,'status':'ok' if data else 'no match','items':data}
             except Exception:return {'provider':src,'status':'unavailable','items':[]}
         blocks=await asyncio.gather(*(one(src) for src in sources))
-    if not custom and all(b['status']!='unavailable' for b in blocks):CACHE[key]=(when,blocks)
+    if not custom and all(b['status']!='unavailable' for b in blocks):
+        CACHE[key]=(time.monotonic(),blocks)
+        CACHE.move_to_end(key)
+        while len(CACHE)>64:CACHE.popitem(last=False)
     return blocks

@@ -3,25 +3,49 @@ import json, secrets
 from . import live
 
 from threading import Lock
+from concurrent.futures import Future
 from collections import OrderedDict
 from time import monotonic
 from hashlib import sha256
 _cache=OrderedDict()
+_inflight={}
 _lock=Lock()
 
 # Keep public research packets briefly in process. No text, addresses or article URLs as keys.
 def cached(terms):
     key=sha256(terms.casefold().encode()).digest()
     with _lock:
-        prior=_cache.get(key)
-        if prior and monotonic()-prior[0]<180:return dict(prior[1],cached=True)
-    data=live.live(terms)
-    sources=data.get('providers',{})
-    if sources.get('PubMed')=='ok' and sources.get('Europe PMC')!='unavailable':
-        with _lock:
-            _cache[key]=(monotonic(),data)
-            if len(_cache)>64:_cache.popitem(last=False)
-    return data
+        now=monotonic()
+        for expired in [k for k,(at,_) in _cache.items() if now-at>=180]:
+            del _cache[expired]
+        if key in _cache:
+            _cache.move_to_end(key)
+            return dict(_cache[key][1],cached=True)
+        flight=_inflight.get(key)
+        if flight is None:
+            flight=_inflight[key]=Future()
+            leader=True
+        else:
+            leader=False
+    if not leader:
+        # Share partial responses and exceptions too. A timeout must not launch
+        # a second round of requests while the first is still running.
+        return flight.result(timeout=28)
+    try:
+        data=live.live(terms)
+        sources=data.get('providers',{})
+        if sources.get('PubMed')=='ok' and sources.get('Europe PMC')!='unavailable':
+            with _lock:
+                _cache[key]=(monotonic(),data)
+                _cache.move_to_end(key)
+                while len(_cache)>64:_cache.popitem(last=False)
+        flight.set_result(data)
+        return data
+    except BaseException as exc:
+        flight.set_exception(exc)
+        raise
+    finally:
+        with _lock:_inflight.pop(key,None)
 
 def dispatch(body,client='local'):
     if len(body)>1024:return 413,{'error':'size'}

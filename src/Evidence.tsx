@@ -403,8 +403,12 @@ export function SourceNote({
       return
     }
     if (!source) return
-    const q = await import('qrcode')
-    draw(await q.toDataURL(source.url, { margin: 2, width: 192 }))
+    try {
+      const q = await import('qrcode')
+      draw(await q.toDataURL(source.url, { margin: 2, width: 192 }))
+    } catch {
+      mark(source.url)
+    }
   }
   async function reply() {
     if (!source) return
@@ -648,7 +652,7 @@ export function LibraryView({
             e.query,
             e.summary,
             cats[e.category],
-            ...(notes as Record<string, string[][]>)[e.id].flat(),
+            ...((notes as Record<string, string[][]>)[e.id]?.flat() ?? []),
           ]
             .join(' ')
             .toLowerCase()

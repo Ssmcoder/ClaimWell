@@ -72,6 +72,7 @@ export async function api<T = any>(
 }
 export function date(s: string) {
   return new Date(s.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'short',
     year: 'numeric',

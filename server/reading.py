@@ -15,6 +15,50 @@ NARROW=re.compile(r'\b(?:pregnan\w*|postpartum|breastfeed\w*|women|men|older|eld
 def normalize(text):
     return ' '.join(re.sub('[^a-z0-9 ]',' ',text.casefold()).split())
 
+NEGATIVE=re.compile(r"\b(?:not|never|neither|nor|no|cannot|didn t|doesn t|don t|isn t|wasn t|couldn t|can t|failed to|fails to|without evidence)\b")
+def qualified(line,terms):
+    """Attach a negation to the predicate for this endpoint only.
+    A contrasted second predicate may inherit the subject, never the polarity.
+    Such clauses cannot on their own produce a strong affirmative signal.
+    """
+    if re.search(r'\b(?:not only|objective|whether|investigat\w*|hypothes\w*|aim\w*)\b',line):return
+    clauses=re.split(r'\b(?:but|however|although|whereas|while|yet)\b',line)
+    for cut in range(1,len(terms)):
+        subject=re.escape(' '.join(terms[:cut]))
+        endpoint=re.escape(' '.join(terms[cut:]))
+        carried=False
+        for clause in clauses:
+            clause=clause.strip()
+            verbs=list(VERB.finditer(clause))
+            if not verbs:
+                carried=False
+                continue
+            prefix=clause[:verbs[0].start()].strip()
+            match=re.search(r'\b'+subject+r'\b',prefix)
+            tail=prefix[match.end():].strip() if match else prefix
+            active=bool(match or carried) and bool(re.fullmatch(
+                r'(?:(?:supplementation|intake|did|do|does|was|is|could|can|may|might|didn|doesn|don|t|never|not|no|significant|significantly|failed|fails|to|also|only|cannot|help|has|been|shown)\b ?)*',tail))
+            if match and re.search(r'\b(?:and|or|plus|with|versus|compared)\b',prefix[:match.start()]):active=False
+            carried=active
+            for i,verb in enumerate(verbs):
+                if i:
+                    # Only inherit across an explicit conjunction without a new subject.
+                    bridge=clause[verbs[i-1].end():verb.start()].strip()
+                    join=re.search(r'\b(?:and|nor)\b((?: (?:did|does|not|never|also|significantly))*)$',bridge)
+                    if not join:
+                        carried=False
+                        break
+                    prefix=join.group()
+                if not active:break
+                after=clause[verb.end():verbs[i+1].start() if i+1<len(verbs) else None].strip()
+                if not re.match(r'^(?:(?:the|mean|average|levels of|symptoms of|severity of) )*'+endpoint+r'\b',after):continue
+                effect=next(k for k in ACTIONS if verb[k])
+                if NEGATIVE.search(prefix):
+                    yield {'split':cut,'effect':effect,'strength':'null'}
+                elif len(clauses)>1 and not i and not NEGATIVE.search(after) and not re.search(r'\b(?:and|or|risk|unknown|unclear|association|insufficient|unrelated)\b',clause):
+                    yield {'split':cut,'effect':effect,'strength':'limited'}
+
+
 def findings(abstract,title,q):
     """Recognize a result only when subject, direction and endpoint are adjacent.
     Search terms are in submitted order. Reject population and intervention drift.
@@ -29,12 +73,8 @@ def findings(abstract,title,q):
         if not s.endswith('.') or len(s)>480:continue
         line=normalize(s)
         if re.search(r'\b(?:combined|combination|alongside|together with|added to|adjunct|versus|animals?|unlike|instead of|contrary|assess\w* whether|hypothes\w*)\b',line):continue
-        # Negative or null results do not prove the reverse effect.
-        if re.search(r'\b(?:did not|does not|no significant|no evidence|was not|could not|failed to|didn t|doesn t)\b',line):
-            for cut in range(1,len(terms)):
-                if ' '.join(terms[:cut]) in line and ' '.join(terms[cut:]) in line:
-                    for verb in VERB.finditer(line):
-                        found.append({'split':cut,'effect':next(k for k in ACTIONS if verb[k]),'strength':'null'})
+        if NEGATIVE.search(line):
+            found.extend(qualified(line,terms))
             continue
         # A narrowly directed result with a qualification may justify "possible".
         # Keep uncertainty and never promote this path to a true/false verdict.
@@ -63,7 +103,10 @@ def findings(abstract,title,q):
                 found.append({'split':split,'effect':next(k for k in ACTIONS if m[k]),'strength':'limited'})
                 continue
             effect=next(k for k in ACTIONS if m[k])
-            quality='limited' if scoped or HEDGE.search(full) or ' not ' in ' '+before+' ' or re.search(r'\b(?:no|not|didn t|doesn t)\b',full) else 'direct'
-            if ' not ' in ' '+before+' ' or re.search(r'\bno\b',before):continue
+            quality='limited' if scoped or HEDGE.search(full) or re.search(r'\b(?:no|not|didn t|doesn t)\b',full) else 'direct'
             found.append({'split':split,'effect':effect,'strength':quality})
-    return sorted(found,key=lambda x:0 if x['strength']=='null' else 1 if x['strength']=='direct' else 2)[:6]
+    # Keep the strongest positive and any conflicting null result once per relation.
+    unique={}
+    for signal in sorted(found,key=lambda x:{'null':0,'direct':1,'limited':2}[x['strength']]):
+        unique.setdefault((signal['split'],signal['effect'],signal['strength']=='null'),signal)
+    return list(unique.values())[:6]

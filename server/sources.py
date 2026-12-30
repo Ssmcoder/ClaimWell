@@ -2,12 +2,12 @@
 import html, re, time, threading
 from pathlib import Path
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener
 from bs4 import BeautifulSoup
 from .reading import findings
-from .live import clean,fetch,kind
+from .live import clean,fetch,kind,_SameHostRedirect,_safe_origin
 
 BASE={
     'ICMR workflows':'https://www.icmr.gov.in/standard-treatment-workflows-stws',
@@ -19,8 +19,10 @@ directory_cache={}
 locks={key:threading.Lock() for key in BASE}
 def page(url):
     req=Request(url,headers={'User-Agent':'ClaimWell/1.0 public health references'})
-    with urlopen(req,timeout=4) as res:
-        if urlsplit(res.url).hostname!=urlsplit(url).hostname or not res.url.startswith('https://'):raise ValueError()
+    host=urlsplit(url).hostname
+    if not host or not _safe_origin(urlsplit(url),host):raise ValueError()
+    with build_opener(_SameHostRedirect(host)).open(req,timeout=4) as res:
+        if not _safe_origin(urlsplit(res.url),host):raise ValueError()
         doc=res.read(1200001)
     if len(doc)>1200000:raise ValueError()
     return BeautifulSoup(doc,'html.parser')
@@ -44,14 +46,43 @@ def parse_list(name,doc):
             if len(title)>2:entries[link]=title
     return entries
 
+class SavedDirectory(dict):
+    """A public directory used while an expired index is being refreshed."""
+
+_refreshing=set()
+_retry_after={}
+def _load(name):
+    entries=parse_list(name,page(BASE[name]))
+    if len(entries)<10:raise ValueError()
+    return entries
+
+def _refresh(name):
+    try:
+        entries=_load(name)
+    except Exception:
+        with locks[name]:_retry_after[name]=time.monotonic()+60
+    else:
+        with locks[name]:
+            directory_cache[name]=(time.monotonic(),entries)
+            _retry_after.pop(name,None)
+    finally:
+        with locks[name]:_refreshing.discard(name)
+
 def directory(name):
+    # Serialize cold loads per publisher. Expired reads return immediately,
+    # including during outages. Never replace a valid index with an empty one.
     with locks[name]:
         hit=directory_cache.get(name)
-        if hit and time.monotonic()-hit[0]<21600:return hit[1]
-        entries=parse_list(name,page(BASE[name]))
-        if len(entries)<10:raise ValueError()
-        directory_cache[name]=(time.monotonic(),entries)
-        return entries
+        if not hit:
+            entries=_load(name)
+            directory_cache[name]=(time.monotonic(),entries)
+            return entries
+        now=time.monotonic()
+        if now-hit[0]<21600:return hit[1]
+        if name not in _refreshing and now>=_retry_after.get(name,0):
+            _refreshing.add(name)
+            threading.Thread(target=_refresh,args=(name,),daemon=True).start()
+        return SavedDirectory(hit[1])
 
 def roots(q):
     ignore={'health','disease','diseases','medical','therapy','treatment','care','help','adult','blood','pressure','risk','guidelines','type','physical','effect','water','leaf','juice','high','low','common','medicine','fever','syndrome','food','research','use','prevention','clinical','study','management'}
@@ -65,11 +96,14 @@ def references(name,q):
     terms=roots(q)
     if not terms:return []
     matches=[]
-    for link,title in directory(name).items():
+    entries=directory(name)
+    for link,title in entries.items():
         n=len(terms & roots(title))
         if n:matches.append((n,title,link))
     matches.sort(key=lambda r:(-r[0],len(r[1])))
     refs=[dict(title=title,url=link,source=name) for _,title,link in matches[:3]]
+    if isinstance(entries,SavedDirectory):
+        for ref in refs:ref['snapshot']=True
     # Inspect the most specific relevant official web page. Never use a title as evidence.
     if refs and name in ('WHO','NCCIH'):
         try:
@@ -88,7 +122,7 @@ def ccras(q):
 def journal_backup(q):
     # Metadata only. Expire the snapshot rather than implying historical entries are current.
     data=json.loads(Path(__file__).with_name('jras.json').read_text(encoding='utf8'))
-    age=(date.today()-date.fromisoformat(data['asof'])).days
+    age=(datetime.now(timezone.utc).date()-date.fromisoformat(data['asof'])).days
     if not 0<=age<=90:return []
     items=journal_rows(q,data['items'])
     for item in items:

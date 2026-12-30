@@ -1,0 +1,21 @@
+{
+  "pattern": "[A-Za-z][A-Za-z0-9 -]{1,93}",
+  "maxWords": 12,
+  "blocked": "\\b(?:i|me|my|ours?|patient|name|address|phone|mobile|(?<!casual )(?<!close )(?<!direct )contact|mail|email|dr|mrs|street|called|zipcode|born|aged|hospital|daughter|son|father|near|emergency|overdose|suicide|prescription|id|you|your|or|not|reports?|diagnosed|clinic|road|years? old|account)\\b|\\d{5,}|\\d{4}(?!\\s*(?:iu|mg|mcg|ug|ml|units?|grams?|g|kcal)\\b)|\\d{1,4}\\s*-\\s*\\d",
+  "titles": "\\b(?:ms(?=\\s+(?!(?:fatigue|treatment|symptoms?|pain|diagnosis|therapy|risk|relapse|patients?|medications?|research|imaging|lesions?|and|drugs?|management|diet|exercise|pregnancy|disability|prevention|cognition|progression)\\b))|mr(?=\\s+(?!(?:imaging|scan|spectroscopy|angiography|contrast|safety|elastography|enterography|arthrography|venography|signal|images?|diagnosis|tomography|cholangiopancreatography)\\b)))\\b",
+  "omit": [
+    "and",
+    "for",
+    "the",
+    "of",
+    "home",
+    "mother",
+    "school",
+    "a",
+    "an",
+    "at",
+    "to",
+    "with",
+    "in"
+  ]
+}

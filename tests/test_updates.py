@@ -76,16 +76,15 @@ def test_review_deadline():
     assert policy.CATALOG[0]['id'] in dates(checked+dt.timedelta(days=76))
 
 def test_journal_backup_is_background_only(monkeypatch):
-    from datetime import date
     file=json.loads(sources.Path('server/jras.json').read_text(encoding='utf8'))
-    class Clock(date):
+    class Clock(dt.datetime):
+        offset=0
         @classmethod
-        def today(cls):return date.fromisoformat(file['asof'])
-    monkeypatch.setattr(sources,'date',Clock)
+        def now(cls,tz=None):
+            assert tz==dt.timezone.utc
+            return cls.fromisoformat(file['asof']).replace(tzinfo=tz)+dt.timedelta(days=cls.offset)
+    monkeypatch.setattr(sources,'datetime',Clock)
     rows=sources.journal_backup('bitter melon diabetes')
     assert rows and all(not r['signals'] and not r['inspected'] and r['snapshot']==file['asof'] for r in rows)
-    class Later(Clock):
-        @classmethod
-        def today(cls):return super().today()+dt.timedelta(days=91)
-    monkeypatch.setattr(sources,'date',Later)
+    Clock.offset=91
     assert not sources.journal_backup('diabetes')

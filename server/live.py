@@ -6,23 +6,30 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading,time,os
 from .reading import findings
 from collections import deque, OrderedDict
+from pathlib import Path
 import hashlib, secrets, ipaddress
 import xml.etree.ElementTree as ET
 
 EUTILS='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 PMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search'
-lock=threading.Lock()
+_rate_lock=threading.Lock()
+_ncbi_lock=threading.Lock()
 last=0
 jobs=OrderedDict()
 salt=secrets.token_bytes(24)
 def stamp():return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+RULES=json.loads(Path(__file__).with_name('terms.json').read_text(encoding='utf8'))
 def normalize_terms(value):
     if not isinstance(value,str):raise ValueError()
-    s=' '.join(value.strip().split())
-    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9 -]{1,93}',s) or len(s.split())>12 or re.search(r'\d{4}|\b(?:i|me|my|ours?|patient|name|address|phone|mobile|email|mr|dr|ms|mrs|street|called|zipcode|born|hospital|daughter|son|father|near|emergency|overdose|suicide|prescription|dosage|id|you|your|or|not)\b',s,re.I):raise ValueError()
-    terms=[w for w in s.split() if w.lower() not in {'and','for','the','of','home','mother','school','a','an','at','to','with','in'}]
-    if not terms or len(' '.join(terms))<2:raise ValueError()
-    return ' '.join(terms)
+    s=' '.join(value.split())
+    if (not re.fullmatch(RULES['pattern'],s) or len(s.split())>RULES['maxWords']
+            or any(re.search(RULES[k],s,re.I) for k in ('blocked','titles'))):
+        raise ValueError()
+    terms=' '.join(w for w in s.split() if w.lower() not in RULES['omit'])
+    if len(terms)<2 or not re.fullmatch(RULES['pattern'],terms) or re.search(RULES['titles'],terms,re.I):
+        raise ValueError()
+    return terms
+
 def allow(client='local'):
     try:
         addr=ipaddress.ip_address(client.strip())
@@ -31,7 +38,7 @@ def allow(client='local'):
         ident=b'local'
     token=hashlib.blake2b(ident,key=salt,digest_size=16).digest()
     t=time.monotonic()
-    with lock:
+    with _rate_lock:
         recent=jobs.setdefault(token,deque())
         jobs.move_to_end(token)
         if len(jobs)>4096:jobs.popitem(last=False)
@@ -41,18 +48,39 @@ def allow(client='local'):
         return True
 def clean(s,limit=440):
     return ' '.join(re.sub(r'<[^>]{1,400}>',' ',html.unescape(str(s or ''))).split())[:limit]
+def _safe_origin(parts,host):
+    return (parts.scheme=='https' and parts.hostname==host and parts.port in (None,443)
+            and parts.username is None and parts.password is None)
+
+class _SameHostRedirect(request.HTTPRedirectHandler):
+    def __init__(self,host):
+        self.host=host
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        parts=parse.urlsplit(newurl)
+        if not _safe_origin(parts,self.host):
+            raise ValueError('Blocked redirect')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
 def fetch(base,params,xml=False):
     global last
+    q=dict(params) if params else {}
     if base.startswith(EUTILS):
-        params['tool']='claimwell'
-        if os.getenv('NCBI_API_KEY'):params['api_key']=os.environ['NCBI_API_KEY']
-        with lock:
-            time.sleep(max(0,(.12 if os.getenv("NCBI_API_KEY") else .39)-(time.monotonic()-last)))
-            last=time.monotonic()
-    url=base+('?'+parse.urlencode(params) if params else '')
+        q['tool']='claimwell'
+        if os.getenv('NCBI_API_KEY'):q['api_key']=os.environ['NCBI_API_KEY']
+        spacing=.12 if os.getenv('NCBI_API_KEY') else .39
+        with _ncbi_lock:
+            now=time.monotonic()
+            wait=max(0,last+spacing-now)
+            last=now+wait
+        if wait>0:time.sleep(wait)
+    url=base+('?'+parse.urlencode(q) if q else '')
+    target=parse.urlsplit(base)
+    if not target.hostname or not _safe_origin(target,target.hostname):raise ValueError()
+    opener=request.build_opener(_SameHostRedirect(target.hostname))
     req=request.Request(url,headers={'User-Agent':'ClaimWell/0.2 research-reader','Accept':'application/xml' if xml else 'application/json'})
-    with request.urlopen(req,timeout=7 if 'api.crossref.org' in base else 6 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 4)) as f:
-        if parse.urlsplit(f.geturl()).hostname!=parse.urlsplit(base).hostname:raise ValueError()
+    with opener.open(req,timeout=7 if 'api.crossref.org' in base else 6 if base==PMC else (3 if 'pmcoa.cgi' in base or base==MEDLINE else 4)) as f:
+        final=parse.urlsplit(f.geturl())
+        if not _safe_origin(final,target.hostname):raise ValueError()
         data=f.read(4_000_001)
     if len(data)>4_000_000:raise ValueError()
     return ET.fromstring(data) if xml else json.loads(data)
@@ -90,15 +118,19 @@ def pm(q):
     result=[]
     for node in data.findall('./PubmedArticle'):
         mid=node.findtext('MedlineCitation/PMID')
-        flagged=any(x.get('RefType') in ['RetractionIn','RetractionOf','ExpressionOfConcernIn','ErratumIn','UpdateIn'] for x in node.findall('.//CommentsCorrections'))
+        notices={x.get('RefType') for x in node.findall('.//CommentsCorrections')}
+        flagged=notices.intersection({'RetractionIn','RetractionOf','ExpressionOfConcernIn','ExpressionOfConcernFor','UpdateIn'})
         if mid not in ids:continue
         if flagged:
             result.append({'excluded':mid})
             continue
         a=node.find('MedlineCitation/Article')
         if a is None or a.find('ArticleTitle') is None:continue
-        item=make(mid,''.join(a.find('ArticleTitle').itertext()),a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year'),node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed')
+        medline_year=re.search(r'\b((?:19|20)\d{2})\b',a.findtext('Journal/JournalIssue/PubDate/MedlineDate') or '')
+        pub_year=a.findtext('Journal/JournalIssue/PubDate/Year') or a.findtext('ArticleDate/Year') or (medline_year.group(1) if medline_year else '')
+        item=make(mid,''.join(a.find('ArticleTitle').itertext()),pub_year,node.findtext('.//ArticleId[@IdType="doi"]'),a.findtext('Journal/Title'),[x.text or '' for x in a.findall('.//PublicationType')],'PubMed')
         if item:
+            if 'ErratumIn' in notices:item['corrected']=True
             parts=a.findall('Abstract/AbstractText')
             body=clean(' '.join(''.join(x.itertext()) for x in parts),18000)
             item['inspected']=bool(body)
@@ -173,8 +205,13 @@ def pubmed_open(item,q):
 
 def merge(rows):
     unique={};seen={}
+    corrected_ids=set()
+    corrected_dois=set()
     for r in rows:
         if not r:continue
+        if r.get('corrected'):
+            corrected_ids.add(r['pmid'])
+            if r['doi']:corrected_dois.add(r['doi'])
         key=seen.get(r['doi'],r['pmid']) if r['doi'] else r['pmid']
         if key not in unique:
             unique[key]=r
@@ -187,6 +224,11 @@ def merge(rows):
             e['providers']=sorted(set(e['providers']+r['providers']))
             for k in ['license','passage','author','doi','year','journal','pmcid','inspected','signals','lead']:
                 if not e.get(k) and r.get(k):e[k]=r[k]
+    # Keep corrected papers visible as leads only. An old abstract must
+    # never decide a claim, even if it was also indexed by Europe PMC.
+    for row in unique.values():
+        if row['pmid'] in corrected_ids or row['doi'] in corrected_dois:
+            row.update(corrected=True,signals=[],inspected=False,passage='')
     return list(unique.values())
 
 MEDLINE='https://wsearch.nlm.nih.gov/ws/query'
@@ -250,7 +292,7 @@ def live(terms):
                 items=[r for r in j.result() if r]
                 if name in sources.BASE or name=='CCRAS · JRAS':
                     extra.extend(items)
-                    status[name]='ok' if items else 'empty'
+                    status[name]='snapshot' if any(x.get('snapshot') for x in items) else ('ok' if items else 'empty')
                     continue
                 if name=='MedlinePlus':
                     guidance=items
@@ -273,7 +315,7 @@ def live(terms):
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
     # A provider outage must not transform into a negative verdict.
-    candidates=[r for r in records if r.get('pmcid') and not r['passage']][:2]
+    candidates=[r for r in records if r.get('pmcid') and not r.get('corrected') and not r['passage']][:2]
     if candidates and sum(bool(r['passage']) for r in records)<3:
         found=0
         for i,r in enumerate(candidates):

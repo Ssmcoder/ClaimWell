@@ -47,7 +47,7 @@ export function makeIndex(index:Model,topics:string[][],bytes:Int8Array,shapes:R
   const v=new Float32Array(D)
   const found=ids(text)
   for(const i of found)for(let j=0;j<D;j++)v[j]+=bytes[i*D+j]*inv[i]
-  const norm=Math.hypot(...v)||1
+  let sq=0;for(let j=0;j<D;j++)sq+=v[j]*v[j];const norm=Math.sqrt(sq)||1
   for(let j=0;j<D;j++)v[j]/=norm
   return v
  }
@@ -56,10 +56,10 @@ export function makeIndex(index:Model,topics:string[][],bytes:Int8Array,shapes:R
   const v=encoded||embed(text)
   const ranked=index.groups.map((g,k)=>{
     const sims=g.phrases.map(i=>score(v,i)).sort((a,b)=>b-a)
-    const strength=(sims[0]+sims[1]+sims[2])/3
-    return {id:g.id,score:strength,eligible:strength>=(encoded ? .62:.39)&&safe(shapes[k],text)}
+    const top=sims.slice(0,3),strength=top.length?top.reduce((a,b)=>a+b,0)/top.length:0
+    return {id:g.id,score:strength,eligible:strength>=(encoded ? .62:.39)&&!!shapes[k]&&safe(shapes[k],text)}
   }).sort((a,b)=>b.score-a.score)
-  const found=ranked[0].eligible&&ranked[0].score-ranked[1].score>.025?ranked[0].id:undefined
+  const found=ranked.length>=2&&ranked[0].eligible&&ranked[0].score-ranked[1].score>.025?ranked[0].id:undefined
   const tokens=new Set(pieces(clean(text)).map(roots))
   const related=topics.map(([name,url,...aliases],i)=>{
     const similarity=score(v,index.labels[i])
