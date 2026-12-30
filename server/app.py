@@ -71,7 +71,7 @@ async def shield(req:Request,call_next):
         req.state.sid=sid if re.fullmatch(r'[a-zA-Z0-9_-]{43}',sid) else secrets.token_urlsafe(32)
     response=await call_next(req)
     if api and req.cookies.get('cw')!=req.state.sid:response.set_cookie('cw',req.state.sid,httponly=True,samesite='strict',path='/v1')
-    response.headers.update({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store' if api else 'no-cache','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    response.headers.update({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store' if api else 'no-cache','Permissions-Policy':'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()','Content-Security-Policy':"default-src 'none'; connect-src https:; frame-ancestors 'none'; base-uri 'none'" if req.url.path=='/media-fetch.js' else "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
     return response
 @app.post('/api/research')
 async def public_search(req: Request):

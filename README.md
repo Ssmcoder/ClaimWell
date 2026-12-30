@@ -12,6 +12,14 @@ ClaimWell is a free educational health-claim checker for English, Hindi and Odia
 4. Searches are bounded. PubMed is queried for relevance and publication date, plus Europe PMC, MedlinePlus, ICMR, CCRAS journal metadata via Crossref, WHO and NCCIH. English keywords and related public topics may be sent for lookups. There is no unrestricted crawling or claim that every paper has been read.
 5. Eligible short English claims can be compared on the device with up to six reusable abstract extracts. The app reports possible agreement, disagreement and uncertainty. This is an experimental reading aid. Abstract excerpts may omit important qualifications. Results need human review.
 
+## Check spoken claims
+
+Choose **Audio** or **Video**, select the spoken language, then grant permission to record or pick an existing file. Stop to transcribe. The browser processes up to two minutes and 20 MB per clip. Review the resulting text, especially any negations, medicine names and numbers. Select **Check claim**, then confirm the statements to check. The same checks, risk rules and research settings apply to text and transcripts. The model supports English and Hindi speech. Use subtitles or typed text for Odia.
+
+- In **Video**, paste a direct public HTTPS media link or import WebVTT or SRT captions. The browser requests the file directly from its host. It omits cookies and the referrer, rejects redirects, and requires the host to allow cross-origin reads. Use public links without private tokens. A dedicated worker has its own network policy. The application server never downloads a supplied media URL.
+- For player pages such as YouTube, open the video and choose **Capture tab audio** in a supported desktop browser. Choose a browser tab and enable audio in the share picker. Play the permitted spoken excerpt and stop recording. Only audio is encoded. Pages with restricted playback or no shareable audio may require an authorized caption file or pasted text. The [YouTube captions API](https://developers.google.com/youtube/v3/docs/captions/download) requires permission to edit the video.
+- Caption input is limited to 512 KB and 16,000 characters. For long transcripts use smaller sections of up to 80 statements and choose up to five per check. A user action is required before sending permitted search terms. Recording, local transcription and caption import do not start a medical search.
+
 ## Install and run locally
 
 Use Node 24, npm, Python 3.12–3.14 and an isolated Python environment. From the project root run
@@ -55,6 +63,12 @@ The checked-in index uses the 2026-12-29 [MedlinePlus.gov XML topic release](htt
 4. The online search sends only confirmed English keywords to the research endpoint. An automatic rule-based reader checks available abstract text, without redistributing restricted abstracts. The optional AI comparison runs on the device. Directness checks protect against outcome and population changes, numbers and combined interventions. Remaining limitations include incomplete retrieval, differences between studies, duplicate cohorts, negation and model error. No clinical certification or performance estimate is implied.
 
 To regenerate the semantic assets, download the named English and Spanish XML file from MedlinePlus.gov, run `python tools/medline-index.py path-to-xml`, then run `node tools/vectors.mjs` after the first build. Re-run `node --test tests/scope.mjs tests/semantic.mjs` and `python -m pytest -q`. Rebuild and review changed matches before publishing. The generated topic index and vectors are committed to keep production builds small and reproducible. English semantic matching is best supported. The interface and fixed notes have Hindi and Odia translations. Other languages may need manual English keywords.
+
+## Additional India-focused checks
+
+The 100 entries in [src/sourced.json](src/sourced.json) include three versions of each claim, a short reason per language, one shared research query, dated sources and a conclusion. They cover different outcomes from the original library, including new questions about familiar herbs. The matcher retains quantities, populations, negation and preparation details. Unsupported variations continue to the research reader. These notes expire after 90 days and participate in the same date monitor as the other notes.
+
+Run `node --test tests/expanded.mjs` for coverage, scope changes, adverse exposures and transcript parsing. The 30 December 2026 browser regression used 100 live search responses replayed across the three languages in both builds. The earlier build showed 191 uncertain results and 109 unable to verify. The revised build displayed the reference label, explanation and primary source in all 300 cases. This set is included in the reference data. These measurements do not estimate accuracy on new claims. Some searches had incomplete provider coverage, including timeouts and rate limits. Independent clinical and language review is still needed.
 
 ## Evidence decisions and operations
 

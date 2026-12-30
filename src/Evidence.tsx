@@ -1,7 +1,7 @@
 import { useLanguage } from './i18n'
 import { desk } from './shared'
 import { catalog, title, external } from './checker'
-import { prepared } from './Answer'
+import { prepared, verdictLabels } from './Answer'
 import { Live } from './Live'
 import notes from './notes.json'
 import { CirclePlay } from 'lucide-react'
@@ -624,12 +624,16 @@ export function LibraryView({
       if (!ctrl.signal.aborted) set(false)
     }
   }
+  const labels = verdictLabels(tr)
   const supplemental = Object.entries(prepared).filter(
     ([id, n]) =>
       Date.now() - Date.parse(n.checked) < 90 * 86400000 &&
       category === 'All' &&
       !similar.length &&
-      [id, n.q, ...n.answers].join(' ').toLowerCase().includes(term.trim().toLowerCase()),
+      [id, n.q, ...(n.phrases || []), ...n.answers]
+        .join(' ')
+        .toLowerCase()
+        .includes(term.trim().toLowerCase()),
   )
   const list = lib.entries.filter(
     (e) =>
@@ -725,11 +729,23 @@ export function LibraryView({
           <h2>{tr('More quick answers', 'और छोटे उत्तर', 'ଆହୁରି ସଂକ୍ଷିପ୍ତ ଉତ୍ତର')}</h2>
           {supplemental.map(([id, n]) => (
             <details key={id}>
-              <summary>{n.answers[l === 'en' ? 0 : l === 'hi' ? 1 : 2].split(/[.।]/u)[0]}</summary>
+              <summary>
+                {n.phrases
+                  ? labels[n.verdict || 'unclear'] +
+                    ' · “' +
+                    n.phrases[l === 'en' ? 0 : l === 'hi' ? 1 : 2] +
+                    '”'
+                  : n.answers[l === 'en' ? 0 : l === 'hi' ? 1 : 2].split(/[.।]/u)[0]}
+              </summary>
               <p>{n.answers[l === 'en' ? 0 : l === 'hi' ? 1 : 2]}</p>
               <a className="pubLink" href={n.url} target="_blank" rel="noopener noreferrer">
                 {n.source} · {date(n.checked)} <ArrowUpRight />
               </a>
+              {n.more && (
+                <a className="pubLink" href={n.more} target="_blank" rel="noopener noreferrer">
+                  {new URL(n.more).hostname} <ArrowUpRight />
+                </a>
+              )}
             </details>
           ))}
         </div>

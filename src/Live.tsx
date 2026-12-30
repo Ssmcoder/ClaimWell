@@ -1,3 +1,4 @@
+import { sources } from './sourced'
 import { Answer } from './Answer'
 import { decision, type Ref, type Signal } from './verdict'
 import { directScope, statement } from './scope'
@@ -93,7 +94,10 @@ export function Live({
     return () => current.current.abort()
   }, [automatic])
   const papers = packet?.records || []
-  const original = note ? catalog.find((x) => x.id === note.id)?.aliases[0] || note.title : statement(claim)
+  const equivalent = sources[answerId]?.phrases[0] || claim
+  const original = note
+    ? catalog.find((x) => x.id === note.id)?.aliases[0] || note.title
+    : statement(equivalent)
   const usable = (papers: Paper[]) =>
     papers.filter(
       (p) =>
@@ -177,7 +181,10 @@ export function Live({
           .then((other) => {
             if (!ctrl.signal.aborted)
               expand(
-                [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(0, 4),
+                [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(
+                  0,
+                  4,
+                ),
               )
           })
           .catch(() => {})
@@ -270,10 +277,11 @@ export function Live({
     guides.some((g) => g.passage) ||
     extra.some((r) => r.inspected)
   const available = !!packet && Object.values(packet.providers).some((v) => v !== 'unavailable')
-  const incomplete = !!packet && Object.values(packet.providers).some((v) => v === 'unavailable' || v === 'snapshot')
+  const incomplete =
+    !!packet && Object.values(packet.providers).some((v) => v === 'unavailable' || v === 'snapshot')
   const usableFeed = packet?.providers?.PubMed === 'ok' || packet?.providers?.['Europe PMC'] === 'ok'
   const sorted = [...papers].sort((a, b) => Number(b.year) - Number(a.year))
-  const summary = decision(claim, q, sorted, [...guides, ...extra], risk === 'low')
+  const summary = decision(equivalent, q, sorted, [...guides, ...extra], risk === 'low')
   const errText =
     err === 'model'
       ? tr(

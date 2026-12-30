@@ -1,0 +1,1705 @@
+{
+  "in001": {
+    "q": "ashwagandha pregnancy",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ashwagandha",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Ashwagandha supplements are safe in pregnancy",
+      "गर्भावस्था में अश्वगंधा सप्लीमेंट सुरक्षित हैं",
+      "ଗର୍ଭାବସ୍ଥାରେ ଅଶ୍ୱଗନ୍ଧା ସପ୍ଲିମେଣ୍ଟ ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "NCCIH advises avoiding ashwagandha during pregnancy because of safety concerns.",
+      "सुरक्षा की चिंता के कारण गर्भावस्था में अश्वगंधा से बचने की सलाह है।",
+      "ସୁରକ୍ଷା ଚିନ୍ତା ଯୋଗୁଁ ଗର୍ଭାବସ୍ଥାରେ ଅଶ୍ୱଗନ୍ଧା ଏଡ଼ାଇବାକୁ ପରାମର୍ଶ ଦିଆଯାଏ।"
+    ]
+  },
+  "in002": {
+    "q": "ashwagandha liver injury",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ashwagandha",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Ashwagandha supplements can harm the liver",
+      "अश्वगंधा सप्लीमेंट से लिवर को नुकसान हो सकता है",
+      "ଅଶ୍ୱଗନ୍ଧା ସପ୍ଲିମେଣ୍ଟ ଯକୃତର କ୍ଷତି କରିପାରେ"
+    ],
+    "answers": [
+      "Rare cases of liver injury have been linked to these supplements.",
+      "इन सप्लीमेंट से लिवर की क्षति के दुर्लभ मामले जुड़े हैं।",
+      "ଏହା ସହ ଯକୃତ କ୍ଷତିର ବିରଳ ଘଟଣା ଜଡ଼ିତ।"
+    ]
+  },
+  "in003": {
+    "q": "fenugreek glucose",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/fenugreek",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Methi may lower blood sugar in type 2 diabetes",
+      "मेथी टाइप 2 मधुमेह में शुगर घटा सकती है",
+      "ମେଥି ଟାଇପ୍ 2 ମଧୁମେହରେ ରକ୍ତ ଶର୍କରା କମାଇପାରେ"
+    ],
+    "answers": [
+      "Some studies found a decrease, but study quality varies. Keep prescribed care in place.",
+      "कुछ अध्ययनों में कमी दिखी, पर उनकी गुणवत्ता अलग है। निर्धारित इलाज जारी रखें।",
+      "କିଛି ଅଧ୍ୟୟନରେ ଶର୍କରା କମିଛି, କିନ୍ତୁ ଗୁଣବତ୍ତା ଭିନ୍ନ। ନିର୍ଦ୍ଧାରିତ ଚିକିତ୍ସା ଜାରି ରଖନ୍ତୁ।"
+    ]
+  },
+  "in004": {
+    "q": "fenugreek pregnancy",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/fenugreek",
+    "checked": "2026-12-30",
+    "phrases": [
+      "High doses of methi are safe during pregnancy",
+      "गर्भावस्था में अधिक मात्रा में मेथी सुरक्षित है",
+      "ଗର୍ଭାବସ୍ଥାରେ ଅଧିକ ମେଥି ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "Amounts above usual food portions carry pregnancy risks. Avoid medicinal doses.",
+      "भोजन से अधिक मात्रा में मेथी गर्भावस्था में जोखिमपूर्ण है। औषधीय मात्रा से बचें।",
+      "ଖାଦ୍ୟଠାରୁ ଅଧିକ ଔଷଧୀୟ ପରିମାଣ ଗର୍ଭାବସ୍ଥାରେ ବିପଦଜନକ।"
+    ]
+  },
+  "in005": {
+    "q": "curcumin knee osteoarthritis",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/turmeric",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Curcumin can ease knee arthritis pain",
+      "करक्यूमिन घुटने के गठिया का दर्द कम कर सकता है",
+      "କର୍କ୍ୟୁମିନ୍ ଆଣ୍ଠୁ ଗଣ୍ଠିବାତ ଯନ୍ତ୍ରଣା କମାଇପାରେ"
+    ],
+    "answers": [
+      "Early studies suggest relief in knee osteoarthritis. Products and results vary.",
+      "शुरुआती अध्ययनों में कुछ राहत दिखी। उत्पाद और नतीजे अलग हैं।",
+      "ପ୍ରାରମ୍ଭିକ ଅଧ୍ୟୟନରେ କିଛି ଆରାମ ଦେଖାଯାଇଛି। ଉତ୍ପାଦ ଓ ଫଳ ଭିନ୍ନ।"
+    ]
+  },
+  "in006": {
+    "q": "curcumin liver injury",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/turmeric",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Highly absorbable turmeric supplements never harm the liver",
+      "तेजी से अवशोषित होने वाली हल्दी की गोलियाँ कभी लिवर को नुकसान नहीं पहुँचातीं",
+      "ସହଜରେ ଶୋଷିତ ହଳଦୀ ସପ୍ଲିମେଣ୍ଟ ଯକୃତକୁ କେବେ କ୍ଷତି କରେନି"
+    ],
+    "answers": [
+      "Some concentrated products designed for better absorption have been linked to liver injury.",
+      "अधिक अवशोषण वाले कुछ उत्पादों से लिवर की क्षति जुड़ी है।",
+      "ସହଜରେ ଶୋଷିତ କିଛି ଘନୀଭୂତ ଉତ୍ପାଦ ସହ ଯକୃତ କ୍ଷତି ଜଡ଼ିତ।"
+    ]
+  },
+  "in007": {
+    "q": "garlic bleeding",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/garlic",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Garlic supplements can increase bleeding risk",
+      "लहसुन के सप्लीमेंट से खून बहने का खतरा बढ़ सकता है",
+      "ରସୁଣ ସପ୍ଲିମେଣ୍ଟ ରକ୍ତସ୍ରାବ ଆଶଙ୍କା ବଢ଼ାଇପାରେ"
+    ],
+    "answers": [
+      "Tell your clinician about them, especially before surgery or with blood thinners.",
+      "खासकर सर्जरी से पहले या खून पतला करने वाली दवा लेते समय डॉक्टर को बताएँ।",
+      "ଅସ୍ତ୍ରୋପଚାର ପୂର୍ବରୁ ବା ରକ୍ତ ପତଳା ଔଷଧ ନେଲେ ଡାକ୍ତରଙ୍କୁ କୁହନ୍ତୁ।"
+    ]
+  },
+  "in008": {
+    "q": "garlic cholesterol",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/garlic",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Garlic supplements may lower high LDL cholesterol",
+      "लहसुन के सप्लीमेंट बढ़ा हुआ एलडीएल घटा सकते हैं",
+      "ରସୁଣ ସପ୍ଲିମେଣ୍ଟ ବଢ଼ିଥିବା ଏଲଡିଏଲ କମାଇପାରେ"
+    ],
+    "answers": [
+      "The average LDL reduction in studies is small. Continue prescribed treatment.",
+      "अध्ययनों में औसत कमी मामूली थी। निर्धारित इलाज जारी रखें।",
+      "ଅଧ୍ୟୟନରେ ହାରାହାରି ହ୍ରାସ ଅଳ୍ପ ଥିଲା। ଚିକିତ୍ସା ଜାରି ରଖନ୍ତୁ।"
+    ]
+  },
+  "in009": {
+    "q": "ginger motion sickness",
+    "verdict": "unproven",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ginger",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Ginger prevents motion sickness",
+      "अदरक यात्रा में उल्टी रोकता है",
+      "ଅଦା ଯାତ୍ରା ସମୟରେ ବାନ୍ତି ରୋକେ"
+    ],
+    "answers": [
+      "Most trials have found no clear benefit for travel sickness.",
+      "यात्रा की मतली में अधिकतर परीक्षणों ने स्पष्ट लाभ नहीं दिखाया।",
+      "ଯାତ୍ରାଜନିତ ବାନ୍ତିରେ ଅଧିକାଂଶ ପରୀକ୍ଷାରେ ସ୍ପଷ୍ଟ ଲାଭ ମିଳିନି।"
+    ]
+  },
+  "in010": {
+    "q": "ginger heartburn",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ginger",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Ginger can cause heartburn",
+      "अदरक सीने में जलन कर सकता है",
+      "ଅଦା ଛାତି ଜ୍ୱଳନ କରିପାରେ"
+    ],
+    "answers": [
+      "Heartburn is a reported side effect of taking ginger by mouth.",
+      "अदरक खाने से कुछ लोगों को जलन होती है।",
+      "ଅଦା ଖାଇଲେ କିଛି ଲୋକଙ୍କୁ ଜ୍ୱଳନ ହୋଇପାରେ।"
+    ]
+  },
+  "in011": {
+    "q": "aloe latex diarrhea",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/aloe-vera",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Aloe latex can cause diarrhoea",
+      "एलोवेरा का पीला रस दस्त कर सकता है",
+      "ଘିକୁଆଁରୀର ହଳଦିଆ ରସ ଝାଡ଼ା କରିପାରେ"
+    ],
+    "answers": [
+      "The yellow latex under the leaf skin acts as a laxative and may cause cramps.",
+      "पत्ते का पीला रस पेट साफ करता है और मरोड़ दे सकता है।",
+      "ପତ୍ରର ହଳଦିଆ ରସ ଝାଡ଼ା ଓ ପେଟ ମୋଡ଼ା କରିପାରେ।"
+    ]
+  },
+  "in012": {
+    "q": "aloe gel burns",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/aloe-vera",
+    "more": "https://www.who.int/news-room/fact-sheets/detail/burns",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Aloe gel may help burns heal faster",
+      "एलोवेरा जेल जली त्वचा जल्दी भरने में मदद कर सकता है",
+      "ଘିକୁଆଁରୀ ଜେଲ ପୋଡ଼ା ଘା ଶୀଘ୍ର ଭଲ କରିପାରେ"
+    ],
+    "answers": [
+      "Some studies suggest faster healing. Cool a fresh burn with running water first.",
+      "कुछ शोध में जल्दी घाव भरने के संकेत हैं। पहले बहते पानी से ठंडा करें।",
+      "କିଛି ଗବେଷଣାରେ ଶୀଘ୍ର ଘା ଶୁଖିଛି। ପ୍ରଥମେ ବହୁଥିବା ପାଣିରେ ଥଣ୍ଡା କରନ୍ତୁ।"
+    ]
+  },
+  "in013": {
+    "q": "licorice arrhythmia",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/licorice-root",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Too much mulethi can cause an irregular heartbeat",
+      "ज्यादा मुलेठी से धड़कन अनियमित हो सकती है",
+      "ଅଧିକ ଯଷ୍ଟିମଧୁ ହୃଦସ୍ପନ୍ଦନ ଅନିୟମିତ କରିପାରେ"
+    ],
+    "answers": [
+      "Glycyrrhizin in liquorice can disturb heart rhythm, especially with prolonged use.",
+      "मुलेठी का ग्लाइसिराइज़िन लंबे सेवन से धड़कन बिगाड़ सकता है।",
+      "ଦୀର୍ଘ ସେବନରେ ଯଷ୍ଟିମଧୁର ଗ୍ଲାଇସିରାଇଜିନ ହୃଦସ୍ପନ୍ଦନ ବିଗାଡ଼ିପାରେ।"
+    ]
+  },
+  "in014": {
+    "q": "licorice hypertension",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/licorice-root",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Mulethi is harmless for people with high blood pressure",
+      "उच्च रक्तचाप में मुलेठी पूरी तरह सुरक्षित है",
+      "ଉଚ୍ଚ ରକ୍ତଚାପ ଥିଲେ ଯଷ୍ଟିମଧୁ ସମ୍ପୂର୍ଣ୍ଣ ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "People with hypertension may react to even small amounts of glycyrrhizin.",
+      "उच्च रक्तचाप में थोड़ी मात्रा भी नुकसान कर सकती है।",
+      "ଉଚ୍ଚ ରକ୍ତଚାପରେ ଅଳ୍ପ ପରିମାଣ ମଧ୍ୟ କ୍ଷତି କରିପାରେ।"
+    ]
+  },
+  "in015": {
+    "q": "cassia cinnamon liver",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/cinnamon",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Long term cassia cinnamon use can pose liver risks",
+      "लंबे समय तक कैसिया दालचीनी से लिवर को खतरा हो सकता है",
+      "ଦୀର୍ଘକାଳ କ୍ୟାସିଆ ଡାଲଚିନି ସେବନ ଯକୃତ ପାଇଁ ବିପଦ ହୋଇପାରେ"
+    ],
+    "answers": [
+      "Some cassia products are high in coumarin, a concern particularly in liver disease.",
+      "कुछ उत्पादों में कूमारिन ज्यादा होता है, खासकर लिवर रोग में सावधानी रखें।",
+      "କିଛି ଉତ୍ପାଦରେ କୁମାରିନ ଅଧିକ। ଯକୃତ ରୋଗରେ ବିଶେଷ ସାବଧାନ ରୁହନ୍ତୁ।"
+    ]
+  },
+  "in016": {
+    "q": "cinnamon weight loss",
+    "verdict": "unproven",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/cinnamon",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Cinnamon supplements reliably reduce weight",
+      "दालचीनी की गोलियाँ पक्का वजन घटाती हैं",
+      "ଡାଲଚିନି ବଟିକା ନିଶ୍ଚୟ ଓଜନ କମାଏ"
+    ],
+    "answers": [
+      "Trials have not established reliable weight loss with cinnamon.",
+      "परीक्षणों में भरोसेमंद वजन घटाव साबित नहीं हुआ।",
+      "ପରୀକ୍ଷାରେ ନିର୍ଭରଯୋଗ୍ୟ ଓଜନ ହ୍ରାସ ପ୍ରମାଣିତ ହୋଇନି।"
+    ]
+  },
+  "in017": {
+    "q": "flaxseed toxicity",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Unripe flaxseeds are safe to eat",
+      "कच्ची अधपकी अलसी खाना सुरक्षित है",
+      "ଅପରିପକ୍ୱ ଅଳସୀ ମଞ୍ଜି ଖାଇବା ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "Unripe seeds can contain harmful compounds. Avoid eating them.",
+      "अधपके बीजों में हानिकारक पदार्थ हो सकते हैं। इन्हें न खाएँ।",
+      "ଅପକ୍ୱ ମଞ୍ଜିରେ କ୍ଷତିକାରକ ପଦାର୍ଥ ଥାଇପାରେ। ଏହା ଖାଆନ୍ତୁ ନାହିଁ।"
+    ]
+  },
+  "in018": {
+    "q": "flaxseed oil weight loss",
+    "verdict": "unproven",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Flaxseed oil capsules cause weight loss",
+      "अलसी के तेल के कैप्सूल वजन घटाते हैं",
+      "ଅଳସୀ ତେଲ କ୍ୟାପସୁଲ ଓଜନ କମାଏ"
+    ],
+    "answers": [
+      "Studies of flaxseed oil supplements have not shown a clear weight benefit.",
+      "अलसी के तेल से वजन में स्पष्ट लाभ नहीं दिखा।",
+      "ଅଳସୀ ତେଲରୁ ଓଜନ ହ୍ରାସର ସ୍ପଷ୍ଟ ଲାଭ ମିଳିନି।"
+    ]
+  },
+  "in019": {
+    "q": "green tea weight loss",
+    "verdict": "mixed",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/green-tea",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Green tea causes major weight loss",
+      "ग्रीन टी से बहुत वजन घटता है",
+      "ଗ୍ରୀନ ଟି ଓଜନ ବହୁତ କମାଏ"
+    ],
+    "answers": [
+      "Any effect of tea compounds on weight appears modest and varies between people.",
+      "वजन पर असर मामूली हो सकता है और सबमें अलग होता है।",
+      "ଓଜନ ଉପରେ ପ୍ରଭାବ ଅଳ୍ପ ଓ ବ୍ୟକ୍ତି ଅନୁସାରେ ଭିନ୍ନ।"
+    ]
+  },
+  "in020": {
+    "q": "green tea extract liver",
+    "verdict": "true",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/green-tea",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Green tea extract can damage the liver",
+      "ग्रीन टी का अर्क लिवर को नुकसान पहुँचा सकता है",
+      "ଗ୍ରୀନ ଟି ନିର୍ଯାସ ଯକୃତକୁ କ୍ଷତି କରିପାରେ"
+    ],
+    "answers": [
+      "Rare liver injuries have occurred mainly with concentrated extracts in supplements.",
+      "मुख्य रूप से गाढ़े अर्क वाले सप्लीमेंट से दुर्लभ मामले जुड़े हैं।",
+      "ମୁଖ୍ୟତଃ ଘନ ନିର୍ଯାସ ଥିବା ସପ୍ଲିମେଣ୍ଟ ସହ ବିରଳ କ୍ଷତି ଜଡ଼ିତ।"
+    ]
+  },
+  "in021": {
+    "q": "tea tree oil toxicity",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/tea-tree-oil",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Tea tree oil is safe to swallow",
+      "टी ट्री ऑयल निगलना सुरक्षित है",
+      "ଟି ଟ୍ରି ତେଲ ଗିଳିବା ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "Swallowing it can cause serious poisoning. If swallowed, seek emergency help now.",
+      "निगलने से गंभीर विषाक्तता हो सकती है। निगला हो तो तुरंत आपात सहायता लें।",
+      "ଗିଳିଲେ ଗୁରୁତର ବିଷକ୍ରିୟା ହୋଇପାରେ। ଗିଳିଥିଲେ ତୁରନ୍ତ ଜରୁରୀ ସହାୟତା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in022": {
+    "q": "tea tree oil acne",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/tea-tree-oil",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Topical tea tree oil may help acne",
+      "त्वचा पर टी ट्री ऑयल लगाने से मुहाँसे कम हो सकते हैं",
+      "ତ୍ୱଚାରେ ଟି ଟ୍ରି ତେଲ ଲଗାଇଲେ ବ୍ରଣ କମିପାରେ"
+    ],
+    "answers": [
+      "Small studies suggest a benefit. Skin irritation can occur.",
+      "छोटे अध्ययनों में लाभ दिखा। त्वचा में जलन हो सकती है।",
+      "ଛୋଟ ଅଧ୍ୟୟନରେ ଲାଭ ଦେଖାଯାଇଛି। ତ୍ୱଚାରେ ଜ୍ୱଳନ ହୋଇପାରେ।"
+    ]
+  },
+  "in023": {
+    "q": "soy cholesterol",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/soy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Soy protein may lower cholesterol",
+      "सोया प्रोटीन कोलेस्ट्रॉल कम कर सकता है",
+      "ସୋୟା ପ୍ରୋଟିନ କୋଲେଷ୍ଟେରଲ କମାଇପାରେ"
+    ],
+    "answers": [
+      "Replacing some other protein with soy may give a small reduction.",
+      "कुछ अन्य प्रोटीन की जगह सोया लेने से मामूली कमी हो सकती है।",
+      "ଅନ୍ୟ ପ୍ରୋଟିନ ବଦଳରେ ସୋୟା ନେଲେ ଅଳ୍ପ ହ୍ରାସ ହୋଇପାରେ।"
+    ]
+  },
+  "in024": {
+    "q": "soy hot flashes",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/soy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Soy may reduce menopausal hot flashes",
+      "सोया रजोनिवृत्ति में गर्मी के दौरे घटा सकता है",
+      "ସୋୟା ଋତୁବନ୍ଦ ସମୟରେ ହଠାତ୍ ଗରମ ଲାଗିବା କମାଇପାରେ"
+    ],
+    "answers": [
+      "Some soy products give modest relief. Results vary.",
+      "कुछ सोया उत्पादों से थोड़ी राहत मिली। नतीजे अलग हैं।",
+      "କିଛି ସୋୟା ଉତ୍ପାଦରୁ ଅଳ୍ପ ଉପଶମ ମିଳିଛି। ଫଳ ଭିନ୍ନ।"
+    ]
+  },
+  "in025": {
+    "q": "yoga low back pain",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Yoga may relieve chronic lower back pain",
+      "योग लंबे समय का कमर दर्द घटा सकता है",
+      "ଯୋଗ ଦୀର୍ଘକାଳୀନ ଅଣ୍ଟା ବିନ୍ଧା କମାଇପାରେ"
+    ],
+    "answers": [
+      "Studies suggest a small benefit for persistent low back pain. Adapt poses to your ability.",
+      "पुराने कमर दर्द में थोड़ा लाभ दिखा है। क्षमता के अनुसार आसन करें।",
+      "ପୁରୁଣା ଅଣ୍ଟାବିନ୍ଧାରେ ଅଳ୍ପ ଲାଭ ମିଳିଛି। କ୍ଷମତା ଅନୁସାରେ ଆସନ କରନ୍ତୁ।"
+    ]
+  },
+  "in026": {
+    "q": "yoga balance",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Yoga can improve balance",
+      "योग शरीर का संतुलन सुधार सकता है",
+      "ଯୋଗ ଶରୀରର ସନ୍ତୁଳନ ସୁଧାରିପାରେ"
+    ],
+    "answers": [
+      "Some yoga programmes improved balance. This does not guarantee fewer falls.",
+      "कुछ योग कार्यक्रमों में संतुलन सुधरा। गिरने से बचाव की गारंटी नहीं है।",
+      "କିଛି ଯୋଗ କାର୍ଯ୍ୟକ୍ରମରେ ସନ୍ତୁଳନ ସୁଧୁରିଛି। ପଡ଼ିବା ନିଶ୍ଚୟ କମିବ ବୋଲି କହିହେବନି।"
+    ]
+  },
+  "in027": {
+    "q": "mindfulness insomnia",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Mindfulness meditation may improve sleep",
+      "सजगता ध्यान नींद सुधार सकता है",
+      "ସଚେତନ ଧ୍ୟାନ ନିଦ ସୁଧାରିପାରେ"
+    ],
+    "answers": [
+      "Some trials found better sleep quality. The effect depends on the comparison used.",
+      "कुछ परीक्षणों में नींद सुधरी। असर तुलना के तरीके पर निर्भर है।",
+      "କିଛି ପରୀକ୍ଷାରେ ନିଦ ସୁଧୁରିଛି। ତୁଳନା ପଦ୍ଧତି ଅନୁସାରେ ଫଳ ଭିନ୍ନ।"
+    ]
+  },
+  "in028": {
+    "q": "meditation adverse effects",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Meditation never causes distress",
+      "ध्यान से कभी परेशानी नहीं होती",
+      "ଧ୍ୟାନରେ କେବେ ମାନସିକ କଷ୍ଟ ହୁଏନି"
+    ],
+    "answers": [
+      "Some people report anxiety or other distress during meditation.",
+      "कुछ लोगों ने ध्यान के समय चिंता या बेचैनी बताई।",
+      "କିଛି ଲୋକ ଧ୍ୟାନବେଳେ ଚିନ୍ତା ବା ଅଶାନ୍ତି ଅନୁଭବ କରିଛନ୍ତି।"
+    ]
+  },
+  "in029": {
+    "q": "ayurvedic medicines lead",
+    "verdict": "false",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+    "checked": "2026-12-30",
+    "phrases": [
+      "All Ayurvedic medicines are free of heavy metals",
+      "सभी आयुर्वेदिक दवाएँ भारी धातुओं से मुक्त हैं",
+      "ସବୁ ଆୟୁର୍ବେଦିକ ଔଷଧ ଭାରୀ ଧାତୁରୁ ମୁକ୍ତ"
+    ],
+    "answers": [
+      "Some preparations have contained harmful amounts of lead, mercury or arsenic.",
+      "कुछ उत्पादों में हानिकारक मात्रा में सीसा, पारा या आर्सेनिक मिले।",
+      "କିଛି ଔଷଧରେ କ୍ଷତିକାରକ ପରିମାଣର ସିସା, ପାରଦ ବା ଆର୍ସେନିକ ମିଳିଛି।"
+    ]
+  },
+  "in030": {
+    "q": "ayurveda osteoarthritis pain",
+    "verdict": "limited",
+    "source": "NIH · NCCIH",
+    "url": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Some Ayurvedic formulations may ease osteoarthritis pain",
+      "कुछ आयुर्वेदिक औषधियाँ गठिया का दर्द घटा सकती हैं",
+      "କିଛି ଆୟୁର୍ବେଦିକ ଔଷଧ ଗଣ୍ଠିବାତ ଯନ୍ତ୍ରଣା କମାଇପାରେ"
+    ],
+    "answers": [
+      "A few trials suggest relief for osteoarthritis with specific preparations. Other products may differ.",
+      "कुछ विशेष उत्पादों पर सीमित परीक्षणों में ऑस्टियोआर्थराइटिस के दर्द में राहत मिली।",
+      "ନିର୍ଦ୍ଦିଷ୍ଟ କିଛି ଔଷଧର ସୀମିତ ପରୀକ୍ଷାରେ ଅଷ୍ଟିଓଆର୍ଥ୍ରାଇଟିସ ଯନ୍ତ୍ରଣା କମିଛି।"
+    ]
+  },
+  "in031": {
+    "q": "Tinospora cordifolia liver injury",
+    "verdict": "true",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35037744/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Giloy has been linked to liver injury",
+      "गिलोय से लिवर की क्षति के मामले जुड़े हैं",
+      "ଗୁଡୁଚି ସହ ଯକୃତ କ୍ଷତିର ଘଟଣା ଜଡ଼ିତ"
+    ],
+    "answers": [
+      "Several Indian hospitals reported hepatitis after giloy use. The study cannot estimate individual risk.",
+      "भारत के कई अस्पतालों ने गिलोय लेने के बाद लिवर में सूजन के मामले दर्ज किए। व्यक्तिगत जोखिम अनिश्चित है।",
+      "ଗୁଡୁଚି ସେବନ ପରେ ଭାରତର କିଛି ଡାକ୍ତରଖାନାରେ ଯକୃତ ପ୍ରଦାହ ଦେଖାଯାଇଛି। ବ୍ୟକ୍ତିଗତ ଆଶଙ୍କା ଅଜଣା।"
+    ]
+  },
+  "in032": {
+    "q": "neem oil poisoning",
+    "verdict": "false",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18250509/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Neem oil is safe for children to swallow",
+      "बच्चों के लिए नीम का तेल निगलना सुरक्षित है",
+      "ଶିଶୁଙ୍କ ପାଇଁ ନିମ୍ବ ତେଲ ଗିଳିବା ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "A child developed severe seizures after ingestion. If swallowed, seek emergency help now.",
+      "निगलने पर एक बच्चे को गंभीर दौरे पड़े। निगला हो तो तुरंत आपात सहायता लें।",
+      "ଗିଳିବା ପରେ ଏକ ଶିଶୁକୁ ଗୁରୁତର ବାତ ମାରିଥିଲା। ଗିଳିଥିଲେ ତୁରନ୍ତ ସହାୟତା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in033": {
+    "q": "triphala plaque",
+    "verdict": "limited",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32383334/",
+    "more": "https://pubmed.ncbi.nlm.nih.gov/28393817/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Triphala mouthwash may reduce dental plaque",
+      "त्रिफला से कुल्ला दाँतों की मैल कम कर सकता है",
+      "ତ୍ରିଫଳାରେ କୁଳି କଲେ ଦାନ୍ତ ପ୍ଲାକ କମିପାରେ"
+    ],
+    "answers": [
+      "Trials suggest less plaque and gum inflammation. Keep brushing with fluoride toothpaste.",
+      "कुछ परीक्षणों में प्लाक और मसूड़ों की सूजन कम हुई। फ्लोराइड टूथपेस्ट से ब्रश जारी रखें।",
+      "କିଛି ପରୀକ୍ଷାରେ ପ୍ଲାକ ଓ ମାଢ଼ି ଫୁଲା କମିଛି। ଫ୍ଲୋରାଇଡ ଟୁଥପେଷ୍ଟରେ ବ୍ରଶ କରନ୍ତୁ।"
+    ]
+  },
+  "in034": {
+    "q": "oil pulling dental caries",
+    "verdict": "unproven",
+    "source": "American Dental Association",
+    "url": "https://www.mouthhealthy.org/all-topics-a-z/oil-pulling",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Oil pulling prevents cavities",
+      "तेल से कुल्ला दाँतों को सड़ने से बचाता है",
+      "ତେଲରେ କୁଳି କଲେ ଦାନ୍ତ କ୍ଷୟ ରୋକାଯାଏ"
+    ],
+    "answers": [
+      "Reliable cavity prevention has not been shown. Use fluoride toothpaste.",
+      "सड़न से बचाव का भरोसेमंद प्रमाण नहीं है। फ्लोराइड टूथपेस्ट इस्तेमाल करें।",
+      "ଦାନ୍ତ କ୍ଷୟ ରୋକିବାର ବିଶ୍ୱସନୀୟ ପ୍ରମାଣ ନାହିଁ। ଫ୍ଲୋରାଇଡ ଟୁଥପେଷ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ।"
+    ]
+  },
+  "in035": {
+    "q": "Ocimum tenuiflorum stress",
+    "verdict": "limited",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21977056/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Tulsi extract may reduce stress",
+      "तुलसी का अर्क तनाव घटा सकता है",
+      "ତୁଳସୀ ନିର୍ଯାସ ଚାପ କମାଇପାରେ"
+    ],
+    "answers": [
+      "One controlled trial found symptom relief with a specific extract. Tulsi tea may differ.",
+      "एक नियंत्रित परीक्षण में विशेष अर्क से राहत मिली। चाय का असर अलग हो सकता है।",
+      "ଏକ ନିୟନ୍ତ୍ରିତ ପରୀକ୍ଷାରେ ନିର୍ଦ୍ଦିଷ୍ଟ ନିର୍ଯାସରୁ ଆରାମ ମିଳିଛି। ଚାହାର ଫଳ ଭିନ୍ନ ହୋଇପାରେ।"
+    ]
+  },
+  "in036": {
+    "q": "Bacopa monnieri memory",
+    "verdict": "limited",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22747190/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Brahmi extract may help memory recall",
+      "ब्राह्मी का अर्क बातें याद करने में मदद कर सकता है",
+      "ବ୍ରାହ୍ମୀ ନିର୍ଯାସ ମନେ ପକାଇବାରେ ସାହାଯ୍ୟ କରିପାରେ"
+    ],
+    "answers": [
+      "Trials of Bacopa monnieri suggest benefits on some recall tests. Other thinking skills remain uncertain.",
+      "बैकोपा के कुछ परीक्षणों में याद करने में लाभ दिखा। अन्य क्षमताओं पर असर अनिश्चित है।",
+      "ବାକୋପାର କିଛି ପରୀକ୍ଷାରେ ମନେ ପକାଇବାରେ ଲାଭ ଦେଖାଯାଇଛି। ଅନ୍ୟ ଦକ୍ଷତାରେ ଅନିଶ୍ଚିତତା ଅଛି।"
+    ]
+  },
+  "in037": {
+    "q": "Emblica officinalis cholesterol",
+    "verdict": "limited",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39678212/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Amla extract may reduce high cholesterol",
+      "आँवले का अर्क बढ़ा हुआ कोलेस्ट्रॉल घटा सकता है",
+      "ଅଁଳା ନିର୍ଯାସ ଅଧିକ କୋଲେଷ୍ଟେରଲ କମାଇପାରେ"
+    ],
+    "answers": [
+      "A review found lower LDL with some extracts. Long-term benefits remain unclear.",
+      "समीक्षा में कुछ अर्क से एलडीएल घटा। लंबे समय का लाभ स्पष्ट नहीं।",
+      "ସମୀକ୍ଷାରେ କିଛି ନିର୍ଯାସରୁ ଏଲଡିଏଲ କମିଛି। ଦୀର୍ଘକାଳୀନ ଲାଭ ଅସ୍ପଷ୍ଟ।"
+    ]
+  },
+  "in038": {
+    "q": "psyllium constipation",
+    "verdict": "true",
+    "source": "MedlinePlus",
+    "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Isabgol helps constipation",
+      "इसबगोल कब्ज में मदद करता है",
+      "ଇସବଗୁଲ କୋଷ୍ଠକାଠିନ୍ୟ କମାଏ"
+    ],
+    "answers": [
+      "Psyllium absorbs water and adds bulk, making stools easier to pass.",
+      "इसबगोल पानी सोखता है और मल त्याग आसान करता है।",
+      "ଇସବଗୁଲ ପାଣି ଶୋଷି ମଳତ୍ୟାଗ ସହଜ କରେ।"
+    ]
+  },
+  "in039": {
+    "q": "eucalyptus oil ingestion",
+    "verdict": "false",
+    "source": "Poison Control",
+    "url": "https://www.poison.org/articles/eucalyptus-oil",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Eucalyptus oil is safe to swallow",
+      "नीलगिरी का तेल निगलना सुरक्षित है",
+      "ନୀଳଗିରି ତେଲ ଗିଳିବା ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "Even a small amount can cause seizures. If swallowed, seek emergency help immediately.",
+      "थोड़ी मात्रा भी दौरे ला सकती है। निगला हो तो तुरंत आपात सहायता लें।",
+      "ଅଳ୍ପ ପରିମାଣରେ ମଧ୍ୟ ବାତ ମାରିପାରେ। ଗିଳିଥିଲେ ତୁରନ୍ତ ସହାୟତା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in040": {
+    "q": "psyllium fluid",
+    "verdict": "false",
+    "source": "MedlinePlus",
+    "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Isabgol powder can be taken dry",
+      "इसबगोल पाउडर सूखा ले सकते हैं",
+      "ଇସବଗୁଲ ଗୁଣ୍ଡ ଶୁଖିଲା ଖାଇହେବ"
+    ],
+    "answers": [
+      "The powder swells. Mix it with enough liquid as directed on the label.",
+      "पाउडर फूलता है। लेबल के अनुसार पर्याप्त तरल में मिलाएँ।",
+      "ଗୁଣ୍ଡ ଫୁଲେ। ଲେବେଲ ଅନୁସାରେ ଯଥେଷ୍ଟ ତରଳରେ ମିଶାନ୍ତୁ।"
+    ]
+  },
+  "in041": {
+    "q": "tuberculosis airborne",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Lung TB can spread through the air",
+      "फेफड़ों की टीबी हवा से फैल सकती है",
+      "ଫୁସଫୁସ ଯକ୍ଷ୍ମା ବାୟୁରେ ବ୍ୟାପିପାରେ"
+    ],
+    "answers": [
+      "People with infectious lung TB release germs into the air when they cough.",
+      "संक्रामक फेफड़ों की टीबी में खाँसने से कीटाणु हवा में फैलते हैं।",
+      "ସଂକ୍ରାମକ ଫୁସଫୁସ ଯକ୍ଷ୍ମାରେ କାଶିଲେ ଜୀବାଣୁ ବାୟୁକୁ ଯାଆନ୍ତି।"
+    ]
+  },
+  "in042": {
+    "q": "tuberculosis sharing food",
+    "verdict": "false",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/tb/exposure/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "TB spreads by sharing a thali",
+      "एक थाली में खाने से टीबी फैलती है",
+      "ଏକ ଥାଳିରେ ଖାଇଲେ ଯକ୍ଷ୍ମା ବ୍ୟାପେ"
+    ],
+    "answers": [
+      "TB spreads through shared air. Sharing food itself does not transmit it.",
+      "टीबी हवा से फैलती है। भोजन बाँटने से संक्रमण नहीं होता।",
+      "ଯକ୍ଷ୍ମା ବାୟୁରେ ବ୍ୟାପେ। ଖାଦ୍ୟ ବାଣ୍ଟିବାରୁ ସଂକ୍ରମଣ ହୁଏନି।"
+    ]
+  },
+  "in043": {
+    "q": "malaria mosquito transmission",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Infected female Anopheles mosquitoes spread malaria",
+      "संक्रमित मादा एनोफिलीज मच्छर मलेरिया फैलाते हैं",
+      "ସଂକ୍ରମିତ ମାଈ ଆନୋଫିଲିସ ମଶା ମ୍ୟାଲେରିଆ ବ୍ୟାପାଏ"
+    ],
+    "answers": [
+      "Their bites can pass malaria parasites into the body.",
+      "काटने पर मलेरिया के परजीवी शरीर में पहुँच सकते हैं।",
+      "କାମୁଡ଼ିଲେ ମ୍ୟାଲେରିଆ ପରଜୀବୀ ଶରୀରକୁ ଯାଇପାରେ।"
+    ]
+  },
+  "in044": {
+    "q": "malaria insecticide treated nets",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Insecticide treated nets help prevent malaria",
+      "कीटनाशक लगी मच्छरदानी मलेरिया से बचाती है",
+      "କୀଟନାଶକ ଲାଗିଥିବା ମଶାରି ମ୍ୟାଲେରିଆ ରୋକିବାରେ ସାହାଯ୍ୟ କରେ"
+    ],
+    "answers": [
+      "Sleeping under a treated net reduces bites from malaria mosquitoes.",
+      "ऐसी मच्छरदानी में सोने से मच्छर कम काटते हैं।",
+      "ଏପରି ମଶାରିରେ ଶୋଇଲେ ମଶା କମ୍ କାମୁଡ଼େ।"
+    ]
+  },
+  "in045": {
+    "q": "rabies scratch",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Dog scratches can never transmit rabies",
+      "कुत्ते की खरोंच से कभी रेबीज नहीं होता",
+      "କୁକୁର ଆଞ୍ଚୁଡ଼ିଲେ କେବେ ଜଳାତଙ୍କ ହୁଏନି"
+    ],
+    "answers": [
+      "A scratch that breaks skin can expose you to rabies. Wash it and seek immediate medical assessment.",
+      "त्वचा छिलने से जोखिम है। घाव धोकर तुरंत चिकित्सा लें।",
+      "ଚର୍ମ ଛିଡ଼ିଲେ ବିପଦ ଅଛି। ଘା ଧୋଇ ତୁରନ୍ତ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ।"
+    ]
+  },
+  "in046": {
+    "q": "rabies wound washing",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Washing a dog bite alone prevents rabies",
+      "सिर्फ घाव धोने से कुत्ते के काटने पर रेबीज रुक जाता है",
+      "କୁକୁର କାମୁଡ଼ିଲେ କେବଳ ଘା ଧୋଇଲେ ଜଳାତଙ୍କ ରୋକିହେବ"
+    ],
+    "answers": [
+      "Wash with soap and water for at least 15 minutes and seek urgent medical care for rabies prevention.",
+      "कम से कम 15 मिनट साबुन और पानी से धोएँ और रेबीज से बचाव के लिए तुरंत चिकित्सा लें।",
+      "ଅତି କମରେ ୧୫ ମିନିଟ ସାବୁନ ପାଣିରେ ଧୋଇ ଜଳାତଙ୍କ ପ୍ରତିରୋଧ ପାଇଁ ତୁରନ୍ତ ଚିକିତ୍ସା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in047": {
+    "q": "hepatitis B birth transmission",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Hepatitis B can spread during childbirth",
+      "प्रसव में हेपेटाइटिस बी फैल सकता है",
+      "ପ୍ରସବ ସମୟରେ ହେପାଟାଇଟିସ ବି ବ୍ୟାପିପାରେ"
+    ],
+    "answers": [
+      "A mother with hepatitis B can pass the virus to her baby at birth.",
+      "जन्म के समय माँ से शिशु को वायरस मिल सकता है।",
+      "ଜନ୍ମ ବେଳେ ମାଆଠାରୁ ଶିଶୁକୁ ଭୂତାଣୁ ଯାଇପାରେ।"
+    ]
+  },
+  "in048": {
+    "q": "hepatitis B vaccine",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vaccination helps prevent hepatitis B",
+      "टीका हेपेटाइटिस बी से बचाता है",
+      "ଟିକା ହେପାଟାଇଟିସ ବି ରୋକିବାରେ ସାହାଯ୍ୟ କରେ"
+    ],
+    "answers": [
+      "Hepatitis B vaccination protects against infection and its later complications.",
+      "टीका संक्रमण और उससे जुड़ी बाद की समस्याओं से बचाता है।",
+      "ଟିକା ସଂକ୍ରମଣ ଓ ପରବର୍ତ୍ତୀ ଜଟିଳତାରୁ ରକ୍ଷା କରେ।"
+    ]
+  },
+  "in049": {
+    "q": "hepatitis C antivirals",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Antiviral medicines can cure hepatitis C",
+      "एंटीवायरल दवाएँ हेपेटाइटिस सी ठीक कर सकती हैं",
+      "ଭୂତାଣୁ ବିରୋଧୀ ଔଷଧ ହେପାଟାଇଟିସ ସି ଭଲ କରିପାରେ"
+    ],
+    "answers": [
+      "Modern antiviral treatment clears the infection in most people. A clinician selects the treatment.",
+      "आधुनिक इलाज से अधिकतर लोगों में संक्रमण खत्म होता है। डॉक्टर इलाज तय करते हैं।",
+      "ଆଧୁନିକ ଚିକିତ୍ସାରେ ଅଧିକାଂଶ ଲୋକଙ୍କ ସଂକ୍ରମଣ ଦୂର ହୁଏ। ଡାକ୍ତର ଚିକିତ୍ସା ବାଛନ୍ତି।"
+    ]
+  },
+  "in050": {
+    "q": "hepatitis C vaccine",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+    "checked": "2026-12-30",
+    "phrases": [
+      "There is a vaccine for hepatitis C",
+      "हेपेटाइटिस सी का टीका उपलब्ध है",
+      "ହେପାଟାଇଟିସ ସି ପାଇଁ ଟିକା ମିଳେ"
+    ],
+    "answers": [
+      "WHO lists no effective hepatitis C vaccine. The hepatitis B vaccine covers a different virus.",
+      "हेपेटाइटिस सी का प्रभावी टीका उपलब्ध नहीं है। बी का टीका अलग वायरस के लिए है।",
+      "ହେପାଟାଇଟିସ ସିର ପ୍ରଭାବୀ ଟିକା ନାହିଁ। ବି ଟିକା ଭିନ୍ନ ଭୂତାଣୁ ପାଇଁ।"
+    ]
+  },
+  "in051": {
+    "q": "anaemia causes",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+    "checked": "2026-12-30",
+    "phrases": [
+      "All anaemia is caused by iron deficiency",
+      "हर एनीमिया आयरन की कमी से होता है",
+      "ସବୁ ରକ୍ତହୀନତା ଲୌହ ଅଭାବରୁ ହୁଏ"
+    ],
+    "answers": [
+      "Infections, inherited conditions and other nutrient deficiencies can also cause anaemia.",
+      "संक्रमण, आनुवंशिक रोग और दूसरे पोषक तत्वों की कमी भी कारण हैं।",
+      "ସଂକ୍ରମଣ, ବଂଶଗତ ରୋଗ ଓ ଅନ୍ୟ ପୋଷକ ଅଭାବ ମଧ୍ୟ କାରଣ।"
+    ]
+  },
+  "in052": {
+    "q": "anaemia fatigue",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Anaemia can cause fatigue",
+      "खून की कमी से थकान हो सकती है",
+      "ରକ୍ତହୀନତାରେ ଥକା ଲାଗିପାରେ"
+    ],
+    "answers": [
+      "Low haemoglobin reduces oxygen delivery. Tiredness alone cannot confirm anaemia.",
+      "कम हीमोग्लोबिन से ऑक्सीजन कम पहुँचती है। सिर्फ थकान से पुष्टि नहीं होती।",
+      "କମ୍ ହିମୋଗ୍ଲୋବିନ ଯୋଗୁଁ ଅମ୍ଳଜାନ କମ୍ ପହଞ୍ଚେ। କେବଳ ଥକାରୁ ନିଶ୍ଚିତ ହୁଏନି।"
+    ]
+  },
+  "in053": {
+    "q": "HPV vaccination cervical cancer",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+    "checked": "2026-12-30",
+    "phrases": [
+      "HPV vaccination lowers cervical cancer risk",
+      "एचपीवी टीका गर्भाशय ग्रीवा कैंसर का खतरा घटाता है",
+      "ଏଚପିଭି ଟିକା ଗର୍ଭାଶୟ ମୁଖ କର୍କଟ ଆଶଙ୍କା କମାଏ"
+    ],
+    "answers": [
+      "The vaccine prevents infections with major cancer-causing HPV types.",
+      "टीका कैंसर पैदा करने वाले प्रमुख एचपीवी प्रकारों से बचाता है।",
+      "ଟିକା କର୍କଟ ସୃଷ୍ଟିକାରୀ ପ୍ରମୁଖ ଏଚପିଭି ପ୍ରକାରରୁ ରକ୍ଷା କରେ।"
+    ]
+  },
+  "in054": {
+    "q": "cervical screening vaccination",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+    "more": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-11-human-papillomavirus.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "HPV vaccination removes the need for cervical screening",
+      "एचपीवी टीके के बाद सर्वाइकल स्क्रीनिंग की जरूरत नहीं",
+      "ଏଚପିଭି ଟିକା ପରେ ଗର୍ଭାଶୟ ମୁଖ ପରୀକ୍ଷା ଦରକାର ନାହିଁ"
+    ],
+    "answers": [
+      "Vaccination leaves some risk. Follow the recommended screening schedule.",
+      "टीके के बाद भी कुछ जोखिम है। तय समय पर जाँच कराएँ।",
+      "ଟିକା ପରେ ମଧ୍ୟ କିଛି ଆଶଙ୍କା ରହେ। ନିର୍ଦ୍ଧାରିତ ସମୟରେ ପରୀକ୍ଷା କରାନ୍ତୁ।"
+    ]
+  },
+  "in055": {
+    "q": "leprosy casual contact",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Leprosy spreads by shaking hands",
+      "हाथ मिलाने से कुष्ठ रोग फैलता है",
+      "ହାତ ମିଳାଇଲେ କୁଷ୍ଠ ରୋଗ ବ୍ୟାପେ"
+    ],
+    "answers": [
+      "Casual contact is safe. Spread usually involves prolonged close contact with an untreated case.",
+      "सामान्य संपर्क सुरक्षित है। आमतौर पर बिना इलाज वाले रोगी के लंबे निकट संपर्क से जोखिम है।",
+      "ସାଧାରଣ ସମ୍ପର୍କ ସୁରକ୍ଷିତ। ଚିକିତ୍ସା ହୋଇନଥିବା ରୋଗୀଙ୍କ ସହ ଦୀର୍ଘ ଘନିଷ୍ଠ ସମ୍ପର୍କରେ ଆଶଙ୍କା ଥାଏ।"
+    ]
+  },
+  "in056": {
+    "q": "leprosy multidrug therapy",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Leprosy can be cured",
+      "कुष्ठ रोग ठीक हो सकता है",
+      "କୁଷ୍ଠ ରୋଗ ଭଲ ହୋଇପାରେ"
+    ],
+    "answers": [
+      "A prescribed combination of antibiotics cures leprosy. Early treatment helps prevent disability.",
+      "निर्धारित एंटीबायोटिक दवाओं से कुष्ठ ठीक होता है। शीघ्र इलाज विकलांगता रोकता है।",
+      "ନିର୍ଦ୍ଧାରିତ ଔଷଧରେ କୁଷ୍ଠ ଭଲ ହୁଏ। ଶୀଘ୍ର ଚିକିତ୍ସା ଅକ୍ଷମତା ରୋକିବାରେ ସାହାଯ୍ୟ କରେ।"
+    ]
+  },
+  "in057": {
+    "q": "epilepsy transmission",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Epilepsy is contagious",
+      "मिर्गी छूत की बीमारी है",
+      "ଅପସ୍ମାର ଛୁଆଁ ରୋଗ"
+    ],
+    "answers": [
+      "Epilepsy is a brain condition. Contact with someone cannot spread it.",
+      "मिर्गी मस्तिष्क का रोग है। संपर्क से नहीं फैलती।",
+      "ଏହା ମସ୍ତିଷ୍କର ରୋଗ। ସମ୍ପର୍କରୁ ବ୍ୟାପେନି।"
+    ]
+  },
+  "in058": {
+    "q": "epilepsy seizure",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+    "checked": "2026-12-30",
+    "phrases": [
+      "A single seizure always means epilepsy",
+      "एक दौरे का मतलब हमेशा मिर्गी है",
+      "ଥରେ ବାତ ମାରିଲେ ନିଶ୍ଚୟ ଅପସ୍ମାର"
+    ],
+    "answers": [
+      "A seizure has several possible causes. A first seizure needs urgent assessment.",
+      "दौरे के कई कारण हो सकते हैं। पहले दौरे पर तुरंत चिकित्सा लें।",
+      "ବାତର ଅନେକ କାରଣ ଥାଇପାରେ। ପ୍ରଥମ ଥର ହେଲେ ତୁରନ୍ତ ଚିକିତ୍ସା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in059": {
+    "q": "ghee saturated fat",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Desi ghee has no saturated fat",
+      "देसी घी में संतृप्त वसा नहीं होती",
+      "ଦେଶୀ ଘିଅରେ ସନ୍ତୃପ୍ତ ଚର୍ବି ନାହିଁ"
+    ],
+    "answers": [
+      "Ghee is a source of saturated fat. Prefer unsaturated fats for much of your intake.",
+      "घी में संतृप्त वसा होती है। अधिकतर असंतृप्त वसा चुनें।",
+      "ଘିଅରେ ସନ୍ତୃପ୍ତ ଚର୍ବି ଥାଏ। ଅଧିକ ଅସନ୍ତୃପ୍ତ ଚର୍ବି ବାଛନ୍ତୁ।"
+    ]
+  },
+  "in060": {
+    "q": "fruit juice free sugars",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Unsweetened fruit juice contains no free sugars",
+      "बिना चीनी के फलों के रस में मुक्त शर्करा नहीं होती",
+      "ଚିନି ମିଶାଇନଥିବା ଫଳରସରେ ମୁକ୍ତ ଶର୍କରା ନାହିଁ"
+    ],
+    "answers": [
+      "The natural sugars in fruit juice count as free sugars. Whole fruit provides more fibre.",
+      "रस की प्राकृतिक शर्करा भी मुक्त शर्करा है। साबुत फल में अधिक रेशा है।",
+      "ଫଳରସର ପ୍ରାକୃତିକ ଶର୍କରା ମଧ୍ୟ ମୁକ୍ତ ଶର୍କରା। ପୂରା ଫଳରେ ଅଧିକ ତନ୍ତୁ ଥାଏ।"
+    ]
+  },
+  "in061": {
+    "q": "biomass household smoke",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Smoke from a wood chulha is harmless",
+      "लकड़ी के चूल्हे का धुआँ हानिरहित है",
+      "କାଠ ଚୁଲି ଧୂଆଁ କ୍ଷତିକାରକ ନୁହେଁ"
+    ],
+    "answers": [
+      "Inefficient wood stoves release fine particles that can damage the lungs.",
+      "लकड़ी के चूल्हे के महीन कण फेफड़ों को नुकसान पहुँचा सकते हैं।",
+      "କାଠ ଚୁଲିର ସୂକ୍ଷ୍ମ କଣିକା ଫୁସଫୁସ କ୍ଷତି କରିପାରେ।"
+    ]
+  },
+  "in062": {
+    "q": "biomass pneumonia",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Biomass smoke increases pneumonia risk in children",
+      "जैव ईंधन के धुएँ से बच्चों में निमोनिया का खतरा बढ़ता है",
+      "ଜୈବ ଇନ୍ଧନ ଧୂଆଁ ପିଲାଙ୍କ ନିମୋନିଆ ଆଶଙ୍କା ବଢ଼ାଏ"
+    ],
+    "answers": [
+      "Indoor cooking smoke raises the risk of lung infections in young children.",
+      "रसोई का धुआँ छोटे बच्चों में फेफड़ों के संक्रमण का खतरा बढ़ाता है।",
+      "ଘର ଭିତରେ ରୋଷେଇ ଧୂଆଁ ଛୋଟ ପିଲାଙ୍କ ଫୁସଫୁସ ସଂକ୍ରମଣ ଆଶଙ୍କା ବଢ଼ାଏ।"
+    ]
+  },
+  "in063": {
+    "q": "thermal burns cooling",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/burns",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Cool running water helps a fresh thermal burn",
+      "गर्मी से जली त्वचा पर ठंडा बहता पानी मदद करता है",
+      "ତାପରେ ପୋଡ଼ିଲେ ଥଣ୍ଡା ବହୁଥିବା ପାଣି ଉପକାରୀ"
+    ],
+    "answers": [
+      "Cool the area promptly. Serious or extensive burns need urgent medical care.",
+      "जली जगह तुरंत ठंडी करें। गंभीर या बड़े घाव पर तुरंत इलाज लें।",
+      "ପୋଡ଼ା ସ୍ଥାନ ତୁରନ୍ତ ଥଣ୍ଡା କରନ୍ତୁ। ଗୁରୁତର ବା ବଡ଼ ଘା ପାଇଁ ଜରୁରୀ ଚିକିତ୍ସା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in064": {
+    "q": "ice burn treatment",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/burns",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Ice is the best first aid for burns",
+      "जलने पर बर्फ सबसे अच्छा प्राथमिक उपचार है",
+      "ପୋଡ଼ିଲେ ବରଫ ସର୍ବୋତ୍ତମ ପ୍ରାଥମିକ ଚିକିତ୍ସା"
+    ],
+    "answers": [
+      "Ice can damage tissue. Use cool running water on a thermal burn.",
+      "बर्फ ऊतक को नुकसान पहुँचा सकती है। ठंडा बहता पानी इस्तेमाल करें।",
+      "ବରଫ ତନ୍ତୁର କ୍ଷତି କରିପାରେ। ଥଣ୍ଡା ବହୁଥିବା ପାଣି ବ୍ୟବହାର କରନ୍ତୁ।"
+    ]
+  },
+  "in065": {
+    "q": "cholera water",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Contaminated drinking water can spread cholera",
+      "दूषित पानी से हैजा फैल सकता है",
+      "ଦୂଷିତ ପାଣିରେ ହଇଜା ବ୍ୟାପିପାରେ"
+    ],
+    "answers": [
+      "Cholera bacteria enter the body through contaminated water or food.",
+      "दूषित पानी या खाने से हैजे के जीवाणु शरीर में जाते हैं।",
+      "ଦୂଷିତ ପାଣି ବା ଖାଦ୍ୟରେ ହଇଜା ଜୀବାଣୁ ଶରୀରକୁ ଯାଏ।"
+    ]
+  },
+  "in066": {
+    "q": "cholera oral vaccine",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Oral cholera vaccines help prevent cholera",
+      "मुँह से दिया जाने वाला टीका हैजे से बचाता है",
+      "ମୁହଁରେ ଦିଆଯାଉଥିବା ଟିକା ହଇଜା ରୋକିବାରେ ସାହାଯ୍ୟ କରେ"
+    ],
+    "answers": [
+      "Vaccines add protection. Safe water and sanitation are still essential.",
+      "टीके से सुरक्षा मिलती है। साफ पानी और स्वच्छता अब भी जरूरी हैं।",
+      "ଟିକା ସୁରକ୍ଷା ଦିଏ। ବିଶୁଦ୍ଧ ପାଣି ଓ ପରିମଳ ମଧ୍ୟ ଆବଶ୍ୟକ।"
+    ]
+  },
+  "in067": {
+    "q": "measles airborne",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Measles can spread through the air",
+      "खसरा हवा से फैल सकता है",
+      "ମିଳିମିଳା ବାୟୁରେ ବ୍ୟାପିପାରେ"
+    ],
+    "answers": [
+      "The virus can spread when an infected person breathes, coughs or sneezes.",
+      "साँस लेने, खाँसने या छींकने से वायरस फैल सकता है।",
+      "ଶ୍ୱାସ ନେବା, କାଶିବା ବା ଛିଙ୍କିବା ବେଳେ ଭୂତାଣୁ ବ୍ୟାପିପାରେ।"
+    ]
+  },
+  "in068": {
+    "q": "measles vaccine",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "checked": "2026-12-30",
+    "phrases": [
+      "There is no vaccine for measles",
+      "खसरे का टीका नहीं है",
+      "ମିଳିମିଳା ଟିକା ନାହିଁ"
+    ],
+    "answers": [
+      "Vaccination is an effective way to prevent measles.",
+      "खसरे से बचाव के लिए प्रभावी टीका है।",
+      "ମିଳିମିଳା ରୋକିବା ପାଇଁ ପ୍ରଭାବୀ ଟିକା ଅଛି।"
+    ]
+  },
+  "in069": {
+    "q": "chikungunya joint pain",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Chikungunya joint pain can last for months",
+      "चिकनगुनिया के बाद जोड़ों का दर्द महीनों रह सकता है",
+      "ଚିକୁନଗୁନିଆ ପରେ ଗଣ୍ଠି ଯନ୍ତ୍ରଣା ମାସ ମାସ ରହିପାରେ"
+    ],
+    "answers": [
+      "Joint pain sometimes persists long after fever settles.",
+      "बुखार उतरने के काफी बाद तक दर्द रह सकता है।",
+      "ଜ୍ୱର କମିବା ପରେ ମଧ୍ୟ ବହୁଦିନ ଯନ୍ତ୍ରଣା ରହିପାରେ।"
+    ]
+  },
+  "in070": {
+    "q": "chikungunya daytime",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Chikungunya mosquitoes bite only at night",
+      "चिकनगुनिया वाले मच्छर सिर्फ रात में काटते हैं",
+      "ଚିକୁନଗୁନିଆ ମଶା କେବଳ ରାତିରେ କାମୁଡ଼େ"
+    ],
+    "answers": [
+      "Aedes mosquitoes bite mainly during daylight. Use daytime protection too.",
+      "एडीज मच्छर अधिकतर दिन में काटते हैं। दिन में भी बचाव करें।",
+      "ଏଡିସ ମଶା ମୁଖ୍ୟତଃ ଦିନରେ କାମୁଡ଼େ। ଦିନରେ ମଧ୍ୟ ସୁରକ୍ଷା ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in071": {
+    "q": "Japanese encephalitis Culex",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Mosquitoes spread Japanese encephalitis",
+      "मच्छर जापानी इंसेफेलाइटिस फैलाते हैं",
+      "ମଶା ଜାପାନୀ ଏନସେଫାଲାଇଟିସ ବ୍ୟାପାଏ"
+    ],
+    "answers": [
+      "Infected Culex mosquitoes can transmit this virus through bites.",
+      "संक्रमित क्यूलेक्स मच्छर के काटने से वायरस फैलता है।",
+      "ସଂକ୍ରମିତ କ୍ୟୁଲେକ୍ସ ମଶା କାମୁଡ଼ିଲେ ଭୂତାଣୁ ବ୍ୟାପେ।"
+    ]
+  },
+  "in072": {
+    "q": "Japanese encephalitis vaccine",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis",
+    "checked": "2026-12-30",
+    "phrases": [
+      "A vaccine can prevent Japanese encephalitis",
+      "जापानी इंसेफेलाइटिस से टीका बचा सकता है",
+      "ଟିକା ଜାପାନୀ ଏନସେଫାଲାଇଟିସ ରୋକିପାରେ"
+    ],
+    "answers": [
+      "Effective vaccines are available for people in areas at risk.",
+      "जोखिम वाले इलाकों में प्रभावी टीके उपलब्ध हैं।",
+      "ବିପଦ ଥିବା ଅଞ୍ଚଳରେ ପ୍ରଭାବୀ ଟିକା ଉପଲବ୍ଧ।"
+    ]
+  },
+  "in073": {
+    "q": "typhoid bacterial infection",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Typhoid is caused by a virus",
+      "टाइफाइड वायरस से होता है",
+      "ଟାଇଫଏଡ ଭୂତାଣୁରୁ ହୁଏ"
+    ],
+    "answers": [
+      "Salmonella Typhi is the bacterium responsible for typhoid.",
+      "साल्मोनेला टाइफी नामक जीवाणु टाइफाइड करता है।",
+      "ସାଲମୋନେଲା ଟାଇଫି ଜୀବାଣୁ ଟାଇଫଏଡ କରେ।"
+    ]
+  },
+  "in074": {
+    "q": "typhoid contaminated water",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Unsafe water can spread typhoid",
+      "दूषित पानी टाइफाइड फैला सकता है",
+      "ଦୂଷିତ ପାଣି ଟାଇଫଏଡ ବ୍ୟାପାଇପାରେ"
+    ],
+    "answers": [
+      "Swallowing food or water containing the bacteria can cause infection.",
+      "दूषित खाने या पानी से जीवाणु शरीर में पहुँचते हैं।",
+      "ଦୂଷିତ ଖାଦ୍ୟ ବା ପାଣିରେ ଜୀବାଣୁ ଶରୀରକୁ ଯାଏ।"
+    ]
+  },
+  "in075": {
+    "q": "iodine goiter",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Iodine deficiency can cause goitre",
+      "आयोडीन की कमी से घेंघा हो सकता है",
+      "ଆୟୋଡିନ ଅଭାବରୁ ଗଳଗଣ୍ଡ ହୋଇପାରେ"
+    ],
+    "answers": [
+      "The thyroid can enlarge when iodine intake is too low.",
+      "आयोडीन कम मिलने से थायरॉइड ग्रंथि बढ़ सकती है।",
+      "ଅଳ୍ପ ଆୟୋଡିନ ମିଳିଲେ ଥାଇରଏଡ ଗ୍ରନ୍ଥି ବଢ଼ିପାରେ।"
+    ]
+  },
+  "in076": {
+    "q": "iodine thyroid function",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "The thyroid needs iodine to make hormones",
+      "थायरॉइड को हार्मोन बनाने के लिए आयोडीन चाहिए",
+      "ଥାଇରଏଡ ହରମୋନ ତିଆରି ପାଇଁ ଆୟୋଡିନ ଦରକାର"
+    ],
+    "answers": [
+      "Iodine is a building block of thyroid hormones.",
+      "आयोडीन थायरॉइड हार्मोन का जरूरी हिस्सा है।",
+      "ଆୟୋଡିନ ଥାଇରଏଡ ହରମୋନର ଆବଶ୍ୟକ ଅଂଶ।"
+    ]
+  },
+  "in077": {
+    "q": "iron vitamin C",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vitamin C improves absorption of iron from dal",
+      "विटामिन सी दाल से आयरन का अवशोषण बढ़ाता है",
+      "ଭିଟାମିନ ସି ଡାଲିରୁ ଲୌହ ଶୋଷଣ ବଢ଼ାଏ"
+    ],
+    "answers": [
+      "Vitamin C helps the gut absorb iron from plant foods.",
+      "विटामिन सी वनस्पति से मिला आयरन सोखने में मदद करता है।",
+      "ଭିଟାମିନ ସି ଉଦ୍ଭିଦଜାତ ଲୌହ ଶୋଷଣରେ ସାହାଯ୍ୟ କରେ।"
+    ]
+  },
+  "in078": {
+    "q": "lentils iron",
+    "verdict": "false",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Lentils contain no iron",
+      "दाल में आयरन नहीं होता",
+      "ଡାଲିରେ ଲୌହ ନାହିଁ"
+    ],
+    "answers": [
+      "Lentils contain plant iron. The body absorbs only part of it.",
+      "दाल में वनस्पति आयरन होता है। शरीर इसका कुछ हिस्सा सोखता है।",
+      "ଡାଲିରେ ଲୌହ ଥାଏ। ଶରୀର ତାହାର କିଛି ଅଂଶ ଶୋଷେ।"
+    ]
+  },
+  "in079": {
+    "q": "vegan vitamin B12",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vegans are at risk of vitamin B12 deficiency",
+      "वीगन लोगों में विटामिन बी12 की कमी का खतरा है",
+      "ଭେଗାନ ଲୋକଙ୍କର ଭିଟାମିନ ବି12 ଅଭାବ ଆଶଙ୍କା ଅଛି"
+    ],
+    "answers": [
+      "Unfortified plant foods generally lack B12. Reliable fortified foods or supplements matter.",
+      "सामान्य वनस्पति भोजन में बी12 नहीं होता। बी12 मिला भोजन या सप्लीमेंट उपयोगी हैं।",
+      "ସାଧାରଣ ଉଦ୍ଭିଦ ଖାଦ୍ୟରେ ବି12 ନଥାଏ। ବି12 ଯୁକ୍ତ ଖାଦ୍ୟ ବା ସପ୍ଲିମେଣ୍ଟ ଦରକାର।"
+    ]
+  },
+  "in080": {
+    "q": "vitamin B12 nerve damage",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vitamin B12 deficiency can damage nerves",
+      "विटामिन बी12 की कमी नसों को नुकसान पहुँचा सकती है",
+      "ଭିଟାମିନ ବି12 ଅଭାବ ସ୍ନାୟୁ କ୍ଷତି କରିପାରେ"
+    ],
+    "answers": [
+      "Nerve damage can occur even without anaemia. Seek medical assessment for symptoms.",
+      "एनीमिया न होने पर भी नसों को नुकसान हो सकता है। लक्षण हों तो जाँच कराएँ।",
+      "ରକ୍ତହୀନତା ବିନା ବି ସ୍ନାୟୁ କ୍ଷତି ହୋଇପାରେ। ଲକ୍ଷଣ ଥିଲେ ଡାକ୍ତର ଦେଖାନ୍ତୁ।"
+    ]
+  },
+  "in081": {
+    "q": "calcium bone health",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Calcium helps keep bones strong",
+      "कैल्शियम हड्डियाँ मजबूत रखने में मदद करता है",
+      "କ୍ୟାଲସିୟମ ହାଡ଼ ମଜବୁତ ରଖିବାରେ ସାହାଯ୍ୟ କରେ"
+    ],
+    "answers": [
+      "Bones depend on calcium for their structure and strength.",
+      "हड्डियों की बनावट और मजबूती के लिए कैल्शियम जरूरी है।",
+      "ହାଡ଼ର ଗଠନ ଓ ଦୃଢ଼ତା ପାଇଁ କ୍ୟାଲସିୟମ ଆବଶ୍ୟକ।"
+    ]
+  },
+  "in082": {
+    "q": "vitamin D calcium absorption",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vitamin D helps the body absorb calcium",
+      "विटामिन डी कैल्शियम सोखने में मदद करता है",
+      "ଭିଟାମିନ ଡି କ୍ୟାଲସିୟମ ଶୋଷଣରେ ସାହାଯ୍ୟ କରେ"
+    ],
+    "answers": [
+      "Vitamin D helps the gut absorb calcium from food.",
+      "विटामिन डी से आँत भोजन का कैल्शियम सोखती है।",
+      "ଭିଟାମିନ ଡି ସହାୟତାରେ ଅନ୍ତନଳୀ ଖାଦ୍ୟରୁ କ୍ୟାଲସିୟମ ଶୋଷେ।"
+    ]
+  },
+  "in083": {
+    "q": "vitamin D window glass",
+    "verdict": "false",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Sunlight through window glass makes vitamin D in skin",
+      "खिड़की के काँच से आती धूप त्वचा में विटामिन डी बनाती है",
+      "ଝରକା କାଚ ଦେଇ ଆସୁଥିବା ଖରା ଚର୍ମରେ ଭିଟାମିନ ଡି ତିଆରି କରେ"
+    ],
+    "answers": [
+      "Ordinary window glass blocks the UVB rays needed for skin production.",
+      "सामान्य काँच जरूरी यूवीबी किरणें रोकता है।",
+      "ସାଧାରଣ କାଚ ଆବଶ୍ୟକ ୟୁଭିବି କିରଣ ଅଟକାଏ।"
+    ]
+  },
+  "in084": {
+    "q": "vitamin D rickets",
+    "verdict": "true",
+    "source": "NIH · Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Vitamin D deficiency can cause rickets",
+      "विटामिन डी की कमी से रिकेट्स हो सकता है",
+      "ଭିଟାମିନ ଡି ଅଭାବରୁ ରିକେଟ୍ସ ହୋଇପାରେ"
+    ],
+    "answers": [
+      "Severe deficiency weakens growing bones in children.",
+      "गंभीर कमी से बच्चों की बढ़ती हड्डियाँ कमजोर होती हैं।",
+      "ଗୁରୁତର ଅଭାବରେ ଶିଶୁଙ୍କ ବଢ଼ୁଥିବା ହାଡ଼ ଦୁର୍ବଳ ହୁଏ।"
+    ]
+  },
+  "in085": {
+    "q": "exclusive breastfeeding water",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Exclusively breastfed babies under six months need extra water",
+      "छह महीने से छोटे सिर्फ स्तनपान करने वाले शिशु को अलग पानी चाहिए",
+      "ଛଅ ମାସରୁ କମ୍ କେବଳ ମାଆ କ୍ଷୀର ପିଉଥିବା ଶିଶୁକୁ ଅଲଗା ପାଣି ଦରକାର"
+    ],
+    "answers": [
+      "Breast milk normally supplies enough water. Follow medical advice for exceptions.",
+      "माँ का दूध आमतौर पर पर्याप्त पानी देता है। अपवाद में डॉक्टर की सलाह मानें।",
+      "ମାଆ କ୍ଷୀରରୁ ସାଧାରଣତଃ ଯଥେଷ୍ଟ ପାଣି ମିଳେ। ବିଶେଷ ସ୍ଥିତିରେ ଡାକ୍ତରଙ୍କ ପରାମର୍ଶ ମାନନ୍ତୁ।"
+    ]
+  },
+  "in086": {
+    "q": "complementary feeding six months",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Complementary foods should start around six months",
+      "करीब छह महीने में पूरक आहार शुरू करना चाहिए",
+      "ପ୍ରାୟ ଛଅ ମାସରେ ପରିପୂରକ ଖାଦ୍ୟ ଆରମ୍ଭ କରିବା ଦରକାର"
+    ],
+    "answers": [
+      "At this age babies need more nutrients alongside milk.",
+      "इस उम्र में दूध के साथ अतिरिक्त पोषक तत्व चाहिए।",
+      "ଏହି ବୟସରେ କ୍ଷୀର ସହ ଅଧିକ ପୋଷକ ଦରକାର।"
+    ]
+  },
+  "in087": {
+    "q": "raw milk pathogens",
+    "verdict": "false",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/food-safety/foods/raw-milk.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Fresh raw milk is always safe",
+      "ताजा कच्चा दूध हमेशा सुरक्षित है",
+      "ସତେଜ କଞ୍ଚା କ୍ଷୀର ସବୁବେଳେ ସୁରକ୍ଷିତ"
+    ],
+    "answers": [
+      "Even fresh milk can contain disease-causing germs.",
+      "ताजे कच्चे दूध में भी रोग के कीटाणु हो सकते हैं।",
+      "ସତେଜ କଞ୍ଚା କ୍ଷୀରରେ ବି ରୋଗକାରୀ ଜୀବାଣୁ ରହିପାରେ।"
+    ]
+  },
+  "in088": {
+    "q": "milk pasteurization",
+    "verdict": "true",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/food-safety/foods/raw-milk.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Pasteurization reduces disease risk from milk",
+      "पाश्चुरीकरण से दूध से होने वाली बीमारी का खतरा घटता है",
+      "ପାଶ୍ଚୁରୀକରଣ କ୍ଷୀରଜନିତ ରୋଗ ଆଶଙ୍କା କମାଏ"
+    ],
+    "answers": [
+      "Controlled heating kills harmful germs. Safe storage is still needed.",
+      "नियंत्रित ताप से हानिकारक कीटाणु मरते हैं। सुरक्षित भंडारण भी जरूरी है।",
+      "ନିୟନ୍ତ୍ରିତ ତାପରେ କ୍ଷତିକାରକ ଜୀବାଣୁ ମରନ୍ତି। ସୁରକ୍ଷିତ ସଂରକ୍ଷଣ ମଧ୍ୟ ଦରକାର।"
+    ]
+  },
+  "in089": {
+    "q": "rice bacterial spores",
+    "verdict": "true",
+    "source": "WA Department of Health",
+    "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Safe-cooling-of-cooked-rice",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Bacterial spores can survive cooking rice",
+      "चावल पकाने के बाद भी जीवाणु के बीजाणु बच सकते हैं",
+      "ଭାତ ରାନ୍ଧିବା ପରେ ବି ଜୀବାଣୁର ବୀଜାଣୁ ରହିପାରେ"
+    ],
+    "answers": [
+      "Bacillus cereus spores can survive cooking and grow if rice is left warm.",
+      "चावल गरमाहट में रखा रहे तो बचे बीजाणुओं से जीवाणु बढ़ सकते हैं।",
+      "ଉଷୁମ ଭାତ ରଖିଦେଲେ ବଞ୍ଚିଥିବା ବୀଜାଣୁରୁ ଜୀବାଣୁ ବଢ଼ିପାରେ।"
+    ]
+  },
+  "in090": {
+    "q": "reheating rice toxins",
+    "verdict": "false",
+    "source": "WA Department of Health",
+    "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Safe-cooling-of-cooked-rice",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Reheating rice left out overnight always makes it safe",
+      "रात भर बाहर रखे चावल गरम करने से हमेशा सुरक्षित हो जाते हैं",
+      "ରାତିସାରା ବାହାରେ ଥିବା ଭାତ ଗରମ କଲେ ସବୁବେଳେ ସୁରକ୍ଷିତ ହୁଏ"
+    ],
+    "answers": [
+      "Bacteria can make toxins that reheating leaves behind. Discard rice left out overnight.",
+      "गर्मी से कुछ विषैले पदार्थ नहीं हटते। रात भर बाहर रखा चावल फेंक दें।",
+      "ଗରମ କଲେ କିଛି ବିଷାକ୍ତ ପଦାର୍ଥ ରହିଯାଏ। ରାତିସାରା ବାହାରେ ଥିବା ଭାତ ଫିଙ୍ଗିଦିଅନ୍ତୁ।"
+    ]
+  },
+  "in091": {
+    "q": "areca nut oral cancer",
+    "verdict": "false",
+    "source": "IARC",
+    "url": "https://www.iarc.who.int/news-events/iarc-monographs-volume-128-acrolein-crotonaldehyde-and-arecoline/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Supari without tobacco is cancer safe",
+      "बिना तंबाकू की सुपारी से कैंसर का खतरा नहीं है",
+      "ତମାଖୁ ବିନା ଗୁଆ ଖାଇଲେ କର୍କଟ ଆଶଙ୍କା ନାହିଁ"
+    ],
+    "answers": [
+      "Areca nut itself is carcinogenic. Tobacco-free supari still carries risk.",
+      "सुपारी खुद कैंसरकारी है। तंबाकू न होने पर भी जोखिम है।",
+      "ଗୁଆ ନିଜେ କର୍କଟକାରୀ। ତମାଖୁ ବିନା ବି ଆଶଙ୍କା ଅଛି।"
+    ]
+  },
+  "in092": {
+    "q": "smokeless tobacco addiction",
+    "verdict": "true",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/tobacco/other-tobacco-products/smokeless-tobacco-health-effects.html",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Khaini can be addictive",
+      "खैनी की लत लग सकती है",
+      "ଖଇନିର ନିଶା ଲାଗିପାରେ"
+    ],
+    "answers": [
+      "Smokeless tobacco contains nicotine, which can cause dependence.",
+      "खैनी की निकोटीन लत पैदा कर सकती है।",
+      "ଖଇନିର ନିକୋଟିନ ନିର୍ଭରଶୀଳତା ସୃଷ୍ଟି କରିପାରେ।"
+    ]
+  },
+  "in093": {
+    "q": "mucormycosis transmission",
+    "verdict": "false",
+    "source": "WHO",
+    "url": "https://www.who.int/india/home/emergencies/coronavirus-disease-%28covid-19%29/mucormycosis",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Black fungus spreads from person to person",
+      "ब्लैक फंगस एक व्यक्ति से दूसरे में फैलता है",
+      "ବ୍ଲାକ ଫଙ୍ଗସ ଜଣକଠାରୁ ଅନ୍ୟକୁ ବ୍ୟାପେ"
+    ],
+    "answers": [
+      "Mucormycosis usually comes from environmental fungal spores. It is not contagious.",
+      "संक्रमण वातावरण के फफूंद बीजाणुओं से होता है। यह छूत की बीमारी नहीं है।",
+      "ପରିବେଶର କବକ ବୀଜାଣୁରୁ ସଂକ୍ରମଣ ହୁଏ। ଏହା ଛୁଆଁ ରୋଗ ନୁହେଁ।"
+    ]
+  },
+  "in094": {
+    "q": "mucormycosis diabetes",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/india/home/emergencies/coronavirus-disease-%28covid-19%29/mucormycosis",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Uncontrolled diabetes increases black fungus risk",
+      "अनियंत्रित मधुमेह से ब्लैक फंगस का खतरा बढ़ता है",
+      "ଅନିୟନ୍ତ୍ରିତ ମଧୁମେହ ବ୍ଲାକ ଫଙ୍ଗସ ଆଶଙ୍କା ବଢ଼ାଏ"
+    ],
+    "answers": [
+      "Poor glucose control, especially diabetic ketoacidosis, increases susceptibility.",
+      "शुगर नियंत्रण बिगड़ने से खासकर कीटोएसिडोसिस में जोखिम बढ़ता है।",
+      "ଶର୍କରା ନିୟନ୍ତ୍ରଣ ବିଗିଡ଼ିଲେ ବିଶେଷତଃ କିଟୋଏସିଡୋସିସରେ ବିପଦ ବଢ଼େ।"
+    ]
+  },
+  "in095": {
+    "q": "arsenic drinking water cancer",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/india/health-topics/arsenic",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Long term arsenic exposure in drinking water raises cancer risk",
+      "लंबे समय तक आर्सेनिक वाला पानी पीने से कैंसर का खतरा बढ़ता है",
+      "ଦୀର୍ଘଦିନ ଆର୍ସେନିକ ଥିବା ପାଣି ପିଇଲେ କର୍କଟ ଆଶଙ୍କା ବଢ଼େ"
+    ],
+    "answers": [
+      "Chronic exposure increases the risk of skin, lung and bladder cancers. Use tested safe water.",
+      "त्वचा, फेफड़े और मूत्राशय के कैंसर का खतरा बढ़ता है। जाँचा हुआ सुरक्षित पानी लें।",
+      "ଚର୍ମ, ଫୁସଫୁସ ଓ ମୂତ୍ରାଶୟ କର୍କଟ ଆଶଙ୍କା ବଢ଼େ। ପରୀକ୍ଷିତ ବିଶୁଦ୍ଧ ପାଣି ନିଅନ୍ତୁ।"
+    ]
+  },
+  "in096": {
+    "q": "arsenic skin lesions",
+    "verdict": "true",
+    "source": "WHO",
+    "url": "https://www.who.int/india/health-topics/arsenic",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Arsenic in groundwater can cause skin lesions",
+      "भूजल का आर्सेनिक त्वचा को नुकसान पहुँचा सकता है",
+      "ଭୂତଳ ଜଳର ଆର୍ସେନିକ ଚର୍ମ କ୍ଷତି କରିପାରେ"
+    ],
+    "answers": [
+      "Long exposure may cause changes in skin colour and thickened patches.",
+      "लंबे संपर्क से त्वचा का रंग बदल सकता है या परत मोटी हो सकती है।",
+      "ଦୀର୍ଘ ସମ୍ପର୍କରେ ଚର୍ମର ରଙ୍ଗ ବଦଳିପାରେ ବା ଚର୍ମ ମୋଟା ହୋଇପାରେ।"
+    ]
+  },
+  "in097": {
+    "q": "millets glycemic index",
+    "verdict": "limited",
+    "source": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34395493/",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Millets have a lower glycaemic index than white rice",
+      "मोटे अनाज का ग्लाइसेमिक इंडेक्स सफेद चावल से कम होता है",
+      "ମିଲେଟର ଗ୍ଲାଇସେମିକ ସୂଚକ ଧଳା ଚାଉଳଠାରୁ କମ୍"
+    ],
+    "answers": [
+      "Average values were lower in a review. The grain, milling and cooking method matter.",
+      "समीक्षा में औसत कम था। अनाज, पिसाई और पकाने से असर बदलता है।",
+      "ସମୀକ୍ଷାରେ ହାରାହାରି କମ୍ ଥିଲା। ଶସ୍ୟ, ପେଷା ଓ ରୋଷେଇ ପ୍ରଣାଳୀ ଫଳ ବଦଳାଏ।"
+    ]
+  },
+  "in098": {
+    "q": "tea iron absorption",
+    "verdict": "true",
+    "source": "ICMR–NIN",
+    "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf#page=36",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Tea with meals can reduce iron absorption",
+      "खाने के साथ चाय आयरन का अवशोषण घटा सकती है",
+      "ଖାଦ୍ୟ ସହ ଚାହା ଲୌହ ଶୋଷଣ କମାଇପାରେ"
+    ],
+    "answers": [
+      "Tea compounds bind dietary iron. Have tea between meals if iron intake is a concern.",
+      "चाय के घटक आयरन बाँधते हैं। कमी की चिंता हो तो खाने से अलग समय पर चाय लें।",
+      "ଚାହାର ଉପାଦାନ ଲୌହକୁ ବାନ୍ଧେ। ଅଭାବ ଥିଲେ ଭୋଜନରୁ ଅଲଗା ସମୟରେ ଚାହା ପିଅନ୍ତୁ।"
+    ]
+  },
+  "in099": {
+    "q": "cereal pulse protein",
+    "verdict": "true",
+    "source": "ICMR–NIN",
+    "url": "https://www.nin.res.in/downloads/DGI_Booklet_English_CMYK.pdf#page=10",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Combining dal and rice improves protein quality",
+      "दाल और चावल साथ खाने से प्रोटीन की गुणवत्ता सुधरती है",
+      "ଡାଲି ଓ ଭାତ ମିଶାଇ ଖାଇଲେ ପ୍ରୋଟିନର ଗୁଣବତ୍ତା ବଢ଼େ"
+    ],
+    "answers": [
+      "Pulses and cereals supply complementary amino acids.",
+      "दाल और अनाज के अमीनो एसिड एक दूसरे की कमी पूरी करते हैं।",
+      "ଡାଲି ଓ ଶସ୍ୟର ଆମିନୋ ଅମ୍ଳ ପରସ୍ପରର ଅଭାବ ପୂରଣ କରେ।"
+    ]
+  },
+  "in100": {
+    "q": "jaggery added sugar",
+    "verdict": "false",
+    "source": "ICMR–NIN",
+    "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf#page=111",
+    "checked": "2026-12-30",
+    "phrases": [
+      "Gur added to chai does not count as added sugar",
+      "चाय का गुड़ अतिरिक्त चीनी में नहीं गिना जाता",
+      "ଚାହାରେ ଗୁଡ଼ ମିଶାଇଲେ ତାହା ଅତିରିକ୍ତ ଚିନି ନୁହେଁ"
+    ],
+    "answers": [
+      "ICMR–NIN counts jaggery used for sweetening as added sugar.",
+      "आईसीएमआर–एनआईएन के अनुसार मिठास के लिए मिलाया गुड़ अतिरिक्त शर्करा है।",
+      "ଆଇସିଏମଆର–ଏନଆଇଏନ ଅନୁସାରେ ମିଠା ପାଇଁ ମିଶାଇଥିବା ଗୁଡ଼ ଅତିରିକ୍ତ ଶର୍କରା।"
+    ]
+  }
+}

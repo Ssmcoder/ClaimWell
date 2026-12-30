@@ -89,6 +89,7 @@ function App() {
   const controller = useRef(new AbortController()),
     dialog = useRef<HTMLDialogElement>(null),
     input = useRef<HTMLTextAreaElement>(null)
+  const [processing, setProcessing] = useState(false)
   const [online, connect] = useState(true)
   const [shared, incoming] = useState<File>()
   const w = words(lang)
@@ -249,6 +250,7 @@ function App() {
     }
   }
   function prepare(s = text) {
+    if (processing) return
     if (!s.trim()) {
       fail('Enter a health statement to check.')
       input.current?.focus()
@@ -517,11 +519,20 @@ function App() {
                     </div>
                   )}
                   {mode >= 2 && (
-                    <Media key={mode + '-' + epoch} shared={shared} mode={mode} lang={lang} onRead={update} />
+                    <Media
+                      key={mode + '-' + epoch}
+                      shared={shared}
+                      mode={mode}
+                      lang={lang}
+                      onRead={update}
+                      onBusy={setProcessing}
+                    />
                   )}
                   <div className="field">
                     <textarea
                       ref={input}
+                      readOnly={processing}
+                      aria-busy={processing}
                       aria-label={w('Health claim')}
                       rows={4}
                       spellCheck="false"
@@ -594,7 +605,7 @@ function App() {
                           {w(busy)} {w('Cancel')}
                         </button>
                       ) : (
-                        <button className="primary" onClick={() => prepare()}>
+                        <button className="primary" disabled={processing} onClick={() => prepare()}>
                           {t.action}
                           <ArrowRight />
                         </button>

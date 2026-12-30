@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { UploadCloud, RotateCw, ScanText, Volume2, LoaderCircle, Trash2 } from 'lucide-react'
-import { words } from './i18n'
+import { Capture } from './Capture'
+import { useLanguage, words } from './i18n'
 import type { Lang } from './shared'
 // Serialize requests so media and claim checks cannot receive each other's results.
 let shared: Worker | undefined, idle: number | undefined
@@ -56,9 +57,20 @@ export function compute(data: object, signal: AbortSignal, progress?: (n: number
   )
   return next
 }
-type Props = { mode: number; lang: Lang; onRead: (s: string) => void; shared?: File }
-export function Media({ mode, lang, onRead, shared }: Props) {
+type Props = {
+  mode: number
+  lang: Lang
+  onRead: (s: string) => void
+  onBusy: (b: boolean) => void
+  shared?: File
+}
+export function Media({ mode, lang, onRead, shared, onBusy }: Props) {
   const w = words(lang)
+  const { tr } = useLanguage()
+  const [locked, lock] = useState(false),
+    [speech, speak] = useState(lang === 'hi' ? 'hi' : 'en')
+  const captured = useRef<File | undefined>(undefined)
+  const selection = useRef(0)
   useEffect(() => {
     if (shared && mode === 2) select(shared)
   }, [shared])
@@ -78,6 +90,10 @@ export function Media({ mode, lang, onRead, shared }: Props) {
   const image = mode === 2,
     video = mode === 4
   const [mb, download] = useState(0)
+  useEffect(() => {
+    onBusy(locked || !!busy)
+    return () => onBusy(false)
+  }, [locked, busy, onBusy])
   useEffect(
     () => () => {
       if (preview) URL.revokeObjectURL(preview)
@@ -86,6 +102,7 @@ export function Media({ mode, lang, onRead, shared }: Props) {
   )
   useEffect(
     () => () => {
+      selection.current++
       controller.current.abort()
       ocr.current?.terminate()
     },
@@ -98,6 +115,8 @@ export function Media({ mode, lang, onRead, shared }: Props) {
     setBusy('')
   }
   function clear() {
+    selection.current++
+    captured.current = undefined
     cancel()
     fail('')
     url('')
@@ -108,9 +127,10 @@ export function Media({ mode, lang, onRead, shared }: Props) {
     chunk([])
     onRead('')
   }
-  async function select(f: File) {
-    clear()
+  async function select(f: File, auto = false, recording = false) {
     if (!f) return
+    clear()
+    const token = selection.current
     if (f.size > 1024 * 1024 * (image ? 8 : 20) || f.size < 12) {
       fail('Use a file within the size limit.')
       return
@@ -143,14 +163,18 @@ export function Media({ mode, lang, onRead, shared }: Props) {
         return
       }
     } else if (
-      !f.type.startsWith(video ? 'video/' : 'audio/') ||
+      !(f.type.startsWith('audio/') || (video && f.type.startsWith('video/'))) ||
       !(/ftyp|OggS|RIFF|ID3|\x1aE\xdf\xa3|fLaC/.test(head) || bytes[0] === 255)
     ) {
       fail('Use a supported audio or video file.')
       return
     }
+    if (token !== selection.current) return
     set(f)
-    url(URL.createObjectURL(f))
+    if (recording) captured.current = f
+    const address = URL.createObjectURL(f)
+    url(address)
+    if (auto) void read(false, f, address)
   }
   useEffect(() => {
     if (!image || !preview) return
@@ -188,8 +212,8 @@ export function Media({ mode, lang, onRead, shared }: Props) {
       Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)) * c.height,
     ]
   }
-  async function read(frame = false) {
-    if (!file) return
+  async function read(frame = false, input = file, address = preview) {
+    if (!input) return
     const ctrl = new AbortController()
     controller.current = ctrl
     fail('')
@@ -236,22 +260,63 @@ export function Media({ mode, lang, onRead, shared }: Props) {
         ocr.current = null
       } else {
         setBusy('Transcribing on this device…')
-        const media = document.getElementById('player') as HTMLMediaElement
-        if (!Number.isFinite(media.duration) || media.duration > 60)
-          throw Error('Only clips up to 60 seconds are supported.')
+        chunk([])
+        if (input !== captured.current) {
+          const duration = await new Promise<number>((resolve, reject) => {
+            const media = document.createElement('audio')
+            const timer = setTimeout(() => finish(), 9000)
+            const finish = (seconds?: number) => {
+              clearTimeout(timer)
+              ctrl.signal.removeEventListener('abort', abort)
+              media.onloadedmetadata = null
+              media.ondurationchange = null
+              media.onerror = null
+              media.removeAttribute('src')
+              media.load()
+              if (!seconds || !Number.isFinite(seconds)) reject(Error())
+              else resolve(seconds)
+            }
+            const abort = () => finish()
+            ctrl.signal.addEventListener('abort', abort, { once: true })
+            media.preload = 'metadata'
+            media.onloadedmetadata = () => {
+              if (media.duration !== Infinity) return finish(media.duration)
+              // Browser-recorded WebM can omit duration. Seek to the end of
+              // the bounded local blob and still enforce the decoded limit.
+              media.ondurationchange = () => {
+                if (Number.isFinite(media.duration)) finish(media.duration)
+              }
+              try {
+                media.currentTime = 1e8
+              } catch {
+                finish()
+              }
+            }
+            media.onerror = abort
+            media.src = address
+          })
+          if (duration > 120) throw Error('duration')
+        }
+        if (ctrl.signal.aborted) return
         const c = new AudioContext({ sampleRate: 16000 })
         let data
         try {
-          data = await c.decodeAudioData(await file.arrayBuffer())
+          data = await c.decodeAudioData(await input.arrayBuffer())
         } finally {
           await c.close()
         }
-        if (data.duration > 60) throw Error('Only clips up to 60 seconds are supported.')
-        const audio = data.getChannelData(0)
+        if (data.duration > 120) throw Error('duration')
+        if (ctrl.signal.aborted) return
+        const audio = new Float32Array(data.length)
+        for (let ch = 0; ch < data.numberOfChannels; ch++) {
+          const channel = data.getChannelData(ch)
+          for (let i = 0; i < channel.length; i++) audio[i] += channel[i] / data.numberOfChannels
+        }
         if (!audio.some((x) => Math.abs(x) > 0.007)) throw Error('No audible speech detected.')
-        const out = await compute({ audio, lang }, ctrl.signal, download)
+        const out = await compute({ audio, lang: speech }, ctrl.signal, download)
         text = out.text
-        chunk(out.chunks || [])
+        if (!ctrl.signal.aborted)
+          chunk((out.chunks || []).filter((c: any) => Number.isFinite(c.timestamp?.[0])))
       }
       if (ctrl.signal.aborted) return
       if (!text.trim() || text.length > 16000) throw Error('No usable text. Try a smaller passage.')
@@ -261,9 +326,11 @@ export function Media({ mode, lang, onRead, shared }: Props) {
       ocr.current = null
       if (!ctrl.signal.aborted)
         fail(
-          e.message?.startsWith('Only') || e.message?.startsWith('No ')
-            ? e.message
-            : 'Could not read this file locally. Paste the wording instead.',
+          e.message === 'duration'
+            ? tr('Choose a clip under two minutes.', 'दो मिनट से छोटी क्लिप चुनें।', 'ଦୁଇ ମିନିଟରୁ ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।')
+            : e.message?.startsWith('Only') || e.message?.startsWith('No ')
+              ? e.message
+              : 'Could not read this file locally. Paste the wording instead.',
         )
     } finally {
       if (!ctrl.signal.aborted) setBusy('')
@@ -271,7 +338,43 @@ export function Media({ mode, lang, onRead, shared }: Props) {
   }
   return (
     <div className="media">
-      {!file ? (
+      {!image && (
+        <>
+          <div className="speechChoice">
+            <label>
+              {tr('Spoken language', 'बोली गई भाषा', 'କଥିତ ଭାଷା')}{' '}
+              <select disabled={!!busy || locked} value={speech} onChange={(e) => speak(e.target.value)}>
+                <option value="en">{tr('English', 'अंग्रेज़ी', 'ଇଂରାଜୀ')}</option>
+                <option value="hi">{tr('Hindi', 'हिन्दी', 'ହିନ୍ଦୀ')}</option>
+              </select>
+            </label>
+            <small>
+              {tr(
+                'Up to 2 minutes · 20 MB · Processed on this device',
+                '2 मिनट तक · 20 MB · इसी डिवाइस पर',
+                '୨ ମିନିଟ ପର୍ଯ୍ୟନ୍ତ · ୨୦ MB · ଏହି ଡିଭାଇସରେ',
+              )}
+            </small>
+          </div>
+          {!file && (
+            <Capture
+              video={video}
+              lock={(value) => {
+                lock(value)
+                if (value) fail('')
+              }}
+              receive={(f, recorded) => {
+                void select(f, true, recorded)
+              }}
+              onText={(text) => {
+                fail('')
+                onRead(text)
+              }}
+            />
+          )}
+        </>
+      )}
+      {locked ? null : !file ? (
         <label
           className="drop"
           onDragOver={(e) => e.preventDefault()}
@@ -291,11 +394,9 @@ export function Media({ mode, lang, onRead, shared }: Props) {
             )}
           </strong>
           <small>
-            {w(
-              image
-                ? 'PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans'
-                : 'Up to 60 seconds · 20 MB · English or Hindi speech · Browser-supported formats',
-            )}
+            {image
+              ? w('PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans')
+              : tr('Browser-supported formats', 'ब्राउज़र द्वारा समर्थित फ़ॉर्मेट', 'ବ୍ରାଉଜର ସମର୍ଥିତ ଫର୍ମାଟ')}
           </small>
           <input
             className="sr"
@@ -308,11 +409,13 @@ export function Media({ mode, lang, onRead, shared }: Props) {
         <>
           <div className="between">
             <b>
-              {w(
-                image
-                  ? 'Drag over a region to hide it or choose a crop.'
-                  : 'Listen and verify the transcript.',
-              )}
+              {image
+                ? w('Drag over a region to hide it or choose a crop.')
+                : tr(
+                    'Check names, numbers and words like “not” in the transcript.',
+                    'टेक्स्ट में नाम, अंक और “नहीं” जैसे शब्द जाँचें।',
+                    'ଲେଖାରେ ନାମ, ସଂଖ୍ୟା ଓ “ନାହିଁ” ଭଳି ଶବ୍ଦ ଯାଞ୍ଚ କରନ୍ତୁ।',
+                  )}
             </b>
             <button onClick={clear}>
               <Trash2 /> {w('Remove')}
@@ -353,8 +456,8 @@ export function Media({ mode, lang, onRead, shared }: Props) {
                 </button>
               </div>
             </>
-          ) : video ? (
-            <video controls id="player" src={preview} />
+          ) : video && file.type.startsWith('video/') ? (
+            <video playsInline controls id="player" src={preview} />
           ) : (
             <audio id="player" controls src={preview} />
           )}
@@ -365,12 +468,12 @@ export function Media({ mode, lang, onRead, shared }: Props) {
               {w('Cancel')}
             </button>
           ) : (
-            <button className="soft" disabled={!image && lang === 'or'} onClick={() => read()}>
+            <button className="soft" onClick={() => read()}>
               {image ? <ScanText /> : <Volume2 />}
               {w(image ? 'Read screenshot' : 'Transcribe audio')}
             </button>
           )}
-          {video && !busy && (
+          {video && file.type.startsWith('video/') && !busy && (
             <>
               <button className="soft" onClick={() => read(true)}>
                 <ScanText />
@@ -398,11 +501,10 @@ export function Media({ mode, lang, onRead, shared }: Props) {
         {w(
           image
             ? 'Images stay in your browser. Check names, numbers and negations before proceeding.'
-            : lang === 'or'
-              ? 'Odia audio is unavailable. Paste a transcript.'
-              : 'Use recordings you have permission to process. Only the audio track is transcribed. Never submit a personal medical record.',
+            : 'Use recordings you have permission to process. Only the audio track is transcribed. Never submit a personal medical record.',
         )}
       </small>
+      {!image && lang === 'or' && <small>ଓଡ଼ିଆ ପାଇଁ ଲେଖା ବା ଉପଶୀର୍ଷକ ଦିଅନ୍ତୁ। ଅଡିଓ କେବଳ ହିନ୍ଦୀ ଓ ଇଂରାଜୀରେ।</small>}
       {error && (
         <p className="error" role="alert">
           {w(error)}

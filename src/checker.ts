@@ -1,3 +1,4 @@
+import { sources, sourcedId } from './sourced'
 import { glossary, regional } from './regional'
 import indian from './india.json'
 import raw from '../server/catalog.json'
@@ -48,6 +49,8 @@ const forms: Record<string, string[]> = {
   ],
   antibiotics: [
     'Do antibiotics cure colds',
+    'Can antibiotics cure a cold',
+    'Do antibiotics cure a cold',
     'Do antibiotics work for a cold',
     'Antibiotics can cure colds',
     'एंटीबायोटिक जुकाम ठीक करते हैं',
@@ -130,6 +133,19 @@ export async function browserCheck(path: string, body: any, signal?: AbortSignal
 // Suggestions contain only public terms from the glossary or visible, editable English words.
 // The confirmation screen previews exactly what will leave the device.
 const words: [RegExp, string][] = [
+  [/मेथी|ମେଥି/u, 'fenugreek'],
+  [/गिलोय|गुडूची|ଗିଲୋୟ|ଗୁଡ଼ୁଚି/u, 'Tinospora cordifolia'],
+  [/नीम|ନିମ୍ବ/u, 'neem'],
+  [/तुलसी|ତୁଳସୀ/u, 'holy basil'],
+  [/आँवला|आंवला|ଅଁଳା/u, 'amla'],
+  [/त्रिफला|ତ୍ରିଫଳା/u, 'triphala'],
+  [/ब्राह्मी|ବ୍ରାହ୍ମୀ/u, 'Bacopa monnieri'],
+  [/इसबगोल|ଇସବଗୋଲ/u, 'psyllium'],
+  [/मुलेठी|ଯଷ୍ଟିମଧୁ/u, 'licorice'],
+  [/लीवर|लिवर|यकृत|ଯକୃତ/u, 'liver'],
+  [/गर्भावस्था|ଗର୍ଭାବସ୍ଥା/u, 'pregnancy'],
+  [/टीबी|तपेदिक|ଯକ୍ଷ୍ମା|ଟିବି/u, 'tuberculosis'],
+  [/मलेरिया|ମ୍ୟାଲେରିଆ/u, 'malaria'],
   [/अदरक|ଅଦା/u, 'ginger'],
   [/मतली|उल्टी|ବାନ୍ତି/u, 'nausea'],
   [/नमक|ଲୁଣ/u, 'salt'],
@@ -161,6 +177,8 @@ export function keywords(claim: string) {
   const e = catalog.find((x) => x.id === a.match)
   if (e) return e.query
   if (['emergency', 'personal', 'urgent'].includes(a.level)) return ''
+  const ref = sourcedId(claim)
+  if (ref) return sources[ref].q
   const id = regional(claim)
   if (id) return (indian as Record<string, { q: string }>)[id].q
   const terms = (

@@ -8,7 +8,7 @@ def dates(today):
     catalog=json.loads(Path('server/catalog.json').read_text(encoding='utf8'))
     entries={r['id']:r for r in catalog}
     entries['journal-index']={'checked':json.loads(Path('server/jras.json').read_text(encoding='utf8'))['asof']}
-    for f in ('briefs','india'):
+    for f in ('briefs','india','sourced'):
         entries.update(json.loads(Path('src/'+f+'.json').read_text(encoding='utf8')))
     return [k for k,note in entries.items() if date.fromisoformat(note['checked'])+timedelta(days=76)<=today]
 

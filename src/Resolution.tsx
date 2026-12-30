@@ -9,6 +9,7 @@ import { keywords } from './checker'
 import type { Library, Result } from './shared'
 import shapes from './shapes.json'
 import { prepared } from './Answer'
+import { sourcedId } from './sourced'
 import { regional } from './regional'
 
 type Hit = ReturnType<Awaited<ReturnType<typeof indexForBrowser>>['lookup']>
@@ -31,7 +32,7 @@ export function Resolution({ online, result: r, lib, saved, save, reload }: Prop
   const ctrl = useRef(new AbortController())
   const typed = r.text.trim(),
     raw = keywords(typed)
-  const known = r.match || regional(typed)
+  const known = r.match || sourcedId(typed) || regional(typed)
   const input = /[ऀ-ॿ଀-୿]/u.test(typed) ? raw : typed
   useEffect(() => {
     // Recognized claims already have the search terms and a dated source.

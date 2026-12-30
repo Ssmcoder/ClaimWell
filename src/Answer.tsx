@@ -4,6 +4,7 @@ import type { Summary } from './verdict'
 import type { Entry } from './shared'
 import notes from './notes.json'
 import briefs from './briefs.json'
+import { sources } from './sourced'
 import india from './india.json'
 
 type Brief = {
@@ -11,11 +12,12 @@ type Brief = {
   url: string
   checked: string
   answers: string[]
+  phrases?: string[]
   verdict?: string
   more?: string
   q: string
 }
-export const prepared: Record<string, Brief> = { ...briefs, ...india }
+export const prepared: Record<string, Brief> = { ...briefs, ...india, ...sources }
 const labels: Record<string, string> = {
   'vitamin-c': 'mixed',
   antibiotics: 'false',
@@ -39,6 +41,21 @@ const labels: Record<string, string> = {
   flu: 'false',
   smoking: 'true',
 }
+export function verdictLabels(tr: (en: string, hi: string, or: string) => string): Record<string, string> {
+  return {
+    true: tr('True', 'सही', 'ସତ'),
+    false: tr('False', 'गलत', 'ଭୁଲ'),
+    mixed: tr('Misleading as stated', 'दावा भ्रामक है', 'ଦାବିଟି ଭ୍ରମାତ୍ମକ'),
+    support: tr('Likely true', 'संभवतः सही', 'ସମ୍ଭବତଃ ସତ'),
+    against: tr('Likely false', 'संभवतः गलत', 'ସମ୍ଭବତଃ ଭୁଲ'),
+    limited: tr('Possible, with limits', 'संभव है, पर सीमाएँ हैं', 'ସମ୍ଭବ, କିନ୍ତୁ ସୀମା ଅଛି'),
+    unproven: tr('Not proven', 'साबित नहीं हुआ', 'ପ୍ରମାଣିତ ନୁହେଁ'),
+    unclear: tr('Uncertain', 'अभी स्पष्ट नहीं', 'ଏବେ ସ୍ପଷ୍ଟ ନୁହେଁ'),
+    conflict: tr('Evidence is mixed', 'प्रमाण अलग-अलग हैं', 'ପ୍ରମାଣ ଭିନ୍ନ ଭିନ୍ନ'),
+    unavailable: tr('Unable to verify', 'पुष्टि नहीं हो सकी', 'ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ'),
+  }
+}
+
 type Props = {
   note?: Entry
   id: string
@@ -69,32 +86,15 @@ export function Answer({
   const used = b?.checked || note?.checked
   const age = used ? (Date.now() - Date.parse(used)) / 86400000 : Infinity
   const current = age >= -1 && age < 90
-  const titles: Record<string, string> = {
-    true: tr('True', 'सही', 'ସତ'),
-    false: tr('False', 'गलत', 'ଭୁଲ'),
-    mixed: tr('Misleading as stated', 'दावा भ्रामक है', 'ଦାବିଟି ଭ୍ରମାତ୍ମକ'),
-    support: tr('Likely true', 'संभवतः सही', 'ସମ୍ଭବତଃ ସତ'),
-    against: tr('Likely false', 'संभवतः गलत', 'ସମ୍ଭବତଃ ଭୁଲ'),
-    limited: tr('Possible, with limits', 'संभव है, पर सीमाएँ हैं', 'ସମ୍ଭବ, କିନ୍ତୁ ସୀମା ଅଛି'),
-    unproven: tr('Not proven', 'साबित नहीं हुआ', 'ପ୍ରମାଣିତ ନୁହେଁ'),
-    unclear: tr('Uncertain', 'अभी स्पष्ट नहीं', 'ଏବେ ସ୍ପଷ୍ଟ ନୁହେଁ'),
-    conflict: tr('Evidence is mixed', 'प्रमाण अलग-अलग हैं', 'ପ୍ରମାଣ ଭିନ୍ନ ଭିନ୍ନ'),
-    unavailable: tr('Unable to verify', 'पुष्टि नहीं हो सकी', 'ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ'),
-  }
+  const titles = verdictLabels(tr)
   const problem = off || failed
+  const prior = b?.verdict || labels[id]
   const recentConflict =
     summary.key === 'mixed' ||
     (current &&
-      ((labels[id] === 'true' && summary.key === 'against') ||
-        (labels[id] === 'false' && summary.key === 'support')))
+      ((prior === 'true' && summary.key === 'against') || (prior === 'false' && summary.key === 'support')))
   const fixed = current && !recentConflict
-  const verdict = recentConflict
-    ? 'conflict'
-    : fixed
-      ? b?.verdict || labels[id]
-      : problem
-        ? 'unavailable'
-        : summary.key
+  const verdict = recentConflict ? 'conflict' : fixed ? prior : problem ? 'unavailable' : summary.key
   const direct = verdict === 'support' || verdict === 'against'
   const causes: Record<string, string> = {
     single: tr(

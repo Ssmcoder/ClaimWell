@@ -584,3 +584,112 @@ html:not(:lang(en)) .sample span {
   font-weight: 600;
   color: #164d44;
 }
+.speechChoice,
+.captureActions,
+.recording .row,
+.importBox .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.speechChoice {
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+.speechChoice select {
+  border: 1px solid #bdd4cd;
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: white;
+  color: #163c35;
+  font: inherit;
+}
+.capture {
+  margin-bottom: 12px;
+}
+.importBox {
+  border: 1px solid #c5e0d7;
+  background: #f3faf7;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+.importBox label,
+.captionPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+  color: #115748;
+}
+.importBox label {
+  margin-bottom: 8px;
+}
+.importBox svg,
+.captionPick svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.importBox input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #aacdc1;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font: inherit;
+  color: #143e36;
+}
+.importBox small {
+  display: block;
+  margin-top: 8px;
+}
+.importBox p {
+  font-size: 0.9rem;
+}
+.captionPick {
+  cursor: pointer;
+  padding: 10px;
+  font-size: 0.92rem;
+  border-radius: 10px;
+}
+.captionPick:hover,
+.captionPick:focus-within {
+  background: #e3f4eb;
+  outline: 2px solid #13735b;
+}
+.recording {
+  padding: 12px;
+  background: #eff7f5;
+  border-radius: 12px;
+}
+.recording .timer {
+  font-variant-numeric: tabular-nums;
+  color: #ac2e34;
+}
+.capture .recording video {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 10px;
+  background: #142724;
+}
+.captureActions button,
+.importBox button {
+  margin: 0;
+}
+@media (max-width: 540px) {
+  .importBox .row > * {
+    width: 100%;
+    justify-content: center;
+  }
+  .captureActions {
+    gap: 4px;
+  }
+  .speechChoice {
+    gap: 6px;
+  }
+}
