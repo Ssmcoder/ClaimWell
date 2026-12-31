@@ -16,8 +16,13 @@ def allowed_source(s):
 assert len(CAT)==len(CATALOG)
 assert all(c['sources'] and all(allowed_source(s) for s in c['sources']) for c in CATALOG)
 ALIASES={norm(a):i for i,c in CAT.items() for a in [c['title'],*c['aliases']]}
-PII=re.compile(r"[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[ \-().]?){8,16}|https?://\S+|(?:\b(?:(?:my name is|my address is)\s+|(?:patient name|address|name|patient id|mrn|aadhaar)\b\s*[:=]\s*|(?:mrn|aadhaar|patient id)\s+(?=\d)))[^,.;\n]+",re.I)
-def redact(t):return PII.sub('[removed]',t)
+REDACTION=json.loads(Path(__file__).with_name('redact.json').read_text(encoding='utf8'))
+PII=[re.compile(pattern,re.I) for pattern in REDACTION['patterns']]
+NAMES=re.compile(REDACTION['names'])
+def redact(t):
+    for pattern in PII:
+        t=pattern.sub('[removed]', t)
+    return NAMES.sub('[removed]', t)
 def split_claims(t):
     # Preserve negation and reported speech. Only split at real punctuation or an explicit clause boundary.
     chunks=[s.strip(' •\t-') for s in re.split(r'[.!?।]+(?=\s|$)|[\n;]+|,\s+(?=(?:then\s+)?(?:stop|discontinue|skip|replace)\b)',t,flags=re.I) if s.strip(' •\t-')]

@@ -65,13 +65,15 @@ def err(msg,code=400):return JSONResponse({'detail':msg},status_code=code,header
 async def shield(req:Request,call_next):
     host=req.headers.get('host','')
     if not re.fullmatch(r'(?:localhost|127\.0\.0\.1)(?::\d{1,5})?',host):return err('Use the local application address.',403)
-    api=req.url.path.startswith('/v1/') or req.url.path=='/api/research'
+    api=req.url.path.startswith('/v1/') or req.url.path.startswith('/api/')
     if api:
+        if req.url.path in ('/api/analyze','/api/research','/api/media') and req.method!='POST':
+            return err('POST required.',405)
         if req.headers.get('sec-fetch-site')=='cross-site' or req.headers.get('origin',str(req.base_url).rstrip('/'))!=str(req.base_url).rstrip('/'):return err('Cross-origin request refused.',403)
         if req.method not in ('GET','HEAD'):
             if req.headers.get('x-claimwell')!='1' or req.headers.get('content-type','').split(';')[0]!='application/json':return err('JSON required.',415)
             length=req.headers.get('content-length','')
-            if not length.isdecimal() or int(length)>110000 or 'transfer-encoding' in req.headers:return err('Request too large.',413)
+            if not length.isdecimal() or len(length)>8 or int(length) > ({'/api/analyze':8192,'/api/media':4_000_000}.get(req.url.path,110000)) or 'transfer-encoding' in req.headers:return err('Request too large.',413)
         if limit('all',500):return err('Too many requests. Retry in a minute.',429)
         sid=req.cookies.get('cw','')
         req.state.sid=sid if re.fullmatch(r'[a-zA-Z0-9_-]{43}',sid) else secrets.token_urlsafe(32)
@@ -79,6 +81,18 @@ async def shield(req:Request,call_next):
     if api and req.cookies.get('cw')!=req.state.sid:response.set_cookie('cw',req.state.sid,httponly=True,samesite='strict',path='/v1')
     response.headers.update({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store' if api else 'no-cache','Permissions-Policy':'camera=(), microphone=(self), display-capture=(), geolocation=(), payment=()','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
     return response
+@app.post('/api/media')
+async def public_media(req: Request):
+    from .media import dispatch
+    code,data=await asyncio.to_thread(dispatch,await req.body())
+    return JSONResponse(data,status_code=code)
+
+@app.post('/api/analyze')
+async def public_analysis(req: Request):
+    from .analyze import dispatch
+    code,data=await asyncio.to_thread(dispatch,await req.body())
+    return JSONResponse(data,status_code=code)
+
 @app.post('/api/research')
 async def public_search(req: Request):
     from .gateway import dispatch
@@ -97,7 +111,7 @@ class Batch(Intake):
     confirmed:bool=False
     region:Literal['unknown','IN','other']='unknown'
 class URL(Strict):
-    url:str=Field(min_length=10,max_length=480)
+    url:str=Field(min_length=10,max_length=4096)
 class Query(Strict):
     topic:str
     keywords:str=Field(default='',max_length=90)
@@ -150,7 +164,7 @@ def visible(entry,rows=None):
 @app.get('/v1/library')
 def library():
     audits=_all_audits()
-    return {'entries':[visible(c,audits.get((c['id'],p.digest(c)),[])) for c in p.CATALOG],'topics':net.TOPICS,'hosts':sorted(net.HOSTS),'mode':'local_preview','instant':now()}
+    return {'entries':[visible(c,audits.get((c['id'],p.digest(c)),[])) for c in p.CATALOG],'topics':net.TOPICS,'hosts':[],'mode':'local_preview','instant':now()}
 @app.get('/v1/library/{slug}')
 def entry(slug:str):
     if slug not in p.CAT:raise HTTPException(404)

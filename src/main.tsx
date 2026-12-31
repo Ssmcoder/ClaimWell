@@ -1,4 +1,5 @@
-import { keywords, statements } from './checker'
+import { request } from './analysis'
+import { Consent, Privacy } from './Consent'
 import { poisonMention } from './safety'
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -46,7 +47,7 @@ import { VoiceButton } from './VoiceButton'
 import { Safety, SourceNote, LibraryView, Method, Examples, Report } from './Evidence'
 import { desk } from './shared'
 import { Live } from './Live'
-import { Resolution } from './Resolution'
+import { Resolution, exactNote } from './Resolution'
 import { Locale, words, initial } from './i18n'
 const Desk = desk ? React.lazy(() => import('./Staff').then((m) => ({ default: m.Staff }))) : null
 import './style.css'
@@ -63,6 +64,7 @@ function App() {
   const [mode, tab] = useState(0),
     [text, write] = useState(''),
     [url, link] = useState(''),
+    [exclude, setExclude] = useState(''),
     [parts, edit] = useState<string[]>([]),
     [selected, select] = useState<number[]>([]),
     [batch, show] = useState<Batch>(),
@@ -89,7 +91,7 @@ function App() {
     dialog = useRef<HTMLDialogElement>(null),
     input = useRef<HTMLTextAreaElement>(null)
   const [processing, setProcessing] = useState(false)
-  const [online, connect] = useState(true)
+  const [aiConsent, allowAI] = useState(false)
   const [shared, incoming] = useState<File>()
   const w = words(lang)
   const t = copy[lang],
@@ -230,10 +232,12 @@ function App() {
     stop()
     window.speechSynthesis?.cancel()
     incoming(undefined)
+    allowAI(false)
     edit([])
     select([])
     write('')
     link('')
+    setExclude('')
     show(undefined)
     risk('low')
     tab(0)
@@ -247,6 +251,8 @@ function App() {
     nav('check')
   }
   function update(s: string) {
+    risk('low')
+    if (!s.trim()) setExclude('')
     write(s)
     fail('')
   }
@@ -274,15 +280,41 @@ function App() {
           e.message === 'shorter'
             ? 'Please use a shorter passage.'
             : title === 'Reading article…'
-              ? 'Article unavailable. Use an approved public URL or paste a short passage.'
-              : 'Could not complete this step.',
+              ? 'Article unavailable. Paste the article text instead.'
+              : title === 'Finding health claims…'
+                ? 'Analysis unavailable, try again'
+                : 'Could not complete this step.',
         )
     } finally {
       if (!c.signal.aborted) wait('')
     }
   }
+  function extracted(data: { claims?: string[]; emergency?: boolean }, original = '') {
+    if (data.emergency) {
+      risk('emergency')
+      return
+    }
+    const claims = (data.claims || []).map(scrub)
+    if (!claims.length) {
+      fail('This is not medically associated.')
+      return
+    }
+    write(original || claims.join('\n'))
+    edit(claims)
+    select(claims.map((_, i) => i))
+    window.scrollTo(0, 0)
+  }
+  function extractText(value: string) {
+    if (!value.trim() || localLevel(value) === 'emergency' || level === 'emergency') return
+    allowAI(true)
+    task('Finding health claims…', async (signal) => {
+      const original = scrub(value)
+      const data = await request('media', { text: original }, signal)
+      if (!signal.aborted) extracted(data, original)
+    })
+  }
   function prepare(s = text, fastPath = false) {
-    if (processing && !fastPath) return
+    if ((processing || busy || level === 'emergency') && !fastPath) return
     if (!s.trim()) {
       fail('Enter a health statement to check.')
       input.current?.focus()
@@ -290,6 +322,10 @@ function App() {
     }
     if (localLevel(s) === 'emergency') {
       write(s)
+      return
+    }
+    if (!desk && mode !== 0 && !fastPath) {
+      if (aiConsent) extractText(s)
       return
     }
     task('Finding statements…', async (signal) => {
@@ -315,7 +351,7 @@ function App() {
         !desk &&
         (fastPath || mode === 0) &&
         d.count === 1 &&
-        d.claims[0].length <= 4000 &&
+        [...d.claims[0]].length <= 1000 &&
         (fastPath || s === text) &&
         !s.includes('[removed]') &&
         scrub(s) === s
@@ -357,7 +393,9 @@ function App() {
     })
   }
   function example(e: Entry) {
-    if (processing) return
+    if (processing || busy) return
+    setExclude('')
+    risk('low')
     tab(0)
     link('')
     const q = lang === 'en' ? e.title : e[lang]
@@ -389,31 +427,19 @@ function App() {
     fail('')
   }
   const immediate = localLevel(text + '\n' + parts.join('\n'))
-  const warning = batch?.level || immediate
+  const warning =
+    level === 'emergency' ? level : immediate === 'emergency' ? immediate : batch?.level || immediate
   const danger = warning === 'emergency'
   const poisoning = poisonMention(text + ' ' + parts.join(' '))
-  const canSearch = !desk && !['emergency', 'urgent', 'personal'].includes(warning)
-  const searches = canSearch
-    ? (reviewing ? selected.map((i) => parts[i]) : statements(text).slice(0, 5))
-        .filter(Boolean)
-        .map(keywords)
-        .filter(Boolean)
-    : []
-  const sharing = canSearch && (
+  const sharing = !desk && !danger && (
     <div className="searchNotice">
-      <label>
-        <input type="checkbox" checked={online} onChange={(e) => connect(e.target.checked)} />
-        {w('Automatically check current research')}
-      </label>
-      {online && (!text.trim() || searches.length > 0) ? (
-        <small>
-          {w(
-            'Checking sends the keywords below and related public topics to medical indexes. Remove names and private details.',
-          )}{' '}
-          {searches.length > 0 && <strong lang="en">{searches.join(' · ')}</strong>}
-        </small>
-      ) : (
-        <small>{w('Local sources only. No live updates.')}</small>
+      {w(
+        'AI checks send text to Google Gemini. On the free tier Google may use it to improve its products. Remove personal details first.',
+      )}
+      {aiConsent && (
+        <button className="link" onClick={() => allowAI(false)}>
+          {w('Withdraw AI consent')}
+        </button>
       )}
     </div>
   )
@@ -515,6 +541,7 @@ function App() {
                       key={i}
                       onClick={() => {
                         stop()
+                        if (mode !== i) link('')
                         tab(i)
                         fail('')
                         risk('low')
@@ -534,6 +561,8 @@ function App() {
                           type="url"
                           aria-label={w('Article address')}
                           placeholder="https://www.nhs.uk/…"
+                          maxLength={4096}
+                          disabled={!!busy}
                           value={url}
                           onChange={(e) => link(e.target.value)}
                         />
@@ -542,26 +571,33 @@ function App() {
                           disabled={!url.trim() || !!busy}
                           onClick={() =>
                             task('Reading article…', async (signal) => {
-                              const d = await api('articles', { url: url.trim() }, 'POST', '', signal)
-                              if (!signal.aborted) update(d.text)
+                              const d = await request('media', { article: url.trim() }, signal)
+                              if (signal.aborted) return
+                              if (d.emergency) return risk('emergency')
+                              update(d.text)
+                              setExclude(d.exclude)
                             })
                           }
                         >
                           {w('Read article')}
                         </button>
                       </div>
-                      <details>
-                        <summary>{w('Supported sites and privacy')}</summary>
+                      <small>
                         {w(
-                          'Fetching contacts the publisher. Paste a passage instead for other sites, social media and private or signed links. Supported hosts include',
-                        )}{' '}
-                        {lib.hosts.join(', ')}.
-                      </details>
+                          'Use a public HTTPS page. The host contacts the publisher. If access is blocked, paste the article text below.',
+                        )}
+                      </small>
                     </div>
                   )}
                   {mode === 2 && (
                     <Screenshot
                       key={mode + '-' + epoch}
+                      disabled={!!busy || danger}
+                      onExtract={(data) => {
+                        allowAI(true)
+                        setExclude('')
+                        extracted(data)
+                      }}
                       shared={shared}
                       onSharedUsed={() => incoming(undefined)}
                       lang={lang}
@@ -573,7 +609,7 @@ function App() {
                     <textarea
                       ref={input}
                       data-claimwell-input="1"
-                      readOnly={processing}
+                      readOnly={processing || !!busy}
                       aria-busy={processing}
                       aria-label={w('Health claim')}
                       rows={4}
@@ -606,11 +642,7 @@ function App() {
                       {text ? (
                         <button
                           disabled={processing}
-                          onClick={() => {
-                            write('')
-                            risk('low')
-                            fail('')
-                          }}
+                          onClick={() => update('')}
                         >
                           <X />
                           {w('Clear text')}
@@ -647,24 +679,29 @@ function App() {
                     </small>
                   )}
                   {sharing}
-                  {!danger && (
-                    <div className="between submit">
-                      <button className="privacy" onClick={() => modal('privacy')}>
-                        <LockKeyhole />
-                        {t.privacy}
-                      </button>
-                      {busy ? (
-                        <button onClick={stop}>
-                          <LoaderCircle className="spin" />
-                          {w(busy)} {w('Cancel')}
+                  {danger && level === 'emergency' && <button onClick={clear}>{w('Delete check')}</button>}
+                  {!desk && mode !== 0 && text.trim() && !aiConsent && !danger && !busy && !processing ? (
+                    <Consent onAgree={() => extractText(text)} />
+                  ) : (
+                    !danger && (
+                      <div className="between submit">
+                        <button className="privacy" onClick={() => modal('privacy')}>
+                          <LockKeyhole />
+                          {t.privacy}
                         </button>
-                      ) : (
-                        <button className="primary" disabled={processing} onClick={() => prepare()}>
-                          {t.action}
-                          <ArrowRight />
-                        </button>
-                      )}
-                    </div>
+                        {busy ? (
+                          <button onClick={stop}>
+                            <LoaderCircle className="spin" />
+                            {w(busy)} {w('Cancel')}
+                          </button>
+                        ) : (
+                          <button className="primary" disabled={processing} onClick={() => prepare()}>
+                            {!desk && mode !== 0 ? w('Find health claims') : t.action}
+                            <ArrowRight />
+                          </button>
+                        )}
+                      </div>
+                    )
                   )}
                 </div>
               </div>
@@ -751,6 +788,11 @@ function App() {
                           onChange={(e) => edit(parts.map((x, j) => (j === i ? e.target.value : x)))}
                         />
                       </div>
+                      {[...v].length > 1000 && (
+                        <p className="error">
+                          {w('Each claim must be 1,000 characters or fewer. Split or shorten it.')}
+                        </p>
+                      )}
                       <div className="row mini">
                         <button onClick={() => restructure(i, 'split')}>
                           <Split />
@@ -792,7 +834,7 @@ function App() {
                       className="primary"
                       disabled={
                         !selected.length ||
-                        selected.some((i) => !parts[i]?.trim() || parts[i].length > 4000) ||
+                        selected.some((i) => !parts[i]?.trim() || [...parts[i]].length > 1000) ||
                         !!busy
                       }
                       onClick={run}
@@ -814,6 +856,9 @@ function App() {
                         </>
                       )}
                     </small>
+                    {!desk && !aiConsent && batch.claims.some((r) => !exactNote(r, lib)) && (
+                      <Consent onAgree={() => allowAI(true)} />
+                    )}
                     {batch.claims.map((r, i) => {
                       const note =
                         batch.level === 'emergency' || batch.level === 'personal'
@@ -828,9 +873,11 @@ function App() {
                             {w('Statement')} {i + 1}
                           </div>
                           <blockquote>{r.text}</blockquote>
-                          {!desk && !['emergency', 'urgent', 'personal'].includes(batch.level) ? (
+                          {!desk && batch.level !== 'emergency' ? (
                             <Resolution
-                              online={online}
+                              consent={aiConsent}
+                              exclude={exclude}
+                              region={region}
                               key={r.text}
                               result={r}
                               lib={lib}
@@ -1051,16 +1098,7 @@ function App() {
             </>
           ) : (
             <>
-              <p>
-                {w(
-                  'Text and screenshots stay on this device until you check. If you choose browser dictation, your browser may send speech to its provider. Private dictation keeps speech on this device. Results clear after 30 minutes. Language and saved topics stay in this browser.',
-                )}
-              </p>
-              <p>
-                {w(
-                  'Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.',
-                )}
-              </p>
+              <Privacy />
               <button
                 className="soft"
                 onClick={() => {

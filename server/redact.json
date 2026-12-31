@@ -1,0 +1,10 @@
+{
+  "patterns": [
+    "[\\w.+-]+@[\\w.-]+\\.\\w+|https?://\\S+|(?:\\+?[0-9०-९୦-୯][ \\-().]?){8,16}",
+    "\\b(?:my address is\\s+|address\\s*[:=]\\s*)[^,.;\\n]+",
+    "\\b(?:(?:my name is|patient name is|patient named|my full name is|my name's)\\s+|(?:patient name|name)\\s*[:=]\\s*|(?:dr|mrs?|ms)\\.?\\s+)[a-z'-]+(?:\\s+(?!(?:and|is|has|have|takes?|had|with|was|says?|suffers?|needs?|asked|can|should|i|my|age|aged|id|reports?|told)\\b)[a-z'-]+){0,2}",
+    "\\b(?:patient\\s*id|id|mrn|aadhaar|aadhar|abha|pan card|uhid|passport|phone|mobile)\\b\\s*(?:no\\.?|number)?\\s*[:=#-]?\\s*(?=[a-z0-9०-९୦-୯-]*[0-9०-९୦-୯])[a-z0-9०-९୦-୯-]+|\\b[a-z]{5}[0-9]{4}[a-z]\\b",
+    "(?:मेरा नाम|रोगी का नाम|मरीज़ का नाम|ମୋ ନାମ|ମୋ ନାଁ)\\s*[:=]?\\s*[^\\s,.;।]+(?:\\s+(?!(?:है|को|और|हूँ|ଓ|ଅଟେ|ମୋତେ))[^\\s,.;।]+)?"
+  ],
+  "names": "\\b(?:[Ii] am |[Ii]['’]m |[Tt]his is |[Pp]atient )?[A-Z][a-z]+(?: [A-Z][a-z]+){1,2}(?=\\s*(?:[,:]|(?:has|had|is taking|was diagnosed|suffers|takes|asked|says|needs|reports)\\b))|\\b[A-Z][a-z]+(?= (?:was diagnosed|suffers from|is taking|takes [0-9]|reports a|has (?:a |an |diabetes|pain|fever|cancer)))|\\b(?:I am|I['’]m|This is|Patient)\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?(?=\\s*(?:[,.;:]|$|and\\b|with\\b))"
+}

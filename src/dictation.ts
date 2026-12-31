@@ -1,7 +1,7 @@
 import type { Lang } from './shared'
 
 // Shruti's Hindi pack also has a dedicated English decoder tag.
-export const packFor = (language: Lang) => language === 'or' ? 'or' : 'hi'
+export const packFor = (language: Lang) => (language === 'or' ? 'or' : 'hi')
 
 export function appendPhrase(draft: string, phrase: string) {
   const words = phrase.trim()
@@ -17,20 +17,28 @@ export class Phrases {
   private frames: Float32Array[] = []
   private voiced = 0
   private quiet = 0
+  private noise = 0.0008
+  private measured = 0
   push(frame: Float32Array) {
     let energy = 0
     for (const sample of frame) energy += sample * sample
-    if (energy / frame.length >= 0.002 ** 2) {
+    const rms = Math.sqrt(energy / frame.length)
+    // Estimate the room floor from quiet frames, without treating ordinary
+    // speech at microphone start as the noise baseline.
+    if (this.measured++ < 8 && rms < 0.012) this.noise = Math.max(this.noise, rms)
+    if (rms >= Math.max(0.0015, Math.min(0.025, this.noise * 2.5))) {
       this.voiced++
       this.quiet = 0
-    } else this.quiet++
+    } else {
+      this.quiet++
+      this.noise = this.noise * 0.94 + rms * 0.06
+    }
     this.frames.push(frame)
     if (!this.voiced && this.frames.length > 6) this.frames.shift()
-    if (this.frames.length >= 375 || (this.voiced && this.quiet >= (this.frames.length > 300 ? 10 : 18)))
-      return this.finish()
+    if (this.frames.length >= 100 || (this.voiced && this.quiet >= 18)) return this.finish()
   }
   get silent() {
-    return this.quiet >= 250
+    return this.quiet >= 750
   }
   finish() {
     const frames = this.frames
@@ -47,7 +55,7 @@ export class Phrases {
 // Offline rendering applies the browser's anti-aliasing filter before downsampling.
 export async function to16k(input: Float32Array<ArrayBuffer>, rate: number) {
   if (rate === 16000) return input
-  const render = new OfflineAudioContext(1, Math.round(input.length * 16000 / rate), 16000)
+  const render = new OfflineAudioContext(1, Math.round((input.length * 16000) / rate), 16000)
   const source = render.createBufferSource()
   const buffer = render.createBuffer(1, input.length, rate)
   buffer.copyToChannel(input, 0)

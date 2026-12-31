@@ -15,19 +15,7 @@ export const library: Library = {
   entries: catalog,
   topics: Object.fromEntries(catalog.map((e) => [e.id, e.query])),
   instant: '',
-  hosts: [
-    'www.cdc.gov',
-    'www.who.int',
-    'www.nhs.uk',
-    'www.icmr.gov.in',
-    'www.nin.res.in',
-    'ods.od.nih.gov',
-    'www.nccih.nih.gov',
-    'www.cancer.gov',
-    'www.nhlbi.nih.gov',
-    'medlineplus.gov',
-    'www.cancerresearchuk.org',
-  ],
+  hosts: [],
 }
 export function title(e: Entry, l: Lang) {
   return l === 'en' ? e.title : e[l]

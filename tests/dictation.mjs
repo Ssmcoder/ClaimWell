@@ -29,6 +29,8 @@ const frame = v => new Float32Array(640).fill(v)
 test('silence and isolated microphone noise do not trigger a transcript', () => {
   const s = new Phrases()
   for (let i = 0; i < 250; i++) assert.equal(s.push(frame(0)), undefined)
+  assert.equal(s.silent, false)
+  for (let i = 250; i < 750; i++) assert.equal(s.push(frame(0)), undefined)
   assert.ok(s.silent)
   s.push(frame(0.4))
   assert.equal(s.silent, false)
@@ -53,7 +55,8 @@ test('long uninterrupted speech is bounded without repeating frames', () => {
     const part = s.push(frame(.1))
     if (part) phrases.push(part.length)
   }
-  assert.deepEqual(phrases, [240000, 240000])
+  assert.deepEqual(phrases, Array(7).fill(64000))
+  assert.equal(s.finish().length, 52 * 640)
 })
 
 test('worklet emits 40 ms mono packets at the actual microphone rate', async () => {
@@ -80,4 +83,12 @@ test('camera and screen capture disabled and only images accepted by share targe
   assert.match(policy, /camera=\(\), microphone=\(self\), display-capture=\(\)/)
   const app = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'))
   assert.deepEqual(app.share_target.params.files[0].accept, ['image/png','image/jpeg','image/webp'])
+})
+
+test('adaptive threshold rejects steady room noise but retains speech', () => {
+  const s = new Phrases()
+  for (let i = 0; i < 120; i++) assert.equal(s.push(frame(.006)), undefined)
+  assert.equal(s.finish(), undefined)
+  for (let i = 0; i < 12; i++) s.push(frame(.06))
+  assert.equal(s.finish().length, 12 * 640)
 })

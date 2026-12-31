@@ -1,6 +1,8 @@
 import os,sys,socket,threading,webbrowser,uvicorn
 from server.app import app,TOKEN,BASE
 if __name__=='__main__':
+    from dotenv import load_dotenv
+    load_dotenv(BASE / '.env', interpolate=False)
     if not (BASE/'dist'/'index.html').exists():sys.exit('Missing built UI. Run npm ci followed by npm run build.')
     port=int(os.getenv('CW_PORT','8743'))
     url=f'http://127.0.0.1:{port}/'

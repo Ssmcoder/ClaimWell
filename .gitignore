@@ -16,3 +16,4 @@ work/
 docs/BUILD-SPEC.md
 docs/RESEARCH.html
 *.sqlite*
+!.env.example

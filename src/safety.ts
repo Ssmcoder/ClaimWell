@@ -1,3 +1,4 @@
+import redaction from '../server/redact.json' with { type: 'json' }
 import danger from '../server/danger.json' with { type: 'json' }
 export function poisonMention(raw: string) {
   return new RegExp(danger.poison, 'iu').test(raw.normalize('NFKC'))
@@ -57,9 +58,9 @@ export function localLevel(raw: string) {
     return 'caution'
   return 'low'
 }
+const identifiers = redaction.patterns.map((pattern) => new RegExp(pattern, 'giu'))
+const names = new RegExp(redaction.names, 'gu')
 export function scrub(s: string) {
-  return s.replace(
-    /[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[ \-().]?){8,16}|https?:\/\/\S+|(?:\b(?:(?:my name is|my address is)\s+|(?:patient name|address|name|patient id|mrn|aadhaar)\b\s*[:=]\s*|(?:mrn|aadhaar|patient id)\s+(?=\d)))[^,.;\n]+/giu,
-    '[removed]',
-  )
+  for (const pattern of identifiers) s = s.replace(pattern, '[removed]')
+  return s.replace(names, '[removed]')
 }

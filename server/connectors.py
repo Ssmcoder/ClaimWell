@@ -1,51 +1,153 @@
-"""Read-only research adapters. No upload paths, arbitrary redirects or raw search strings."""
+"""Read-only research adapters and bounded public HTTPS imports."""
 import asyncio, time, html, os, re, socket, ssl, http.client, ipaddress
 from collections import OrderedDict
-from urllib.parse import urlsplit, urlencode
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit, urlencode, quote, unquote, urljoin, parse_qsl
 import httpx
 from bs4 import BeautifulSoup
 from .policy import CAT, redact
 
-HOSTS={'www.cdc.gov','www.who.int','www.nhs.uk','www.icmr.gov.in','www.nin.res.in','ods.od.nih.gov','www.nccih.nih.gov','www.cancer.gov','www.nhlbi.nih.gov','medlineplus.gov','www.cancerresearchuk.org'}
+DNS = ThreadPoolExecutor(max_workers=8)
+IMAGE_TYPES = {'image/png', 'image/jpeg', 'image/webp'}
+
+
+def public_ip(value):
+    ip = ipaddress.ip_address(value)
+    if ip.version == 6:
+        if ip.ipv4_mapped:
+            return public_ip(ip.ipv4_mapped)
+        if ip.sixtofour or ip.teredo or ip.is_site_local or ip.is_reserved:
+            return False
+    return ip.is_global and not ip.is_multicast and not ip.is_unspecified
+
+
 def article_parts(url):
-    u=urlsplit(url.strip())
-    if u.scheme!='https' or u.netloc not in HOSTS or u.query or u.fragment or '..' in u.path or not re.fullmatch(r'/[A-Za-z0-9./_-]{1,380}',u.path):
-        raise ValueError('Use a public article address from the listed sites, without tracking or query parameters.')
-    return u.hostname,u.path
-def article(url):
-    host,path=article_parts(url)
-    ips=sorted({r[4][0] for r in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)},key=lambda ip:(ipaddress.ip_address(ip).version,ip))
-    if not ips or any(not ipaddress.ip_address(ip).is_global or ipaddress.ip_address(ip).is_multicast for ip in ips):raise ValueError('Restricted address.')
-    deadline=time.monotonic()+9
-    last_err=None
-    buf=None
-    for ip in ips:
-        remaining=deadline-time.monotonic()
-        if remaining<=0:break
-        raw=None
-        conn=http.client.HTTPSConnection(host,443,timeout=min(6,remaining))
+    if not isinstance(url, str) or len(url) > 4096 or re.search(r'[\x00-\x20\x7f\\]', url):
+        raise ValueError('Invalid address')
+    u = urlsplit(url)
+    if (u.scheme != 'https' or not u.hostname or u.username is not None
+            or u.port not in (None, 443) or '%' in u.netloc or '..' in unquote(u.path).split('/')):
+        raise ValueError('Public HTTPS only')
+    host = u.hostname.encode('idna').decode('ascii').rstrip('.')
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        if ('.' not in host or host.endswith(('.local', '.localhost', '.internal'))
+                or not re.fullmatch(r'[a-z0-9.-]+', host) or host.rsplit('.', 1)[1].isdigit()):
+            raise ValueError('Invalid hostname')
+    else:
+        if not public_ip(ip):
+            raise ValueError('Restricted address')
+    if any(k.lower() in {'token', 'access_token', 'signature', 'x-amz-signature', 'password', 'api_key'}
+           for k, _ in parse_qsl(u.query, keep_blank_values=True)):
+        raise ValueError('Private link')
+    path = quote(u.path or '/', safe="/:@!$&'()*+,;=-._~%")
+    if u.query:
+        path += '?' + quote(u.query, safe="/?:@!$&'()*+,;=-._~%")
+    return host, path
+
+
+def image_type(data):
+    if data.startswith(b'\x89PNG\r\n\x1a\n'):
+        return 'image/png'
+    if data.startswith(b'\xff\xd8\xff'):
+        return 'image/jpeg'
+    if data.startswith(b'RIFF') and data[8:12] == b'WEBP':
+        return 'image/webp'
+    raise ValueError('Unsupported image')
+
+
+def _remaining(deadline):
+    seconds = deadline - time.monotonic()
+    if seconds <= 0:
+        raise TimeoutError()
+    return min(6, seconds)
+
+
+def _hop(host, path, deadline, image):
+    resolved = DNS.submit(socket.getaddrinfo, host, 443, type=socket.SOCK_STREAM)
+    addresses = {r[4][0] for r in resolved.result(timeout=_remaining(deadline))}
+    if not addresses or not all(public_ip(ip) for ip in addresses):
+        raise ValueError('Restricted address')
+    allowed = IMAGE_TYPES if image else {'text/html', 'application/xhtml+xml', 'text/plain'}
+    limit = 3_000_000 if image else 1_000_000
+    for ip in sorted(addresses, key=lambda ip: (ipaddress.ip_address(ip).version, ip)):
+        conn = http.client.HTTPSConnection(host, 443, timeout=_remaining(deadline))
+        raw = None
         try:
-            raw=socket.create_connection((ip,443),timeout=min(4,remaining))
-            conn.sock=ssl.create_default_context().wrap_socket(raw,server_hostname=host)
-            conn.request('GET',path,headers={'Accept':'text/html','Accept-Encoding':'identity','User-Agent':'ClaimWell/0.1 public article reader'})
-            res=conn.getresponse()
-            if res.status!=200 or res.headers.get_content_type()!='text/html' or res.getheader('Content-Encoding','identity')!='identity':
-                raise ValueError('This page is restricted, redirected or unavailable. Paste the article text.')
-            buf=res.read(1_000_001)
-            if len(buf)>1_000_000:raise ValueError('This article is too large. Paste the passage you want to check.')
-            break
-        except OSError as exc:
-            last_err=exc
+            # Pin the validated address while checking the original host's TLS certificate.
+            raw = socket.create_connection((ip, 443), timeout=min(4, _remaining(deadline)))
+            sock = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            conn.sock = sock
+            sock.settimeout(_remaining(deadline))
+            conn.request('GET', path, headers={'Accept': ', '.join(sorted(allowed)),
+                         'Accept-Encoding': 'identity', 'User-Agent': 'ClaimWell/0.2 public reader'})
+            res = conn.getresponse()
+            if res.status in (301, 302, 303, 307, 308):
+                location = res.getheader('Location')
+                if not location or re.search(r'[\x00-\x1f\\]', location):
+                    raise ValueError('Invalid redirect')
+                return location, None, None
+            mime = res.headers.get_content_type()
+            if (res.status != 200 or mime not in allowed or res.getheader('Content-Encoding', 'identity') != 'identity'
+                    or int(res.headers.get('Content-Length', '0')) > limit):
+                raise ValueError('Unavailable')
+            buf = bytearray()
+            while len(buf) <= limit:
+                remaining = _remaining(deadline)
+                if sock.fileno() != -1:
+                    sock.settimeout(remaining)
+                size = min(65536, limit + 1 - len(buf))
+                # A single buffered read may wait indefinitely for a slow sender.
+                chunk = res.read1(size)
+                if not chunk:
+                    break
+                buf.extend(chunk)
+            if len(buf) > limit or not buf or (image and image_type(buf) != mime):
+                raise ValueError('Invalid file')
+            return None, mime, bytes(buf)
+        except (OSError, http.client.HTTPException):
+            continue
         finally:
             conn.close()
-            if raw is not None:raw.close()
-    if buf is None:raise ValueError('This page is restricted, redirected or unavailable. Paste the article text.') from last_err
-    doc=BeautifulSoup(buf,'html.parser')
-    for part in doc.select('script, style, noscript, footer, header, nav, aside, [hidden], iframe, form, svg'):part.decompose()
-    root=doc.find('article') or doc.find('main') or doc
-    text='\n'.join(p.get_text(' ',strip=True) for p in root.find_all(['p','li']) if len(p.get_text(strip=True))>30)
-    if len(text)<50 or len(text)>16000:raise ValueError('Select a shorter passage on the source page and paste it.')
-    return redact(text)
+            if raw is not None:
+                raw.close()
+    raise ValueError('Unavailable')
+
+
+def fetch_public(url, image=False):
+    deadline = time.monotonic() + 9
+    for hop in range(4):
+        host, path = article_parts(url)
+        location, mime, data = _hop(host, path, deadline, image)
+        if not location:
+            return url, mime, data
+        if hop == 3:
+            raise ValueError('Too many redirects')
+        url = urljoin(url, location)
+
+
+def read_article(url):
+    final, mime, buf = fetch_public(url)
+    if mime == 'text/plain':
+        text = buf.decode('utf-8', 'replace').strip()
+    else:
+        doc = BeautifulSoup(buf, 'html.parser')
+        for part in doc.select('script, style, noscript, footer, header, nav, aside, [hidden], iframe, svg'):
+            part.decompose()
+        root = doc.find('article') or doc.find('main') or doc
+        if root.select_one('input[type="password" i]'):
+            raise ValueError('Login required')
+        for form in root.select('form'):
+            form.decompose()
+        text = root.get_text(' ', strip=True)
+    if not text or len(text) > 16000 or re.search(r'(?i)enable javascript and cookies|verify you are human|sign in to (?:continue|read)', text):
+        raise ValueError('Paste a public passage')
+    return final, text
+
+
+def article(url):
+    return redact(read_article(url)[1])
 
 TOPICS={k:v['query'] for k,v in CAT.items()}
 TOPICS.update({'diabetes':'type 2 diabetes remission supplements','fasting':'intermittent fasting safety','blood-pressure':'hypertension dietary sodium','pregnancy':'pregnancy dietary supplements','vaccines':'vaccination safety immunization','iron':'iron supplementation anemia','fever':'fever management','kidney':'kidney disease supplements safety','paracetamol':'acetaminophen','ibuprofen':'ibuprofen','aspirin':'aspirin','metformin':'metformin','vitamin-d':'vitamin D supplementation','nutrition':'nutrition dietary guidelines','mental-health':'mental health sleep','caffeine':'caffeine cardiovascular safety'})

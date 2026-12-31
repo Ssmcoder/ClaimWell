@@ -10,6 +10,7 @@
       "vite/client"
     ],
     "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
   "include": [

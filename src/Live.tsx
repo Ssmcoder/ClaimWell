@@ -1,6 +1,4 @@
-import { sources } from './sourced'
-import { Answer } from './Answer'
-import { decision, type Ref, type Signal } from './verdict'
+import type { Ref, Signal } from './verdict'
 import { directScope, statement } from './scope'
 import { TopicVideo } from './Videos'
 import { useRef, useState, useEffect } from 'react'
@@ -53,26 +51,16 @@ export function Live({
   note,
   risk = 'low',
   suggested = '',
-  grounded = false,
-  answerId = '',
-  automatic = false,
-  result = false,
-  related = '',
 }: {
   claim?: string
   note?: Entry
   risk?: string
   suggested?: string
-  grounded?: boolean
-  answerId?: string
-  automatic?: boolean
-  result?: boolean
-  related?: string
 }) {
   const { tr, l, date, w } = useLanguage()
   const [q, edit] = useState(() => suggested || note?.query || keywords(claim)),
     [packet, show] = useState<Packet>(),
-    [busy, work] = useState(automatic ? 'search' : ''),
+    [busy, work] = useState(''),
     [err, fail] = useState(''),
     [comparisons, set] = useState<Comparison[]>([]),
     [count, more] = useState(4),
@@ -81,28 +69,13 @@ export function Live({
   const [auto, enable] = useState(false)
   const [mb, download] = useState(0)
   const current = useRef(new AbortController())
-  const relatedCtrl = useRef(new AbortController())
   const stop = () => {
     current.current.abort()
     work('')
   }
-  const [expanded, expand] = useState<Ref[]>([])
-  useEffect(() => {
-    if (automatic && q.trim().length >= 2 && navigator.onLine) void run()
-    else if (automatic) {
-      work('')
-      fail(navigator.onLine ? 'invalid' : 'offline')
-    }
-    return () => {
-      current.current.abort()
-      relatedCtrl.current.abort()
-    }
-  }, [automatic])
+  useEffect(() => () => current.current.abort(), [])
   const papers = packet?.records || []
-  const equivalent = sources[answerId]?.phrases[0] || claim
-  const original = note
-    ? catalog.find((x) => x.id === note.id)?.aliases[0] || note.title
-    : statement(equivalent)
+  const original = note ? catalog.find((x) => x.id === note.id)?.aliases[0] || note.title : statement(claim)
   const usable = (papers: Paper[]) =>
     papers.filter(
       (p) =>
@@ -157,8 +130,6 @@ export function Live({
     ),
   }
   function reset() {
-    relatedCtrl.current.abort()
-    expand([])
     show(undefined)
     set([])
     fail('')
@@ -182,32 +153,6 @@ export function Live({
     try {
       const data = await external({ terms: q.trim() }, ctrl.signal)
       if (!Array.isArray(data?.records) || !data.providers) throw Error()
-      expand([])
-      if (
-        related &&
-        automatic &&
-        !data.records.some((p: Paper) => p.signals?.length) &&
-        !grounded &&
-        related.toLowerCase() !== q.trim().toLowerCase() &&
-        !data.guidance?.some((r: { passage?: string }) => r.passage) &&
-        !ctrl.signal.aborted
-      ) {
-        // Related references cannot affect this verdict. Load them independently.
-        relatedCtrl.current.abort()
-        const relCtrl = (relatedCtrl.current = new AbortController())
-        void external({ terms: related }, relCtrl.signal)
-          .then((other) => {
-            if (!relCtrl.signal.aborted)
-              expand(
-                [...(other.references || []), ...(other.guidance || []), ...(other.records || [])].slice(
-                  0,
-                  4,
-                ),
-              )
-          })
-          .catch(() => {})
-      }
-      if (ctrl.signal.aborted) return
       if (!ctrl.signal.aborted) {
         show(data)
         const next = usable(data.records)
@@ -290,16 +235,6 @@ export function Live({
             )
   const guides = packet?.guidance ?? []
   const extra = packet?.references || []
-  const scanned =
-    papers.some((r) => r.inspected || r.passage) ||
-    guides.some((g) => g.passage) ||
-    extra.some((r) => r.inspected)
-  const available = !!packet && Object.values(packet.providers).some((v) => v !== 'unavailable')
-  const incomplete =
-    !!packet && Object.values(packet.providers).some((v) => v === 'unavailable' || v === 'snapshot')
-  const usableFeed = packet?.providers?.PubMed === 'ok' || packet?.providers?.['Europe PMC'] === 'ok'
-  const sorted = [...papers].sort((a, b) => Number(b.year) - Number(a.year))
-  const summary = decision(equivalent, q, sorted, [...guides, ...extra], risk === 'low')
   const errText =
     err === 'offline'
       ? tr(
@@ -331,407 +266,352 @@ export function Live({
                 'ଖୋଜା ଉପଲବ୍ଧ ନାହିଁ। ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।',
               )
   return (
-    <section className={'live ' + (result ? '' : 'research')}>
-      {result && (
-        <Answer
-          id={answerId}
-          note={note}
-          loading={busy === 'search'}
-          checked={packet?.checked}
-          scanned={scanned}
-          partial={incomplete}
-          off={!automatic}
-          failed={
-            automatic &&
-            busy !== 'search' &&
-            (!available ||
-              (!usableFeed && packet?.providers?.PubMed === 'unavailable' && !guides.some((g) => g.passage)))
-          }
-          summary={summary}
-          refresh={q ? run : undefined}
-        />
-      )}
-      {result && !note && <TopicVideo terms={q} />}
-      {(!result || packet || err) && (
-        <details className="papers" open={!result || undefined}>
-          <summary>
-            <BookOpen />
-            {result
-              ? tr('Evidence and sources', 'प्रमाण और स्रोत', 'ପ୍ରମାଣ ଓ ସୂତ୍ର')
-              : tr('Explore research', 'शोध खोजें', 'ଗବେଷଣା ଦେଖନ୍ତୁ')}
-          </summary>
-          {!result && (
-            <>
-              <p>
+    <section className="live research">
+      <details className="papers" open>
+        <summary>
+          <BookOpen />
+          {tr('Explore research', 'शोध खोजें', 'ଗବେଷଣା ଦେଖନ୍ତୁ')}
+        </summary>
+        <p>
+          {tr(
+            'Only enter general terms. The search uses public medical and journal indexes.',
+            'केवल सामान्य शब्द लिखें। खोज सार्वजनिक चिकित्सा और शोध सूचियों में होगी।',
+            'କେବଳ ସାଧାରଣ ଶବ୍ଦ ଦିଅନ୍ତୁ। ସର୍ବସାଧାରଣ ଚିକିତ୍ସା ଓ ଗବେଷଣା ସୂଚୀରେ ଖୋଜାଯିବ।',
+          )}
+        </p>
+        {!note && <TopicVideo terms={q} />}
+        {claim && canRead && risk === 'low' && (
+          <label className="includeAI">
+            <input
+              type="checkbox"
+              checked={auto}
+              disabled={!!busy}
+              onChange={(e) => enable(e.target.checked)}
+            />
+            <span>
+              {tr('Include on-device AI comparison', 'डिवाइस पर एआई तुलना भी करें', 'ଏହି ଯନ୍ତ୍ରରେ ଏଆଇ ତୁଳନା କରନ୍ତୁ')}
+              <small>
                 {tr(
-                  'Only enter general terms. The search uses public medical and journal indexes.',
-                  'केवल सामान्य शब्द लिखें। खोज सार्वजनिक चिकित्सा और शोध सूचियों में होगी।',
-                  'କେବଳ ସାଧାରଣ ଶବ୍ଦ ଦିଅନ୍ତୁ। ସର୍ବସାଧାରଣ ଚିକିତ୍ସା ଓ ଗବେଷଣା ସୂଚୀରେ ଖୋଜାଯିବ।',
+                  'Up to 6 eligible passages · around 150 MB the first time',
+                  '6 तक योग्य अंश · पहली बार करीब 150 MB',
+                  '୬ଟି ପର୍ଯ୍ୟନ୍ତ ଯୋଗ୍ୟ ଅଂଶ · ପ୍ରଥମେ ପ୍ରାୟ ୧୫୦ MB',
                 )}
-              </p>
-              {!note && <TopicVideo terms={q} />}
-              {claim && canRead && risk === 'low' && (
-                <label className="includeAI">
-                  <input
-                    type="checkbox"
-                    checked={auto}
-                    disabled={!!busy}
-                    onChange={(e) => enable(e.target.checked)}
-                  />
-                  <span>
-                    {tr(
-                      'Include on-device AI comparison',
-                      'डिवाइस पर एआई तुलना भी करें',
-                      'ଏହି ଯନ୍ତ୍ରରେ ଏଆଇ ତୁଳନା କରନ୍ତୁ',
-                    )}
-                    <small>
-                      {tr(
-                        'Up to 6 eligible passages · around 150 MB the first time',
-                        '6 तक योग्य अंश · पहली बार करीब 150 MB',
-                        '୬ଟି ପର୍ଯ୍ୟନ୍ତ ଯୋଗ୍ୟ ଅଂଶ · ପ୍ରଥମେ ପ୍ରାୟ ୧୫୦ MB',
-                      )}
-                    </small>
-                  </span>
-                </label>
+              </small>
+            </span>
+          </label>
+        )}
+        <form
+          className="row"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!busy && q.trim()) run()
+          }}
+        >
+          <input
+            className="terms"
+            aria-label={tr('Research keywords', 'खोज शब्द', 'ଖୋଜା ଶବ୍ଦ')}
+            placeholder={tr('e.g. ginger nausea', 'जैसे ginger nausea', 'ଯେପରି ginger nausea')}
+            value={q}
+            autoComplete="off"
+            spellCheck="false"
+            maxLength={90}
+            onChange={(e) => {
+              reset()
+              edit(e.target.value)
+            }}
+            disabled={!!busy}
+          />
+          {busy ? (
+            <button key="stop" type="button" onClick={stop}>
+              <LoaderCircle className="spin" />
+              {w('Cancel')}
+            </button>
+          ) : (
+            <button key="submit" type="submit" disabled={q.trim().length < 2} className="primary">
+              <Search />
+              {tr('Search studies', 'शोध खोजें', 'ଗବେଷଣା ଖୋଜନ୍ତୁ')}
+            </button>
+          )}
+        </form>
+        {busy && (
+          <p role="status">
+            {busy === 'search'
+              ? tr('Checking publication records…', 'प्रकाशन जाँच रहे हैं…', 'ପ୍ରକାଶନ ଯାଞ୍ଚ ହେଉଛି…')
+              : busy === 'rank'
+                ? 'MiniLM · ' + tr('Finding relevant passages…', 'अंश खोज रहे हैं…', 'ଅଂଶ ଖୋଜାଯାଉଛି…')
+                : 'DeBERTa · ' + tr('Comparing passages…', 'अंशों की तुलना…', 'ଅଂଶ ତୁଳନା ହେଉଛି…')}{' '}
+            {busy !== 'search' && mb > 0 && <b>{mb} MB</b>}
+          </p>
+        )}
+        {err && (
+          <p role="alert" className="error">
+            {errText}
+          </p>
+        )}
+        {packet && (
+          <>
+            <div className="provider" role="status">
+              {Object.entries(packet.providers).map(([provider, state]) => (
+                <span key={provider} className={state === 'ok' ? 'ok' : 'gap'}>
+                  {provider} ·{' '}
+                  {state === 'ok'
+                    ? tr('Connected', 'जुड़ा', 'ସଂଯୁକ୍ତ')
+                    : state === 'empty'
+                      ? tr('No records', 'कुछ नहीं मिला', 'କିଛି ମିଳିଲା ନାହିଁ')
+                      : state === 'snapshot'
+                        ? tr('Saved index', 'सहेजी हुई सूची', 'ସଞ୍ଚିତ ସୂଚୀ')
+                        : tr('Unavailable', 'अनुपलब्ध', 'ଅନୁପଲବ୍ଧ')}
+                </span>
+              ))}
+              <small>{date(packet.checked)}</small>
+            </div>
+            <p>
+              {tr(
+                'We check recent and relevant records and read available abstracts. Paywalled results, missing papers and late corrections can change the answer. Related pages below are background only.',
+                'हम हाल के और प्रासंगिक शोध तथा उपलब्ध सार देखते हैं। कुछ नतीजे और सुधार छूट सकते हैं। नीचे दिए पृष्ठ केवल संदर्भ हैं।',
+                'ଆମେ ସଦ୍ୟ ଓ ପ୍ରାସଙ୍ଗିକ ଗବେଷଣା ଏବଂ ଉପଲବ୍ଧ ସାରାଂଶ ଦେଖୁ। କିଛି ସଂଶୋଧନ ବା ଫଳ ଛାଡ଼ି ହୋଇପାରେ। ତଳର ପୃଷ୍ଠାଗୁଡ଼ିକ କେବଳ ସନ୍ଦର୍ଭ।',
               )}
-              <form
-                className="row"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (!busy && q.trim()) run()
-                }}
-              >
-                <input
-                  className="terms"
-                  aria-label={tr('Research keywords', 'खोज शब्द', 'ଖୋଜା ଶବ୍ଦ')}
-                  placeholder={tr('e.g. ginger nausea', 'जैसे ginger nausea', 'ଯେପରି ginger nausea')}
-                  value={q}
-                  autoComplete="off"
-                  spellCheck="false"
-                  maxLength={90}
-                  onChange={(e) => {
-                    reset()
-                    edit(e.target.value)
-                  }}
-                  disabled={!!busy}
-                />
-                {busy ? (
-                  <button key="stop" type="button" onClick={stop}>
-                    <LoaderCircle className="spin" />
-                    {w('Cancel')}
-                  </button>
-                ) : (
-                  <button key="submit" type="submit" disabled={q.trim().length < 2} className="primary">
-                    <Search />
-                    {tr('Search studies', 'शोध खोजें', 'ଗବେଷଣା ଖୋଜନ୍ତୁ')}
-                  </button>
-                )}
-              </form>
-            </>
-          )}
-          {result && (
-            <small>
-              {tr('Keywords', 'खोज शब्द', 'ଖୋଜ ଶବ୍ଦ')} · {q}
-            </small>
-          )}
-          {busy && (!result || busy !== 'search') && (
-            <p role="status">
-              {busy === 'search'
-                ? tr('Checking publication records…', 'प्रकाशन जाँच रहे हैं…', 'ପ୍ରକାଶନ ଯାଞ୍ଚ ହେଉଛି…')
-                : busy === 'rank'
-                  ? 'MiniLM · ' + tr('Finding relevant passages…', 'अंश खोज रहे हैं…', 'ଅଂଶ ଖୋଜାଯାଉଛି…')
-                  : 'DeBERTa · ' + tr('Comparing passages…', 'अंशों की तुलना…', 'ଅଂଶ ତୁଳନା ହେଉଛି…')}{' '}
-              {busy !== 'search' && mb > 0 && <b>{mb} MB</b>}
             </p>
-          )}
-          {err && (
-            <p role="alert" className="error">
-              {errText}
-            </p>
-          )}
-          {packet && (
-            <>
-              <div className="provider" role="status">
-                {Object.entries(packet.providers).map(([provider, state]) => (
-                  <span key={provider} className={state === 'ok' ? 'ok' : 'gap'}>
-                    {provider} ·{' '}
-                    {state === 'ok'
-                      ? tr('Connected', 'जुड़ा', 'ସଂଯୁକ୍ତ')
-                      : state === 'empty'
-                        ? tr('No records', 'कुछ नहीं मिला', 'କିଛି ମିଳିଲା ନାହିଁ')
-                        : state === 'snapshot'
-                          ? tr('Saved index', 'सहेजी हुई सूची', 'ସଞ୍ଚିତ ସୂଚୀ')
-                          : tr('Unavailable', 'अनुपलब्ध', 'ଅନୁପଲବ୍ଧ')}
-                  </span>
+            {!!extra.length && (
+              <div className="guidance">
+                <h4>
+                  {tr(
+                    'Indian and international references',
+                    'भारतीय और अंतरराष्ट्रीय स्रोत',
+                    'ଭାରତୀୟ ଓ ଆନ୍ତର୍ଜାତିକ ସୂତ୍ର',
+                  )}
+                </h4>
+                {extra.map((r) => (
+                  <a className="pubLink" {...newTab} href={r.url} key={r.url} lang="en">
+                    {r.source} · {r.title}
+                    <ArrowUpRight />
+                  </a>
                 ))}
-                <small>{date(packet.checked)}</small>
               </div>
-              <p>
-                {tr(
-                  'We check recent and relevant records and read available abstracts. Paywalled results, missing papers and late corrections can change the answer. Related pages below are background only.',
-                  'हम हाल के और प्रासंगिक शोध तथा उपलब्ध सार देखते हैं। कुछ नतीजे और सुधार छूट सकते हैं। नीचे दिए पृष्ठ केवल संदर्भ हैं।',
-                  'ଆମେ ସଦ୍ୟ ଓ ପ୍ରାସଙ୍ଗିକ ଗବେଷଣା ଏବଂ ଉପଲବ୍ଧ ସାରାଂଶ ଦେଖୁ। କିଛି ସଂଶୋଧନ ବା ଫଳ ଛାଡ଼ି ହୋଇପାରେ। ତଳର ପୃଷ୍ଠାଗୁଡ଼ିକ କେବଳ ସନ୍ଦର୍ଭ।',
-                )}
-              </p>
-              {!!extra.length && (
-                <div className="guidance">
-                  <h4>
-                    {tr(
-                      'Indian and international references',
-                      'भारतीय और अंतरराष्ट्रीय स्रोत',
-                      'ଭାରତୀୟ ଓ ଆନ୍ତର୍ଜାତିକ ସୂତ୍ର',
+            )}
+            {!!guides.length && (
+              <div className="guidance">
+                <h4>{tr('Public health guidance', 'जन स्वास्थ्य के स्रोत', 'ଜନସ୍ୱାସ୍ଥ୍ୟ ସୂତ୍ର')} · MedlinePlus.gov</h4>
+                {guides.map((x) => (
+                  <div key={x.url}>
+                    <a {...newTab} className="pubLink" lang="en" href={x.url}>
+                      {x.title}
+                      <ArrowUpRight />
+                    </a>
+                    {x.passage && (
+                      <details open={l === 'en'}>
+                        <summary>{tr('Original excerpt', 'मूल अंग्रेज़ी अंश', 'ମୂଳ ଇଂରାଜୀ ଅଂଶ')}</summary>
+                        <blockquote lang="en">{x.passage}</blockquote>
+                      </details>
                     )}
-                  </h4>
-                  {extra.map((r) => (
-                    <a className="pubLink" {...newTab} href={r.url} key={r.url} lang="en">
-                      {r.source} · {r.title}
-                      <ArrowUpRight />
-                    </a>
-                  ))}
-                </div>
-              )}
-              {!!expanded.length && (
-                <div className="guidance">
+                  </div>
+                ))}
+              </div>
+            )}
+            {!!papers.length && (
+              <>
+                <div className="digest">
                   <h4>
-                    {tr('Related topic', 'संबंधित विषय', 'ସମ୍ବନ୍ଧିତ ବିଷୟ')} · {related}
+                    {papers.length} {tr('unique records', 'अलग प्रकाशन', 'ଭିନ୍ନ ପ୍ରକାଶନ')} · {reviews}{' '}
+                    {tr('reviews or guidelines', 'समीक्षाएँ या दिशानिर्देश', 'ସମୀକ୍ଷା ବା ନିର୍ଦ୍ଦେଶାବଳୀ')}
                   </h4>
-                  {expanded.map((r) => (
-                    <a className="pubLink" {...newTab} href={r.url} key={r.url} lang="en">
-                      {r.title}
-                      <ArrowUpRight />
-                    </a>
-                  ))}
+                  <p>
+                    {tr(
+                      'Study counts cannot settle a claim. Check the population and outcome, read the whole paper and check for updates on PubMed.',
+                      'सिर्फ़ संख्या से निष्कर्ष न निकालें। समूह और परिणाम जाँचें, पूरा शोध पढ़ें और PubMed पर नए सुधार देखें।',
+                      'କେବଳ ସଂଖ୍ୟାରୁ ନିଷ୍କର୍ଷ ନିଅନ୍ତୁ ନାହିଁ। ଗୋଷ୍ଠୀ ଓ ଫଳ ଦେଖନ୍ତୁ, ପୂରା ଗବେଷଣା ପଢ଼ନ୍ତୁ ଓ PubMed ରେ ସଂଶୋଧନ ଦେଖନ୍ତୁ।',
+                    )}
+                  </p>
+                  {claim &&
+                    canRead &&
+                    records.length > 0 &&
+                    risk === 'low' &&
+                    !comparisons.length &&
+                    !busy && (
+                      <>
+                        <button className="soft" disabled={!!busy} onClick={() => analyze()}>
+                          <Sparkles />
+                          {tr('Compare passages with AI', 'एआई से अंश मिलाएँ', 'ଏଆଇ ସହ ଅଂଶ ମିଳାନ୍ତୁ')}
+                        </button>
+                        <small>
+                          MiniLM + DeBERTa ·{' '}
+                          {tr(
+                            'On device, English only, up to 6 open extracts. First use downloads about 150 MB.',
+                            'इसी डिवाइस पर 6 तक खुले अंग्रेज़ी अंश। पहली बार लगभग 150 MB डाउनलोड।',
+                            'ଏହି ଯନ୍ତ୍ରରେ ୬ଟି ଯାଏଁ ଖୋଲା ଇଂରାଜୀ ଅଂଶ। ପ୍ରଥମ ଥର ପ୍ରାୟ ୧୫୦ MB ଡାଉନଲୋଡ୍।',
+                          )}
+                        </small>
+                      </>
+                    )}
+                  {!!comparisons.length && (
+                    <div className="comparison" role="status">
+                      <strong>
+                        {tr('AI reading of selected passages', 'चुने अंशों की एआई तुलना', 'ବଛା ଅଂଶର ଏଆଇ ତୁଳନା')}
+                      </strong>
+                      {note && <p>{reading}</p>}
+                      <details>
+                        <summary>{tr('Compared statement', 'तुलना का कथन', 'ତୁଳନାର ବାକ୍ୟ')}</summary>
+                        <p lang="en">“{original}”</p>
+                      </details>
+                      {relation.same} · {match}
+                      <br />
+                      {relation.opposite} · {against}
+                      <br />
+                      {relation.unclear} · {comparisons.length - match - against}
+                      <small>
+                        {tr(
+                          'These labels compare wording. One sentence can omit limits, harms or the comparator. No clinical verdict follows.',
+                          'ये संकेत शब्दों की तुलना करते हैं। एक वाक्य में सीमाएँ, नुकसान या तुलना छूट सकती है। चिकित्सकीय निष्कर्ष नहीं निकाला जा सकता।',
+                          'ଏହା ଶବ୍ଦର ତୁଳନା। ଗୋଟିଏ ବାକ୍ୟରେ ସୀମା, କ୍ଷତି ବା ତୁଳନା ଛାଡ଼ି ହୋଇପାରେ। ଡାକ୍ତରୀ ନିଷ୍କର୍ଷ ହୁଏ ନାହିଁ।',
+                        )}
+                      </small>
+                    </div>
+                  )}
                 </div>
-              )}
-              {!!guides.length && (
-                <div className="guidance">
-                  <h4>
-                    {tr('Public health guidance', 'जन स्वास्थ्य के स्रोत', 'ଜନସ୍ୱାସ୍ଥ୍ୟ ସୂତ୍ର')} · MedlinePlus.gov
-                  </h4>
-                  {guides.map((x) => (
-                    <div key={x.url}>
-                      <a {...newTab} className="pubLink" lang="en" href={x.url}>
-                        {x.title}
+                <div className="between filters">
+                  <select
+                    aria-label={recordTypes.all}
+                    value={filter}
+                    onChange={(e) => {
+                      choose(e.target.value)
+                      more(4)
+                    }}
+                  >
+                    {Object.entries(recordTypes)
+                      .filter(([k]) => k === 'all' || papers.some((p) => p.type === k))
+                      .map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                  </select>
+                  <button aria-pressed={recent} onClick={() => sort(!recent)}>
+                    {tr('Newest first', 'नवीनतम पहले', 'ନୂଆ ଆଗେ')}
+                    <ChevronDown />
+                  </button>
+                </div>
+                {shown.slice(0, count).map((p) => {
+                  const ai = comparisons.find((c) => c.id === p.pmid)
+                  const detail = (
+                    <>
+                      <a className="studyTitle" lang="en" href={p.url} {...newTab}>
+                        {p.title}
                         <ArrowUpRight />
                       </a>
-                      {x.passage && (
-                        <details open={l === 'en'}>
-                          <summary>{tr('Original excerpt', 'मूल अंग्रेज़ी अंश', 'ମୂଳ ଇଂରାଜୀ ଅଂଶ')}</summary>
-                          <blockquote lang="en">{x.passage}</blockquote>
-                        </details>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-              {!!papers.length && (
-                <>
-                  <div className="digest">
-                    <h4>
-                      {papers.length} {tr('unique records', 'अलग प्रकाशन', 'ଭିନ୍ନ ପ୍ରକାଶନ')} · {reviews}{' '}
-                      {tr('reviews or guidelines', 'समीक्षाएँ या दिशानिर्देश', 'ସମୀକ୍ଷା ବା ନିର୍ଦ୍ଦେଶାବଳୀ')}
-                    </h4>
-                    <p>
-                      {tr(
-                        'Study counts cannot settle a claim. Check the population and outcome, read the whole paper and check for updates on PubMed.',
-                        'सिर्फ़ संख्या से निष्कर्ष न निकालें। समूह और परिणाम जाँचें, पूरा शोध पढ़ें और PubMed पर नए सुधार देखें।',
-                        'କେବଳ ସଂଖ୍ୟାରୁ ନିଷ୍କର୍ଷ ନିଅନ୍ତୁ ନାହିଁ। ଗୋଷ୍ଠୀ ଓ ଫଳ ଦେଖନ୍ତୁ, ପୂରା ଗବେଷଣା ପଢ଼ନ୍ତୁ ଓ PubMed ରେ ସଂଶୋଧନ ଦେଖନ୍ତୁ।',
-                      )}
-                    </p>
-                    {claim &&
-                      canRead &&
-                      records.length > 0 &&
-                      risk === 'low' &&
-                      !comparisons.length &&
-                      !busy && (
+                      <small>
+                        {p.journal} · {p.providers.join(' + ')}
+                      </small>
+                      {p.passage && (
                         <>
-                          <button className="soft" disabled={!!busy} onClick={() => analyze()}>
-                            <Sparkles />
-                            {tr('Compare passages with AI', 'एआई से अंश मिलाएँ', 'ଏଆଇ ସହ ଅଂଶ ମିଳାନ୍ତୁ')}
-                          </button>
+                          <blockquote lang="en">{p.passage}</blockquote>
                           <small>
-                            MiniLM + DeBERTa ·{' '}
-                            {tr(
-                              'On device, English only, up to 6 open extracts. First use downloads about 150 MB.',
-                              'इसी डिवाइस पर 6 तक खुले अंग्रेज़ी अंश। पहली बार लगभग 150 MB डाउनलोड।',
-                              'ଏହି ଯନ୍ତ୍ରରେ ୬ଟି ଯାଏଁ ଖୋଲା ଇଂରାଜୀ ଅଂଶ। ପ୍ରଥମ ଥର ପ୍ରାୟ ୧୫୦ MB ଡାଉନଲୋଡ୍।',
-                            )}
+                            {p.author} ·{' '}
+                            {p.sourcePmc ? (
+                              <a href={'https://pmc.ncbi.nlm.nih.gov/articles/' + p.pmcid + '/'} {...newTab}>
+                                PubMed Central
+                              </a>
+                            ) : (
+                              <a href={'https://europepmc.org/article/MED/' + p.pmid} {...newTab}>
+                                Europe PMC
+                              </a>
+                            )}{' '}
+                            ·{' '}
+                            <a
+                              href={
+                                p.license.startsWith('cc by')
+                                  ? 'https://creativecommons.org/licenses/by/' +
+                                    (p.license.endsWith('3.0') ? '3.0' : '4.0') +
+                                    '/'
+                                  : 'https://creativecommons.org/publicdomain/zero/1.0/'
+                              }
+                              {...newTab}
+                            >
+                              {p.license.toUpperCase()}
+                            </a>
                           </small>
                         </>
                       )}
-                    {!!comparisons.length && (
-                      <div className="comparison" role="status">
-                        <strong>
-                          {tr('AI reading of selected passages', 'चुने अंशों की एआई तुलना', 'ବଛା ଅଂଶର ଏଆଇ ତୁଳନା')}
-                        </strong>
-                        {(grounded || note) && <p>{reading}</p>}
-                        <details>
-                          <summary>{tr('Compared statement', 'तुलना का कथन', 'ତୁଳନାର ବାକ୍ୟ')}</summary>
-                          <p lang="en">“{original}”</p>
-                        </details>
-                        {relation.same} · {match}
-                        <br />
-                        {relation.opposite} · {against}
-                        <br />
-                        {relation.unclear} · {comparisons.length - match - against}
-                        <small>
+                    </>
+                  )
+                  return (
+                    <article key={p.pmid} className="record">
+                      {p.corrected && (
+                        <strong className="warning">
                           {tr(
-                            'These labels compare wording. One sentence can omit limits, harms or the comparator. No clinical verdict follows.',
-                            'ये संकेत शब्दों की तुलना करते हैं। एक वाक्य में सीमाएँ, नुकसान या तुलना छूट सकती है। चिकित्सकीय निष्कर्ष नहीं निकाला जा सकता।',
-                            'ଏହା ଶବ୍ଦର ତୁଳନା। ଗୋଟିଏ ବାକ୍ୟରେ ସୀମା, କ୍ଷତି ବା ତୁଳନା ଛାଡ଼ି ହୋଇପାରେ। ଡାକ୍ତରୀ ନିଷ୍କର୍ଷ ହୁଏ ନାହିଁ।',
+                            'Correction published. Check PubMed before using this paper.',
+                            'सुधार प्रकाशित हुआ है। इस शोध का उपयोग करने से पहले PubMed जाँचें।',
+                            'ସଂଶୋଧନ ପ୍ରକାଶିତ। ଏହି ଗବେଷଣା ବ୍ୟବହାର ପୂର୍ବରୁ PubMed ଦେଖନ୍ତୁ।',
                           )}
-                        </small>
+                        </strong>
+                      )}
+                      <div className="between">
+                        <b>
+                          {p.year} · {recordTypes[p.type]}
+                        </b>
+                        {ai && <span className="pill">{relation[ai.relation]}</span>}
                       </div>
-                    )}
-                  </div>
-                  <div className="between filters">
-                    <select
-                      aria-label={recordTypes.all}
-                      value={filter}
-                      onChange={(e) => {
-                        choose(e.target.value)
-                        more(4)
-                      }}
-                    >
-                      {Object.entries(recordTypes)
-                        .filter(([k]) => k === 'all' || papers.some((p) => p.type === k))
-                        .map(([k, v]) => (
-                          <option key={k} value={k}>
-                            {v}
-                          </option>
-                        ))}
-                    </select>
-                    <button aria-pressed={recent} onClick={() => sort(!recent)}>
-                      {tr('Newest first', 'नवीनतम पहले', 'ନୂଆ ଆଗେ')}
-                      <ChevronDown />
-                    </button>
-                  </div>
-                  {shown.slice(0, count).map((p) => {
-                    const ai = comparisons.find((c) => c.id === p.pmid)
-                    const detail = (
-                      <>
-                        <a className="studyTitle" lang="en" href={p.url} {...newTab}>
-                          {p.title}
+                      {l === 'en' ? (
+                        detail
+                      ) : (
+                        <details>
+                          <summary>
+                            {tr('Original publication', 'मूल अंग्रेज़ी प्रकाशन देखें', 'ମୂଳ ଇଂରାଜୀ ପ୍ରକାଶନ ଦେଖନ୍ତୁ')}
+                          </summary>
+                          {detail}
+                        </details>
+                      )}
+                      <p>{reasons[p.type]}</p>
+                      <div className="row ids">
+                        <a href={p.url} {...newTab}>
+                          PMID {p.pmid}
                           <ArrowUpRight />
                         </a>
-                        <small>
-                          {p.journal} · {p.providers.join(' + ')}
-                        </small>
-                        {p.passage && (
-                          <>
-                            <blockquote lang="en">{p.passage}</blockquote>
-                            <small>
-                              {p.author} ·{' '}
-                              {p.sourcePmc ? (
-                                <a
-                                  href={'https://pmc.ncbi.nlm.nih.gov/articles/' + p.pmcid + '/'}
-                                  {...newTab}
-                                >
-                                  PubMed Central
-                                </a>
-                              ) : (
-                                <a href={'https://europepmc.org/article/MED/' + p.pmid} {...newTab}>
-                                  Europe PMC
-                                </a>
-                              )}{' '}
-                              ·{' '}
-                              <a
-                                href={
-                                  p.license.startsWith('cc by')
-                                    ? 'https://creativecommons.org/licenses/by/' +
-                                      (p.license.endsWith('3.0') ? '3.0' : '4.0') +
-                                      '/'
-                                    : 'https://creativecommons.org/publicdomain/zero/1.0/'
-                                }
-                                {...newTab}
-                              >
-                                {p.license.toUpperCase()}
-                              </a>
-                            </small>
-                          </>
-                        )}
-                      </>
-                    )
-                    return (
-                      <article key={p.pmid} className="record">
-                        {p.corrected && (
-                          <strong className="warning">
-                            {tr(
-                              'Correction published. Check PubMed before using this paper.',
-                              'सुधार प्रकाशित हुआ है। इस शोध का उपयोग करने से पहले PubMed जाँचें।',
-                              'ସଂଶୋଧନ ପ୍ରକାଶିତ। ଏହି ଗବେଷଣା ବ୍ୟବହାର ପୂର୍ବରୁ PubMed ଦେଖନ୍ତୁ।',
-                            )}
-                          </strong>
-                        )}
-                        <div className="between">
-                          <b>
-                            {p.year} · {recordTypes[p.type]}
-                          </b>
-                          {ai && <span className="pill">{relation[ai.relation]}</span>}
-                        </div>
-                        {l === 'en' ? (
-                          detail
-                        ) : (
-                          <details>
-                            <summary>
-                              {tr('Original publication', 'मूल अंग्रेज़ी प्रकाशन देखें', 'ମୂଳ ଇଂରାଜୀ ପ୍ରକାଶନ ଦେଖନ୍ତୁ')}
-                            </summary>
-                            {detail}
-                          </details>
-                        )}
-                        <p>{reasons[p.type]}</p>
-                        <div className="row ids">
-                          <a href={p.url} {...newTab}>
-                            PMID {p.pmid}
+                        {p.doi && (
+                          <a {...newTab} href={'https://doi.org/' + p.doi}>
+                            DOI {p.doi}
                             <ArrowUpRight />
                           </a>
-                          {p.doi && (
-                            <a {...newTab} href={'https://doi.org/' + p.doi}>
-                              DOI {p.doi}
-                              <ArrowUpRight />
-                            </a>
-                          )}
-                        </div>
-                      </article>
-                    )
-                  })}
-                  {count < shown.length && (
-                    <button className="soft" onClick={() => more(count + 5)}>
-                      {tr('Show more studies', 'और शोध देखें', 'ଆଉ ଗବେଷଣା ଦେଖନ୍ତୁ')} ({shown.length - count})
-                    </button>
-                  )}
-                </>
-              )}
-              <details>
-                <summary>
-                  <BookOpen />
-                  {tr('Check other sources', 'अन्य स्रोत जाँचें', 'ଅନ୍ୟ ସୂତ୍ର ଦେଖନ୍ତୁ')}
-                </summary>
-                <p>
-                  {tr(
-                    'Trial listings describe research plans. Medicine labels explain approved uses and warnings. Each link sends the same search terms to its publisher.',
-                    'परीक्षण सूची में शोध योजना है। दवा लेबल में स्वीकृत उपयोग और चेतावनी हैं। लिंक खोलने पर वही शब्द साइट को जाते हैं।',
-                    'ପରୀକ୍ଷଣ ତାଲିକାରେ ଯୋଜନା ଅଛି। ଔଷଧ ଲେବେଲରେ ଅନୁମୋଦିତ ବ୍ୟବହାର ଓ ଚେତାବନୀ ଅଛି। ଲିଙ୍କ୍ ଖୋଲିଲେ ସେହି ଶବ୍ଦ ସାଇଟ୍‌କୁ ଯାଏ।',
-                  )}
-                </p>
-                <div className="row ids">
-                  {[
-                    ['ClinicalTrials.gov', 'https://clinicaltrials.gov/search?term='],
-                    ['DailyMed', 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query='],
-                    ['Cochrane', 'https://www.cochrane.org/search/site/'],
-                    ['PubMed', 'https://pubmed.ncbi.nlm.nih.gov/?term='],
-                  ].map(([name, url]) => (
-                    <a key={name} {...newTab} href={url + encodeURIComponent(q.trim())}>
-                      {name}
-                      <ArrowUpRight />
-                    </a>
-                  ))}
-                </div>
-              </details>
-            </>
-          )}
-        </details>
-      )}
+                        )}
+                      </div>
+                    </article>
+                  )
+                })}
+                {count < shown.length && (
+                  <button className="soft" onClick={() => more(count + 5)}>
+                    {tr('Show more studies', 'और शोध देखें', 'ଆଉ ଗବେଷଣା ଦେଖନ୍ତୁ')} ({shown.length - count})
+                  </button>
+                )}
+              </>
+            )}
+            <details>
+              <summary>
+                <BookOpen />
+                {tr('Check other sources', 'अन्य स्रोत जाँचें', 'ଅନ୍ୟ ସୂତ୍ର ଦେଖନ୍ତୁ')}
+              </summary>
+              <p>
+                {tr(
+                  'Trial listings describe research plans. Medicine labels explain approved uses and warnings. Each link sends the same search terms to its publisher.',
+                  'परीक्षण सूची में शोध योजना है। दवा लेबल में स्वीकृत उपयोग और चेतावनी हैं। लिंक खोलने पर वही शब्द साइट को जाते हैं।',
+                  'ପରୀକ୍ଷଣ ତାଲିକାରେ ଯୋଜନା ଅଛି। ଔଷଧ ଲେବେଲରେ ଅନୁମୋଦିତ ବ୍ୟବହାର ଓ ଚେତାବନୀ ଅଛି। ଲିଙ୍କ୍ ଖୋଲିଲେ ସେହି ଶବ୍ଦ ସାଇଟ୍‌କୁ ଯାଏ।',
+                )}
+              </p>
+              <div className="row ids">
+                {[
+                  ['ClinicalTrials.gov', 'https://clinicaltrials.gov/search?term='],
+                  ['DailyMed', 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query='],
+                  ['Cochrane', 'https://www.cochrane.org/search/site/'],
+                  ['PubMed', 'https://pubmed.ncbi.nlm.nih.gov/?term='],
+                ].map(([name, url]) => (
+                  <a key={name} {...newTab} href={url + encodeURIComponent(q.trim())}>
+                    {name}
+                    <ArrowUpRight />
+                  </a>
+                ))}
+              </div>
+            </details>
+          </>
+        )}
+      </details>
     </section>
   )
 }
