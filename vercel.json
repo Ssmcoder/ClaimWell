@@ -7,6 +7,14 @@
     "api/research.py": {
       "maxDuration": 35,
       "excludeFiles": "{public/**,dist/**,node_modules/**,src/**,tests/**,tools/**,extension/**,.git/**,.github/**,server/app.py,server/review.py,server/maintenance.py,server/001.sql}"
+    },
+    "api/analyze.py": {
+      "maxDuration": 120,
+      "excludeFiles": "{public/**,dist/**,node_modules/**,src/**,tests/**,tools/**,extension/**,.git/**,.github/**,server/app.py,server/review.py,server/maintenance.py,server/001.sql}"
+    },
+    "api/media.py": {
+      "maxDuration": 120,
+      "excludeFiles": "{public/**,dist/**,node_modules/**,src/**,tests/**,tools/**,extension/**,.git/**,.github/**,server/app.py,server/review.py,server/maintenance.py,server/001.sql}"
     }
   },
   "headers": [

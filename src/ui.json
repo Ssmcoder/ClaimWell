@@ -95,14 +95,6 @@
     "लेख पढ़ें",
     "ଲେଖା ପଢ଼ନ୍ତୁ"
   ],
-  "Supported sites and privacy": [
-    "समर्थित साइटें और गोपनीयता",
-    "ସମର୍ଥିତ ସାଇଟ୍ ଓ ଗୋପନୀୟତା"
-  ],
-  "Fetching contacts the publisher. Paste a passage instead for other sites, social media and private or signed links. Supported hosts include": [
-    "लेख पढ़ने पर साइट से संपर्क होगा। निजी या अन्य लिंक के लिए अंश पेस्ट करें। उपलब्ध साइटें",
-    "ଲେଖା ପଢ଼ିଲେ ସାଇଟ୍ ସହ ଯୋଗାଯୋଗ ହେବ। ବ୍ୟକ୍ତିଗତ ବା ଅନ୍ୟ ଲିଙ୍କ୍ ପାଇଁ ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ। ଉପଲବ୍ଧ ସାଇଟ୍"
-  ],
   "Health claim": [
     "स्वास्थ्य दावा",
     "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି"
@@ -303,14 +295,6 @@
     "अन्य जगह स्थानीय आपातकालीन सेवा बुलाएँ।",
     "ଅନ୍ୟ ସ୍ଥାନରେ ସ୍ଥାନୀୟ ଜରୁରୀ ସେବା ଡାକନ୍ତୁ।"
   ],
-  "Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.": [
-    "केवल मंज़ूर खोज शब्द और माँगे गए लेख के लिंक होस्ट को जाते हैं। प्रकाशक और होस्ट अनुरोध दर्ज कर सकते हैं। खाता, विज्ञापन या सशुल्क एआई नहीं।",
-    "କେବଳ ଅନୁମୋଦିତ ଶବ୍ଦ ଓ ଚାହିଁଥିବା ଲେଖାର ଲିଙ୍କ୍ ହୋଷ୍ଟକୁ ଯାଏ। ପ୍ରକାଶକ ଓ ହୋଷ୍ଟ ଅନୁରୋଧ ଲେଖି ରଖିପାରନ୍ତି। ଖାତା, ବିଜ୍ଞାପନ ବା ସଶୁଳ୍କ ଏଆଇ ନାହିଁ।"
-  ],
-  "Article unavailable. Use an approved public URL or paste a short passage.": [
-    "लेख नहीं मिला। मान्य लिंक दें या छोटा अंश पेस्ट करें।",
-    "ଲେଖା ମିଳିଲା ନାହିଁ। ଅନୁମୋଦିତ ଲିଙ୍କ୍ ଦିଅନ୍ତୁ ବା ଛୋଟ ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ।"
-  ],
   "Health Claim Checker": [
     "स्वास्थ्य दावा जाँच",
     "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି ଯାଞ୍ଚ"
@@ -375,22 +359,6 @@
     "स्क्रीनशॉट पढ़ें",
     "ସ୍କ୍ରିନସଟ୍ ପଢ଼ନ୍ତୁ"
   ],
-  "Images stay in your browser. Check names, numbers and negations before proceeding.": [
-    "तस्वीर ब्राउज़र में रहती है। नाम, अंक और नकार जाँचें।",
-    "ଛବି ବ୍ରାଉଜରରେ ରହେ। ନାମ, ସଂଖ୍ୟା ଓ ନାସ୍ତିବାଚକ ଶବ୍ଦ ଦେଖନ୍ତୁ।"
-  ],
-  "Automatically check current research": [
-    "नए शोध अपने आप जाँचें",
-    "ନୂଆ ଗବେଷଣା ସ୍ୱୟଂଚାଳିତ ଯାଞ୍ଚ କରନ୍ତୁ"
-  ],
-  "Checking sends the keywords below and related public topics to medical indexes. Remove names and private details.": [
-    "जाँच में नीचे के खोज शब्द और संबंधित सार्वजनिक विषय चिकित्सा स्रोतों को भेजे जाते हैं। नाम व निजी विवरण हटाएँ।",
-    "ଯାଞ୍ଚ ପାଇଁ ତଳର ଶବ୍ଦ ଓ ସମ୍ପର୍କିତ ସାର୍ବଜନୀନ ବିଷୟ ଡାକ୍ତରୀ ସୂଚୀକୁ ପଠାଯାଏ। ନାମ ଓ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ହଟାନ୍ତୁ।"
-  ],
-  "Local sources only. No live updates.": [
-    "केवल स्थानीय स्रोत। नए शोध नहीं खोजे जाएँगे।",
-    "କେବଳ ସ୍ଥାନୀୟ ସୂତ୍ର। ନୂଆ ତଥ୍ୟ ଖୋଜା ହେବନି।"
-  ],
   "Missing model files (404). Reload the app. For local development, run npm run build.": [
     "मॉडल फ़ाइलें नहीं मिलीं (404)। ऐप फिर खोलें। स्थानीय विकास में npm run build चलाएँ।",
     "ମଡେଲ ଫାଇଲ ମିଳିଲାନି (404)। ଆପ୍ ପୁଣି ଖୋଲନ୍ତୁ। ସ୍ଥାନୀୟ ବିକାଶରେ npm run build ଚଲାନ୍ତୁ।"
@@ -411,8 +379,72 @@
     "स्क्रीनशॉट से निकाला गया पाठ जाँचें…",
     "ସ୍କ୍ରିନସଟ୍‌ରୁ ବାହାରିଥିବା ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ…"
   ],
-  "Text and screenshots stay on this device until you check. If you choose browser dictation, your browser may send speech to its provider. Private dictation keeps speech on this device. Results clear after 30 minutes. Language and saved topics stay in this browser.": [
-    "जाँच से पहले पाठ और स्क्रीनशॉट इसी डिवाइस पर रहते हैं। ब्राउज़र से बोलकर लिखने पर आवाज़ उसके सेवा प्रदाता को जा सकती है। निजी विकल्प में आवाज़ इसी डिवाइस पर रहती है। परिणाम 30 मिनट बाद मिट जाते हैं। भाषा और सहेजे विषय इस ब्राउज़र में रहते हैं।",
-    "ଯାଞ୍ଚ ପୂର୍ବରୁ ଲେଖା ଓ ସ୍କ୍ରିନସଟ୍ ଏହି ଡିଭାଇସରେ ରହେ। ବ୍ରାଉଜର ବିକଳ୍ପରେ ସ୍ୱର ସେବା ପ୍ରଦାନକାରୀଙ୍କ ପାଖକୁ ଯାଇପାରେ। ଗୋପନୀୟ ବିକଳ୍ପରେ ସ୍ୱର ଏହି ଡିଭାଇସରେ ରହେ। ୩୦ ମିନିଟ୍ ପରେ ଫଳାଫଳ ହଟିଯାଏ। ଭାଷା ଓ ସଞ୍ଚିତ ବିଷୟ ବ୍ରାଉଜରରେ ରହେ।"
+  "Analysis unavailable, try again": [
+    "विश्लेषण उपलब्ध नहीं है, फिर प्रयास करें",
+    "ବିଶ୍ଳେଷଣ ଉପଲବ୍ଧ ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+  ],
+  "AI checks send text to Google Gemini. On the free tier Google may use it to improve its products. Remove personal details first.": [
+    "एआई जाँच पाठ Google Gemini को भेजती है। मुफ़्त सेवा में Google इसे उत्पाद सुधारने के लिए इस्तेमाल कर सकता है। निजी जानकारी पहले हटाएँ।",
+    "ଏଆଇ ଯାଞ୍ଚରେ ଲେଖା Google Gemini କୁ ଯାଏ। ମାଗଣା ସେବାରେ Google ଏହାକୁ ଉତ୍ପାଦ ସୁଧାରିବାକୁ ବ୍ୟବହାର କରିପାରେ। ପ୍ରଥମେ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ କାଢ଼ନ୍ତୁ।"
+  ],
+  "Withdraw AI consent": [
+    "एआई की अनुमति वापस लें",
+    "ଏଆଇ ସମ୍ମତି ଫେରାଇନିଅନ୍ତୁ"
+  ],
+  "Article unavailable. Paste the article text instead.": [
+    "लेख उपलब्ध नहीं है। उसका पाठ पेस्ट करें।",
+    "ଲେଖା ଉପଲବ୍ଧ ନାହିଁ। ତାହାର ପାଠ ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Use a public HTTPS page. The host contacts the publisher. If access is blocked, paste the article text below.": [
+    "सार्वजनिक HTTPS लिंक दें। होस्ट प्रकाशक से संपर्क करता है। लिंक न खुले तो लेख नीचे पेस्ट करें।",
+    "ସାର୍ବଜନୀନ HTTPS ଲିଙ୍କ ଦିଅନ୍ତୁ। ହୋଷ୍ଟ ପ୍ରକାଶକଙ୍କୁ ସମ୍ପର୍କ କରେ। ନ ଖୋଲିଲେ ଲେଖା ତଳେ ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Finding health claims…": [
+    "स्वास्थ्य दावे खोजे जा रहे हैं…",
+    "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି ଖୋଜୁଛି…"
+  ],
+  "Find health claims": [
+    "स्वास्थ्य दावे खोजें",
+    "ସ୍ୱାସ୍ଥ୍ୟ ଦାବି ଖୋଜନ୍ତୁ"
+  ],
+  "This is not medically associated.": [
+    "यह स्वास्थ्य से संबंधित नहीं है।",
+    "ଏହା ସ୍ୱାସ୍ଥ୍ୟ ସମ୍ବନ୍ଧୀୟ ନୁହେଁ।"
+  ],
+  "Each claim must be 1,000 characters or fewer. Split or shorten it.": [
+    "हर दावा 1,000 अक्षर तक रखें। इसे बाँटें या छोटा करें।",
+    "ପ୍ରତି ଦାବି ୧,୦୦୦ ଅକ୍ଷର ଭିତରେ ରଖନ୍ତୁ। ବାଣ୍ଟନ୍ତୁ କିମ୍ବା ଛୋଟ କରନ୍ତୁ।"
+  ],
+  "Screenshot link": [
+    "स्क्रीनशॉट लिंक",
+    "ସ୍କ୍ରିନସଟ୍ ଲିଙ୍କ"
+  ],
+  "Load image": [
+    "चित्र खोलें",
+    "ଛବି ଖୋଲନ୍ତୁ"
+  ],
+  "Loading screenshot…": [
+    "स्क्रीनशॉट खुल रहा है…",
+    "ସ୍କ୍ରିନସଟ୍ ଖୋଲୁଛି…"
+  ],
+  "Read with AI": [
+    "एआई से पढ़ें",
+    "ଏଆଇରେ ପଢ଼ନ୍ତୁ"
+  ],
+  "Direct public HTTPS links to PNG, JPEG or WebP only, up to 3 MB. Login pages and social-media posts will not work.": [
+    "केवल 3 MB तक की PNG, JPEG या WebP का सीधा सार्वजनिक HTTPS लिंक दें। लॉगिन पेज या सोशल मीडिया पोस्ट नहीं खुलेंगे।",
+    "୩ MB ଭିତରେ PNG, JPEG କିମ୍ବା WebP ର ସିଧା ସାର୍ବଜନୀନ HTTPS ଲିଙ୍କ ଦିଅନ୍ତୁ। ଲଗ୍ଇନ୍ ପୃଷ୍ଠା ଓ ସୋସିଆଲ ମିଡିଆ ପୋଷ୍ଟ କାମ କରିବ ନାହିଁ।"
+  ],
+  "Screenshot unavailable. Upload the image or paste its text.": [
+    "स्क्रीनशॉट उपलब्ध नहीं है। चित्र अपलोड करें या पाठ पेस्ट करें।",
+    "ସ୍କ୍ରିନସଟ୍ ଉପଲବ୍ଧ ନାହିଁ। ଛବି ଅପଲୋଡ୍ କରନ୍ତୁ କିମ୍ବା ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ।"
+  ],
+  "Send the visible screenshot to Google Gemini? Hide all names, IDs and private details first. On the free tier Google may use the image, text and responses to improve its products.": [
+    "दिख रहा स्क्रीनशॉट Google Gemini को भेजें? पहले नाम, आईडी और निजी जानकारी छिपाएँ। मुफ़्त सेवा में Google चित्र, पाठ और उत्तरों का उपयोग उत्पाद सुधारने में कर सकता है।",
+    "ଦୃଶ୍ୟମାନ ସ୍କ୍ରିନସଟ୍ Google Gemini କୁ ପଠାଇବେ? ପ୍ରଥମେ ନାମ, ପରିଚୟ ଓ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଲୁଚାନ୍ତୁ। ମାଗଣା ସେବାରେ Google ଛବି, ଲେଖା ଓ ଉତ୍ତର ଉତ୍ପାଦ ସୁଧାରିବାକୁ ବ୍ୟବହାର କରିପାରେ।"
+  ],
+  "Read screenshot uses local OCR. Read with AI sends the cropped, masked image to Google Gemini after confirmation. Check numbers and negations.": [
+    "स्क्रीनशॉट स्थानीय OCR से पढ़ा जाता है। एआई विकल्प अनुमति के बाद छिपाए हिस्सों सहित संपादित चित्र Google Gemini को भेजता है। अंक और नकार जाँचें।",
+    "ସ୍କ୍ରିନସଟ୍ ସ୍ଥାନୀୟ OCR ରେ ପଢ଼ାଯାଏ। ସମ୍ମତି ପରେ ଏଆଇ ବିକଳ୍ପ ସମ୍ପାଦିତ ଛବି Google Gemini କୁ ପଠାଏ। ସଂଖ୍ୟା ଓ ନକାର ଯାଞ୍ଚ କରନ୍ତୁ।"
   ]
 }

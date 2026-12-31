@@ -1,3 +1,4 @@
+import { Privacy } from './Consent'
 import { useLanguage } from './i18n'
 import { desk } from './shared'
 import { catalog, title, external } from './checker'
@@ -101,6 +102,9 @@ export function Safety({
               )
             )}
           </p>
+        )}
+        {danger && region !== 'other' && (
+          <p>Tele-MANAS · <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a></p>
         )}
         {danger && poisoning && region !== 'other' && (
           <p>
@@ -737,7 +741,7 @@ export function LibraryView({
                 {n.phrases
                   ? labels[n.verdict || 'unclear'] +
                     ' · “' +
-                    n.phrases[l === 'en' ? 0 : l === 'hi' ? 1 : 2] +
+                    (n.phrases[l === 'en' ? 0 : l === 'hi' ? 1 : 2] || n.phrases[0]) +
                     '”'
                   : n.answers[l === 'en' ? 0 : l === 'hi' ? 1 : 2].split(/[.।]/u)[0]}
               </summary>
@@ -775,9 +779,9 @@ export function Method() {
     [
       tr('Read the evidence', 'साक्ष्य पढ़ें', 'ପ୍ରମାଣ ପଢ଼ନ୍ତୁ'),
       tr(
-        'Exact matches can show an educational assessment from dated sources. Similar topics are suggestions. High-risk questions need professional review. No clinician is on call here.',
-        'सटीक मिलान में दिनांकित स्रोतों का शैक्षिक सार मिलता है। मिलते विषय सुझाव हैं। अधिक जोखिम पर विशेषज्ञ समीक्षा चाहिए। यहाँ डॉक्टर उपलब्ध नहीं हैं।',
-        'ଠିକ୍ ମେଳରେ ତାରିଖ ସହ ସୂତ୍ରର ଶିକ୍ଷାମୂଳକ ସାର ମିଳେ। ସମାନ ବିଷୟ ପ୍ରସ୍ତାବ ମାତ୍ର। ବିପଦରେ ବିଶେଷଜ୍ଞ ସମୀକ୍ଷା ଦରକାର। ଏଠାରେ ଡାକ୍ତର ଉପଲବ୍ଧ ନାହାନ୍ତି।',
+        'Exact matches use current library notes. With your consent Gemini checks other claims against retrieved evidence or general knowledge. A missing study is flagged. No clinician reviews the AI answer.',
+        'सटीक मिलान में लाइब्रेरी नोट मिलता है। सहमति पर Gemini अन्य दावे शोध या सामान्य ज्ञान से जाँचता है। अध्ययन न मिलने पर सूचना दिखती है। डॉक्टर ने एआई का उत्तर नहीं जाँचा है।',
+        'ସଠିକ୍ ମେଳରେ ସଂଗ୍ରହ ଟିପ୍ପଣୀ ମିଳେ। ସମ୍ମତି ପରେ Gemini ଅନ୍ୟ ଦାବି ଗବେଷଣା କିମ୍ବା ସାଧାରଣ ଜ୍ଞାନରେ ଯାଞ୍ଚ କରେ। ଅଧ୍ୟୟନ ନ ମିଳିଲେ ସୂଚନା ମିଳେ। ଏଆଇ ଉତ୍ତର ଡାକ୍ତର ଯାଞ୍ଚ କରିନାହାନ୍ତି।',
       ),
     ],
     [
@@ -839,16 +843,7 @@ export function Method() {
         )}
       </div>
       <h2>{w('Your privacy')}</h2>
-      <p>
-        {w(
-          'Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.',
-        )}
-      </p>
-      <p>
-        {w(
-          'Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.',
-        )}
-      </p>
+      <Privacy />
       <Report subject="general" onDone={() => {}} />
       {desk && (
         <>

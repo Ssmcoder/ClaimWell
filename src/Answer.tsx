@@ -1,6 +1,5 @@
-import { BookOpen, ArrowUpRight, LoaderCircle, CheckCircle2, HelpCircle, XCircle } from 'lucide-react'
+import { BookOpen, ArrowUpRight, CheckCircle2, HelpCircle, XCircle } from 'lucide-react'
 import { useLanguage } from './i18n'
-import type { Summary } from './verdict'
 import type { Entry } from './shared'
 import notes from './notes.json'
 import briefs from './briefs.json'
@@ -46,6 +45,8 @@ export function verdictLabels(tr: (en: string, hi: string, or: string) => string
     true: tr('True', 'सही', 'ସତ'),
     false: tr('False', 'गलत', 'ଭୁଲ'),
     mixed: tr('Misleading as stated', 'दावा भ्रामक है', 'ଦାବିଟି ଭ୍ରମାତ୍ମକ'),
+    mostly_true: tr('Mostly true', 'काफ़ी हद तक सही', 'ଅଧିକାଂଶ ସତ'),
+    mostly_false: tr('Mostly false', 'काफ़ी हद तक गलत', 'ଅଧିକାଂଶ ଭୁଲ'),
     support: tr('Likely true', 'संभवतः सही', 'ସମ୍ଭବତଃ ସତ'),
     against: tr('Likely false', 'संभवतः गलत', 'ସମ୍ଭବତଃ ଭୁଲ'),
     limited: tr('Possible, with limits', 'संभव है, पर सीमाएँ हैं', 'ସମ୍ଭବ, କିନ୍ତୁ ସୀମା ଅଛି'),
@@ -56,198 +57,119 @@ export function verdictLabels(tr: (en: string, hi: string, or: string) => string
   }
 }
 
-type Props = {
-  note?: Entry
-  id: string
-  checked?: string
-  loading: boolean
-  failed: boolean
-  off: boolean
-  summary: Summary
-  scanned: boolean
-  partial: boolean
-  refresh?: () => void
+export type Analysis = {
+  verdict: 'true' | 'mostly_true' | 'mixed' | 'mostly_false' | 'false' | 'unproven' | 'not_medical'
+  confidence: 'high' | 'moderate' | 'low'
+  basis: 'retrieved_evidence' | 'general_knowledge' | 'none'
+  short_answer: string
+  explanation: string
+  what_to_do: string
+  warning: string
+  source_ids: number[]
+  sources: { id: number; title: string; url: string }[]
 }
-export function Answer({
-  note,
-  id,
-  checked,
-  loading,
-  failed,
-  off,
-  summary,
-  scanned,
-  partial,
-  refresh,
-}: Props) {
+
+function Links({ links }: { links: { title: string; url: string }[] }) {
+  return (
+    <div className="sourceStrip">
+      {links.map((r) => (
+        <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer">
+          <BookOpen /> {r.title} <ArrowUpRight />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+export function LibraryAnswer({ id, note }: { id: string; note?: Entry }) {
   const { tr, l, date } = useLanguage()
   const idx = l === 'en' ? 0 : l === 'hi' ? 1 : 2
   const b = prepared[id]
-  const used = b?.checked || note?.checked
-  const age = used ? (Date.now() - Date.parse(used)) / 86400000 : Infinity
-  const current = age >= -1 && age < 90
-  const titles = verdictLabels(tr)
-  const problem = off || failed
-  const prior = b?.verdict || labels[id] || 'unclear'
-  const recentConflict =
-    summary.key === 'mixed' ||
-    (current &&
-      ((prior === 'true' && summary.key === 'against') || (prior === 'false' && summary.key === 'support')))
-  const fixed = current && !recentConflict
-  const verdict = recentConflict ? 'conflict' : fixed ? prior : problem ? 'unavailable' : summary.key
-  const direct = verdict === 'support' || verdict === 'against'
-  const causes: Record<string, string> = {
-    single: tr(
-      'The available finding needs independent confirmation. One result may not hold up in other groups.',
-      'इस नतीजे की स्वतंत्र पुष्टि चाहिए। दूसरे समूहों में असर अलग हो सकता है।',
-      'ଏହି ଫଳର ସ୍ୱାଧୀନ ଯାଞ୍ଚ ଦରକାର। ଅନ୍ୟ ଗୋଷ୍ଠୀରେ ଫଳ ଭିନ୍ନ ହୋଇପାରେ।',
-    ),
-    weak: tr(
-      'The results may depend on who was studied and how the outcome was measured. We cannot say how large the effect would be for an individual.',
-      'कुछ नतीजे दावे के पक्ष में हैं, पर वे खास समूहों तक सीमित हो सकते हैं। पुष्टि के लिए प्रमाण कम हैं।',
-      'କେତେକ ଫଳ ଦାବି ସପକ୍ଷରେ ଅଛି। ଏହା ନିର୍ଦ୍ଦିଷ୍ଟ ଗୋଷ୍ଠୀ ପାଇଁ ହୋଇପାରେ। ନିଶ୍ଚିତ ପ୍ରମାଣ କମ୍।',
-    ),
-    cure: tr(
-      'The available evidence does not establish a cure. Improving a symptom or a test result does not show that a disease has gone away.',
-      'उपलब्ध प्रमाण से रोग ठीक होना सिद्ध नहीं होता। लक्षण या जाँच में सुधार से रोग खत्म होना साबित नहीं होता।',
-      'ଉପଲବ୍ଧ ପ୍ରମାଣରୁ ରୋଗ ଭଲ ହେବା ସିଦ୍ଧ ହୁଏ ନାହିଁ। ଲକ୍ଷଣ ବା ପରୀକ୍ଷାରେ ଉନ୍ନତି ହେବା ଯଥେଷ୍ଟ ନୁହେଁ।',
-    ),
-    complex: tr(
-      'The sources cannot safely settle this exact wording. Conditions, quantities or a change in wording can change the answer.',
-      'इस दावे के ठीक इन्हीं शब्दों की पुष्टि नहीं हो सकी। शर्त या मात्रा बदलने पर उत्तर बदल सकता है।',
-      'ଏହି ନିର୍ଦ୍ଦିଷ୍ଟ ଦାବିର ନିଶ୍ଚିତ ଉତ୍ତର ମିଳିନି। ସର୍ତ୍ତ ବା ପରିମାଣ ବଦଳିଲେ ଉତ୍ତର ବଦଳିପାରେ।',
-    ),
-    scope: scanned
-      ? tr(
-          'The findings we could read did not clearly establish this exact effect in the people concerned. The claim remains unverified.',
-          'उपलब्ध नतीजों से संबंधित लोगों में यही असर साबित नहीं हुआ। दावा अभी अपुष्ट है।',
-          'ମିଳିଥିବା ଫଳରୁ ସମ୍ପୃକ୍ତ ଲୋକଙ୍କ ଉପରେ ଠିକ୍ ଏହି ପ୍ରଭାବ ସ୍ପଷ୍ଟ ହୋଇନି। ଦାବିଟି ଅପ୍ରମାଣିତ।',
-        )
-      : tr(
-          'We could not find usable results for this exact question. A missing study cannot prove a claim false.',
-          'इस प्रश्न का उपयोगी नतीजा नहीं मिला। अध्ययन न मिलने से दावा गलत साबित नहीं होता।',
-          'ଏହି ପ୍ରଶ୍ନ ପାଇଁ ଉପଯୋଗୀ ଫଳ ମିଳିନି। ପ୍ରମାଣ ନ ମିଳିବା ଦାବିକୁ ଭୁଲ ପ୍ରମାଣ କରେନି।',
-        ),
-  }
+  const verdict = b?.verdict || labels[id]
   const local = (i: number, en?: string) =>
     idx === 0 ? en : (notes as Record<string, string[][]>)[id]?.[i]?.[idx - 1] || en
-  const reasoning = fixed
-    ? b?.answers[idx] || local(0, note?.summary)
-    : recentConflict
-      ? tr(
-          'Relevant findings disagree about the effect. A definite yes or no could mislead you.',
-          'नतीजों में मतभेद है। पक्का हाँ या नहीं कहना भ्रामक होगा।',
-          'ଫଳାଫଳ ଭିନ୍ନ। ନିଶ୍ଚିତ ହଁ ବା ନା କହିବା ଭ୍ରମାତ୍ମକ ହେବ।',
-        )
-      : problem
-        ? tr(
-            'New evidence could not be checked. This does not establish whether the claim is true.',
-            'नए प्रमाण की जाँच नहीं हो सकी। इससे दावे की सच्चाई तय नहीं होती।',
-            'ନୂଆ ପ୍ରମାଣ ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ଦାବିର ସତ୍ୟତା ଜଣାପଡ଼ିନି।',
-          )
-        : direct
-          ? verdict === 'support'
-            ? tr(
-                'Recent research summaries describe the same effect. How much it helps or harms can vary from person to person.',
-                'हाल के शोध सार इसी प्रभाव की बात करते हैं। असर हर व्यक्ति में अलग हो सकता है।',
-                'ସାମ୍ପ୍ରତିକ ଗବେଷଣା ସାରାଂଶ ଏହି ପ୍ରଭାବ ଦର୍ଶାଏ। ବ୍ୟକ୍ତି ଅନୁସାରେ ପ୍ରଭାବ ଭିନ୍ନ ହୋଇପାରେ।',
-              )
-            : tr(
-                'Recent reviews report a change in the opposite direction to the claim.',
-                'हाल की समीक्षाएँ उलटी दिशा में बदलाव बताती हैं।',
-                'ନୂଆ ସମୀକ୍ଷା ଦାବିର ବିପରୀତ ପରିବର୍ତ୍ତନ ଦର୍ଶାଏ।',
-              )
-          : causes[summary.reason] || causes.scope
-  const base = fixed
-    ? b
-      ? [
-          { url: b.url, title: b.source },
-          ...(b.more ? [{ url: b.more, title: new URL(b.more).hostname }] : []),
-        ]
-      : note?.sources?.map((s) => ({ url: s.url, title: new URL(s.url).hostname.replace(/^www\./, '') })) ||
-        []
-    : summary.links
-  const refs = fixed
-    ? [...base, ...summary.links.filter((r) => !base.some((b) => b.url === r.url))].slice(0, 4)
-    : base
-  const Icon =
-    verdict === 'true' || verdict === 'support'
-      ? CheckCircle2
-      : verdict === 'false' || verdict === 'against'
-        ? XCircle
-        : HelpCircle
-  const status = loading
-    ? tr('Checking current evidence…', 'नए प्रमाण जाँच रहे हैं…', 'ନୂଆ ପ୍ରମାଣ ଯାଞ୍ଚ ଚାଲିଛି…')
-    : off
-      ? tr('Local check only', 'केवल स्थानीय जाँच', 'କେବଳ ସ୍ଥାନୀୟ ଯାଞ୍ଚ')
-      : failed
-        ? tr('Live update unavailable', 'नई जानकारी उपलब्ध नहीं', 'ନୂଆ ତଥ୍ୟ ମିଳିନି')
-        : partial
-          ? tr('Some sources unavailable', 'कुछ स्रोत उपलब्ध नहीं', 'କିଛି ସୂତ୍ର ମିଳିନି')
-          : tr('Research checked', 'शोध जाँचा गया', 'ଗବେଷଣା ଯାଞ୍ଚ ହେଲା')
+  const links = b
+    ? [{ url: b.url, title: b.source }, ...(b.more ? [{ url: b.more, title: new URL(b.more).hostname }] : [])]
+    : note?.sources || []
   return (
-    <div className="answerWrap" aria-live="polite" aria-busy={loading}>
-      {loading ? (
-        <div role="status" className="row progress">
-          <LoaderCircle className="spin" />
-          {status}
+    <div className="answerWrap">
+      <section className={'answerBox ' + verdict}>
+        <h2>{verdictLabels(tr)[verdict]}</h2>
+        <p className="finding">{b?.answers[idx] || local(0, note?.summary)}</p>
+        {note && <p>{local(1, note.explanation)}</p>}
+        <small>
+          {tr('Source note', 'स्रोत नोट', 'ସୂତ୍ର ଟିପ୍ପଣୀ')} · {date(b?.checked || note!.checked)}
+        </small>
+      </section>
+      <Links links={links} />
+    </div>
+  )
+}
+
+export function Answer({ data }: { data: Analysis }) {
+  const { tr } = useLanguage()
+  if (data.verdict === 'not_medical')
+    return (
+      <p>
+        {tr(
+          'This claim is not medically associated.',
+          'यह दावा स्वास्थ्य से संबंधित नहीं है।',
+          'ଏହି ଦାବି ସ୍ୱାସ୍ଥ୍ୟ ସମ୍ବନ୍ଧୀୟ ନୁହେଁ।',
+        )}
+      </p>
+    )
+  const confidence = {
+    high: tr('High', 'उच्च', 'ଉଚ୍ଚ'),
+    moderate: tr('Moderate', 'मध्यम', 'ମଧ୍ୟମ'),
+    low: tr('Low', 'कम', 'କମ୍'),
+  }
+  const Icon = data.verdict.endsWith('true')
+    ? CheckCircle2
+    : data.verdict.endsWith('false')
+      ? XCircle
+      : HelpCircle
+  return (
+    <div className="answerWrap">
+      {data.warning && (
+        <div role="alert" className="warning danger">
+          {data.warning}
         </div>
+      )}
+      <section className={'answerBox ' + data.verdict}>
+        <div className="between">
+          <h2>
+            <Icon />{' '}
+            {data.verdict === 'mixed' ? tr('Mixed', 'मिश्रित', 'ମିଶ୍ରିତ') : verdictLabels(tr)[data.verdict]}
+          </h2>
+          <span className="pill">
+            {tr('Confidence', 'विश्वास', 'ଭରସା')} · {confidence[data.confidence]}
+          </span>
+        </div>
+        <p className="finding">{data.short_answer}</p>
+        <p>{data.explanation}</p>
+        <p>
+          <strong>{tr('What to do', 'क्या करें', 'କଣ କରିବେ')}</strong>
+          <br />
+          {data.what_to_do}
+        </p>
+        <small>
+          {tr(
+            'AI-generated, not reviewed by a doctor',
+            'एआई से बना उत्तर, डॉक्टर ने नहीं जाँचा',
+            'ଏଆଇ ଉତ୍ତର, ଡାକ୍ତର ସମୀକ୍ଷା କରିନାହାନ୍ତି',
+          )}
+        </small>
+      </section>
+      {data.basis === 'general_knowledge' ? (
+        <p className="muted">
+          {tr(
+            'No study was retrieved for this answer',
+            'इस उत्तर के लिए कोई अध्ययन नहीं मिला',
+            'ଏହି ଉତ୍ତର ପାଇଁ କୌଣସି ଅଧ୍ୟୟନ ମିଳିଲା ନାହିଁ',
+          )}
+        </p>
       ) : (
-        <>
-          <section className={'answerBox ' + verdict}>
-            <h2>
-              <Icon />
-              {titles[verdict]}
-            </h2>
-            {!fixed && summary.explanation && !problem && !recentConflict && (
-              <p className="finding">{summary.explanation[idx]}</p>
-            )}
-            <p className={!fixed && summary.explanation ? '' : 'finding'}>{reasoning}</p>
-            {fixed && note && <p>{local(1, note.explanation)}</p>}
-            {!fixed && !direct && (
-              <small>
-                {tr(
-                  'Keep prescribed care in place. Ask a clinician before making a treatment decision.',
-                  'निर्धारित इलाज जारी रखें। इलाज का फ़ैसला लेने से पहले डॉक्टर से पूछें।',
-                  'ନିର୍ଦ୍ଧାରିତ ଚିକିତ୍ସା ଜାରି ରଖନ୍ତୁ। ଚିକିତ୍ସା ବିଷୟରେ ଡାକ୍ତରଙ୍କୁ ପଚାରନ୍ତୁ।',
-                )}
-              </small>
-            )}
-          </section>
-          <div className="sourceStrip">
-            {refs.map((r) => (
-              <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer">
-                <BookOpen />
-                {r.title}
-                <ArrowUpRight />
-              </a>
-            ))}
-            {fixed && used && (
-              <small>
-                {tr('Source note', 'स्रोत नोट', 'ସୂତ୍ର ଟିପ୍ପଣୀ')} · {date(used)}
-              </small>
-            )}
-          </div>
-          <div className="row statusline">
-            <small>
-              {status}
-              {checked
-                ? ' · ' +
-                  date(checked) +
-                  ' ' +
-                  new Date(checked).toLocaleTimeString(l === 'en' ? 'en-GB' : l + '-IN', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })
-                : ''}
-            </small>
-            {failed && refresh && (
-              <button className="link" onClick={refresh}>
-                {tr('Retry', 'फिर से कोशिश करें', 'ପୁଣି ଚେଷ୍ଟା')}
-              </button>
-            )}
-          </div>
-        </>
+        <Links links={data.sources} />
       )}
     </div>
   )

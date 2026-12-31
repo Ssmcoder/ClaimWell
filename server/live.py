@@ -134,6 +134,7 @@ def pm(q):
             parts=a.findall('Abstract/AbstractText')
             body=clean(' '.join(''.join(x.itertext()) for x in parts),18000)
             item['inspected']=bool(body)
+            item['_abstract']=body
             item['signals']=findings(body,item['title'],q)
             item['lead']=clean(a.findtext('AuthorList/Author/LastName'),65)
             pmcid=node.findtext('.//ArticleId[@IdType="pmc"]','')
@@ -222,12 +223,13 @@ def merge(rows):
             if re.sub(r'\W','',r['title'].lower())!=re.sub(r'\W','',e['title'].lower()):continue
             if e['doi'] and r['doi'] and e['doi']!=r['doi']:continue
             e['providers']=sorted(set(e['providers']+r['providers']))
-            for k in ['license','passage','author','doi','year','journal','pmcid','inspected','signals','lead']:
+            for k in ['license','passage','author','doi','year','journal','pmcid','inspected','signals','lead','_abstract']:
                 if not e.get(k) and r.get(k):e[k]=r[k]
     # Keep corrected papers visible as leads only. An old abstract must
     # never decide a claim, even if it was also indexed by Europe PMC.
     for row in unique.values():
         if row['pmid'] in corrected_ids or row['doi'] in corrected_dois:
+            row.pop('_abstract',None)
             row.update(corrected=True,signals=[],inspected=False,passage='')
     return list(unique.values())
 
@@ -278,7 +280,7 @@ def medline(q):
         seen.add(url)
     return sorted(results,key=lambda r:-r['overlap'])[:3]
 
-def live(terms):
+def live(terms, *, internal=False):
     q=normalize_terms(terms)
     from . import sources
     status={};rows=[];failures={};guidance=[];extra=[]
@@ -314,9 +316,11 @@ def live(terms):
     # Apply warning flags across both feeds before merging.
     excluded={r['excluded'] for r in rows if 'excluded' in r}
     records=merge([r for r in rows if 'excluded' not in r and r['pmid'] not in excluded])
+    if not internal:
+        for record in records:record.pop("_abstract", None)
     # A provider outage must not transform into a negative verdict.
     candidates=[r for r in records if r.get('pmcid') and not r.get('corrected') and not r['passage']][:2]
-    if candidates and sum(bool(r['passage']) for r in records)<3:
+    if not internal and candidates and sum(bool(r['passage']) for r in records)<3:
         found=0
         for i,r in enumerate(candidates):
             if i:time.sleep(.38)

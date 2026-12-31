@@ -1,18 +1,24 @@
 import { useState, useRef, useEffect } from 'react'
 import { UploadCloud, RotateCw, ScanText, LoaderCircle, Trash2 } from 'lucide-react'
+import { request } from './analysis'
+import { resizedImage } from './imageInput'
+import { desk } from './shared'
 import { words } from './i18n'
 import type { Lang } from './shared'
 
 type Props = {
+  disabled: boolean
+  onExtract: (data: { claims?: string[]; emergency?: boolean }) => void
   lang: Lang
   onRead: (s: string) => void
   onBusy: (b: boolean) => void
   shared?: File
   onSharedUsed?: () => void
 }
-export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy }: Props) {
+export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy, onExtract, disabled }: Props) {
   const w = words(lang)
   const selection = useRef(0)
+  const [address, link] = useState('')
   useEffect(() => {
     if (shared) {
       select(shared)
@@ -66,9 +72,9 @@ export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy }: Props
     turn(0)
     onRead('')
   }
-  async function select(f: File) {
-    if (!f) return
-    clear()
+  async function select(f: File, loaded = false) {
+    if (!f || disabled) return
+    if (!loaded) clear()
     const token = selection.current
     if (f.size > 1024 * 1024 * 8 || f.size < 12) {
       fail('Use a file within the size limit.')
@@ -141,6 +147,46 @@ export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy }: Props
       Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)) * c.height,
     ]
   }
+  async function fromLink() {
+    clear()
+    const ctrl = (controller.current = new AbortController())
+    setBusy('Loading screenshot…')
+    try {
+      const data = await request('media', { screenshot: address.trim() }, ctrl.signal)
+      if (ctrl.signal.aborted) return
+      const bytes = Uint8Array.from(atob(data.image), (ch) => ch.charCodeAt(0))
+      await select(new File([bytes], 'screenshot', { type: data.mime }), true)
+    } catch {
+      if (!ctrl.signal.aborted) fail('Screenshot unavailable. Upload the image or paste its text.')
+    } finally {
+      if (!ctrl.signal.aborted) setBusy('')
+    }
+  }
+  async function readAI() {
+    if (
+      !file ||
+      disabled ||
+      !window.confirm(
+        w(
+          'Send the visible screenshot to Google Gemini? Hide all names, IDs and private details first. On the free tier Google may use the image, text and responses to improve its products.',
+        ),
+      )
+    )
+      return
+    const ctrl = (controller.current = new AbortController())
+    fail('')
+    setBusy('Finding health claims…')
+    try {
+      const image = await resizedImage(file, rot, boxes, crop)
+      if (ctrl.signal.aborted) return
+      const data = await request('media', { image }, ctrl.signal)
+      if (!ctrl.signal.aborted) onExtract(data)
+    } catch {
+      if (!ctrl.signal.aborted) fail('Analysis unavailable, try again')
+    } finally {
+      if (!ctrl.signal.aborted) setBusy('')
+    }
+  }
   async function read() {
     if (!file || !board.current) return
     const ctrl = new AbortController()
@@ -192,24 +238,56 @@ export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy }: Props
   return (
     <div className="media">
       {!file ? (
-        <label
-          className="drop"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault()
-            select(e.dataTransfer.files[0])
-          }}
-        >
-          <UploadCloud />
-          <strong>{w('Choose or drop a screenshot')}</strong>
-          <small>{w('PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans')}</small>
-          <input
-            className="sr"
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={(e) => select(e.target.files![0])}
-          />
-        </label>
+        <>
+          <div className="url">
+            <label htmlFor="screenshot-link">{w('Screenshot link')}</label>
+            <div className="row">
+              <input
+                id="screenshot-link"
+                type="url"
+                maxLength={4096}
+                placeholder="https://…/image.png"
+                disabled={!!busy || disabled}
+                value={address}
+                onChange={(e) => link(e.target.value)}
+              />
+              {busy ? (
+                <button onClick={cancel}>
+                  <LoaderCircle className="spin" />
+                  {w('Cancel')}
+                </button>
+              ) : (
+                <button className="soft" disabled={disabled || !address.trim()} onClick={fromLink}>
+                  {w('Load image')}
+                </button>
+              )}
+            </div>
+            <small>
+              {w(
+                'Direct public HTTPS links to PNG, JPEG or WebP only, up to 3 MB. Login pages and social-media posts will not work.',
+              )}
+            </small>
+          </div>
+          <label
+            className="drop"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault()
+              select(e.dataTransfer.files[0])
+            }}
+          >
+            <UploadCloud />
+            <strong>{w('Choose or drop a screenshot')}</strong>
+            <small>{w('PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans')}</small>
+            <input
+              className="sr"
+              disabled={disabled || !!busy}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={(e) => select(e.target.files![0])}
+            />
+          </label>
+        </>
       ) : (
         <>
           <div className="between">
@@ -256,14 +334,25 @@ export function Screenshot({ lang, onRead, shared, onSharedUsed, onBusy }: Props
               {w(busy)} {w('Cancel')}
             </button>
           ) : (
-            <button className="soft" onClick={read}>
-              <ScanText />
-              {w('Read screenshot')}
-            </button>
+            <div className="row">
+              <button className="soft" disabled={disabled} onClick={read}>
+                <ScanText />
+                {w('Read screenshot')}
+              </button>
+              {!desk && (
+                <button className="soft" disabled={disabled} onClick={readAI}>
+                  {w('Read with AI')}
+                </button>
+              )}
+            </div>
           )}
         </>
       )}
-      <small>{w('Images stay in your browser. Check names, numbers and negations before proceeding.')}</small>
+      <small>
+        {w(
+          'Read screenshot uses local OCR. Read with AI sends the cropped, masked image to Google Gemini after confirmation. Check numbers and negations.',
+        )}
+      </small>
       {error && (
         <p className="error" role="alert">
           {w(error)}

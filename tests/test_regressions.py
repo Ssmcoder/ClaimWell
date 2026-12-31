@@ -108,7 +108,7 @@ def test_article_validates_every_address_and_tries_ipv4_first(monkeypatch):
     res.headers=Message()
     res.headers['Content-Type']='text/html'
     res.getheader.return_value='identity'
-    res.read.return_value=b'<main><p>This is an ordinary fixture with a long enough sentence for the reader.</p></main>'
+    res.read1.side_effect=[b'<main><p>This is an ordinary fixture with a long enough sentence for the reader.</p></main>',b'']
     assert 'fixture' in connectors.article('https://www.who.int/topics')
     assert attempted==pool[::-1]
     sock.close.assert_called_once()
