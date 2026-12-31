@@ -4,7 +4,7 @@ import type { Lang } from './shared'
 export type VoiceState = 'idle' | 'starting' | 'listening' | 'finishing'
 export type VoiceIssue = 'missing' | 'permission' | 'device' | 'unsupported' | 'quiet' | 'runtime'
   | 'limit' | 'download' | 'integrity' | 'timeout' | 'review' | ''
-type Events = {
+export type Events = {
   phase: (value: VoiceState) => void
   progress: (mb: number | null) => void
   text: (value: string) => void
@@ -72,6 +72,11 @@ export function listen(language: Lang, draft: string, events: Events) {
       if (!closed) worker?.postMessage({ samples }, [samples.buffer])
     }).catch(() => close('runtime'))
   }
+  function resetWait() {
+    if (!finishing) return
+    clearTimeout(clock)
+    clock = window.setTimeout(() => close('timeout'), 150000)
+  }
   function stop() {
     if (closed || finishing) return
     if (!listening) return close()
@@ -80,7 +85,7 @@ export function listen(language: Lang, draft: string, events: Events) {
     releaseMic()
     if (!queued) return close('quiet')
     events.phase('finishing')
-    clock = window.setTimeout(() => close('timeout'), 120000)
+    resetWait()
     void pending.then(() => {
       if (!closed) worker?.postMessage({ end: true })
     })
@@ -111,6 +116,7 @@ export function listen(language: Lang, draft: string, events: Events) {
       worker.onmessage = ({ data }) => {
         if (closed) return
         if (data.error) return close(data.error)
+        resetWait()
         if (typeof data.download === 'number') return events.progress(data.download)
         if (data.ready) return events.progress(null)
         if (data.finished) return close(current === draft ? 'quiet' : 'review')

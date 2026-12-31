@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Mic, Square, X } from 'lucide-react'
 import { useLanguage } from './i18n'
 import { langs, type Lang } from './shared'
-import { listen, type VoiceIssue, type VoiceState } from './listen'
+import { deviceSpeech, findLocalSpeech } from './deviceSpeech'
+import { listen, type Events, type VoiceIssue, type VoiceState } from './listen'
 
 type Props = {
   lang: Lang
@@ -35,6 +36,7 @@ export function VoiceButton({ lang, text, onRead, onBusy, disabled }: Props) {
     integrity: w('The downloaded model failed verification and was blocked. Reload to try again.'),
   }
   useLayoutEffect(() => {
+    void findLocalSpeech(lang)
     const cancel = () => session.current?.cancel()
     const hide = () => { if (document.hidden) cancel() }
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') cancel() }
@@ -47,7 +49,7 @@ export function VoiceButton({ lang, text, onRead, onBusy, disabled }: Props) {
       document.removeEventListener('visibilitychange', hide)
       document.removeEventListener('keydown', key)
     }
-  }, [])
+  }, [lang])
   function toggle() {
     if (active) {
       if (listening) session.current?.stop()
@@ -59,7 +61,7 @@ export function VoiceButton({ lang, text, onRead, onBusy, disabled }: Props) {
     message('')
     download(null)
     onBusy(true)
-    session.current = listen(lang, text, {
+    const handlers: Events = {
       phase: setPhase,
       progress: download,
       text: onRead,
@@ -70,7 +72,8 @@ export function VoiceButton({ lang, text, onRead, onBusy, disabled }: Props) {
         setPhase('idle')
         onBusy(false)
       },
-    })
+    }
+    session.current = deviceSpeech(lang, text, handlers) ?? listen(lang, text, handlers)
   }
   const label = !active ? tr('Speak', 'बोलें', 'କୁହନ୍ତୁ') : listening ? tr('Stop', 'रोकें', 'ବନ୍ଦ କରନ୍ତୁ') : w('Cancel')
   const status = phase === 'starting' ? tr('Starting microphone…', 'माइक्रोफ़ोन चालू हो रहा है…', 'ମାଇକ୍‌ ଚାଲୁ ହେଉଛି…')

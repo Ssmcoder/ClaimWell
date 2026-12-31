@@ -52,28 +52,60 @@ export async function weights(url: URL, sha: string) {
   while (!bytes || offset < bytes.length) {
     const end = Math.min(offset + stride, bytes?.length ?? Infinity) - 1
     for (let tries = 0; ; tries++) {
+      // A slow connection can still be healthy. Time out on inactivity,
+      // not on the elapsed time of a complete 4 MiB range request.
+      const controller = new AbortController()
+      let timer: number
+      const reset = () => {
+        clearTimeout(timer)
+        timer = self.setTimeout(() => controller.abort(), 65000)
+      }
+      reset()
       try {
         const res = await fetch(url, {
           credentials: 'omit',
           redirect: 'error',
-          signal: AbortSignal.timeout(65000),
+          signal: controller.signal,
           headers: { Range: 'bytes=' + offset + '-' + end },
         })
         if (res.status === 404) {
           missing()
           throw Error('missing')
         }
-        if (res.status === 200) {
-          const full = new Uint8Array(await res.arrayBuffer())
-          if (full.byteLength < 1 || full.byteLength > 100000000) throw Error('Invalid asset length')
-          bytes = full
-          offset = full.length
+        if (res.status !== 200 && res.status !== 206) throw Error('Invalid asset range')
+        const range = res.status === 206
+          ? assetRange(res.headers.get('content-range'), offset, end, bytes?.length)
+          : undefined
+        if (!res.body) throw Error('Empty body')
+        const reader = res.body.getReader()
+        const parts: Uint8Array<ArrayBuffer>[] = []
+        let length = 0, last = 0
+        reset()
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          length += value.length
+          if (length > (range?.length ?? 100000000)) throw Error('Invalid asset length')
+          parts.push(value)
+          reset()
+          if (length - last >= 65536) {
+            report((range ? offset : 0) + length)
+            last = length
+          }
+        }
+        if (!length) throw Error('Empty asset')
+        const piece = new Uint8Array(length)
+        let at = 0
+        for (const part of parts) {
+          piece.set(part, at)
+          at += part.length
+        }
+        if (!range) {
+          bytes = piece
+          offset = length
           report(offset)
           break
         }
-        if (res.status !== 206) throw Error('Invalid asset range')
-        const range = assetRange(res.headers.get('content-range'), offset, end, bytes?.length)
-        const piece = new Uint8Array(await res.arrayBuffer())
         if (piece.length !== range.length) throw Error('Incomplete asset')
         bytes ??= new Uint8Array(range.total)
         bytes.set(piece, offset)
@@ -81,12 +113,15 @@ export async function weights(url: URL, sha: string) {
         report(offset)
         break
       } catch (e) {
+        controller.abort()
         if (issue === 'missing') throw e
         if (tries >= 2) {
           issue = 'download'
           throw e
         }
         await new Promise((done) => setTimeout(done, 700 * (tries + 1)))
+      } finally {
+        clearTimeout(timer!)
       }
     }
   }
