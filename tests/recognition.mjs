@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { deviceSpeech } from '../src/deviceSpeech.ts'
 
-function fixture(t, lang = 'hi') {
+function fixture(t, lang = 'hi', stalled = false) {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let engine
   const text = [],
@@ -14,7 +14,7 @@ function fixture(t, lang = 'hi') {
     starts = 0
     start() {
       this.starts++
-      this.onstart()
+      if (!stalled) this.onstart()
     }
     stop() {
       this.onend()
@@ -86,4 +86,39 @@ test('provider errors preserve draft for fallback, private mode cannot contact a
   assert.equal(deviceSpeech('en', 'Draft', events, false), undefined)
   t.mock.timers.tick(31000)
   assert.equal(engine.starts, 1)
+})
+
+test('stalled browser start triggers exactly one local fallback', (t) => {
+  const { engine, done } = fixture(t, 'en', true)
+  t.mock.timers.tick(5999)
+  assert.deepEqual(done, [])
+  t.mock.timers.tick(1)
+  assert.deepEqual(done, ['provider'])
+  assert.equal(engine.onstart, null)
+  t.mock.timers.tick(30000)
+  assert.deepEqual(done, ['provider'])
+})
+
+test('permission denial cancels startup fallback', (t) => {
+  const { engine, done } = fixture(t, 'en', true)
+  engine.onerror({ error: 'not-allowed' })
+  t.mock.timers.tick(30000)
+  assert.deepEqual(done, ['permission'])
+})
+
+test('cancel during startup cannot re-open the microphone', (t) => {
+  const { handle, done } = fixture(t, 'en', true)
+  handle.cancel()
+  t.mock.timers.tick(30000)
+  assert.deepEqual(done, [''])
+})
+
+test('recognition result before start suppresses the fallback timer', (t) => {
+  const { engine, done, handle, text } = fixture(t, 'en', true)
+  engine.emit(['live words', false])
+  t.mock.timers.tick(7000)
+  assert.deepEqual(done, [])
+  assert.equal(text.at(-1), 'Draft live words')
+  handle.stop()
+  assert.deepEqual(done, ['review'])
 })
