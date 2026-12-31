@@ -5,7 +5,7 @@ import { packFor } from './dictation'
 import type { Lang } from './shared'
 
 async function load(lang: Lang) {
-  startDownloads(1)
+  startDownloads(1, true)
   ort.env.wasm.numThreads = 1
   const binary = await weights(
     new URL('/ort/ort-wasm-simd-threaded.wasm', location.origin),

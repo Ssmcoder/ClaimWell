@@ -1053,7 +1053,7 @@ function App() {
             <>
               <p>
                 {w(
-                  'Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.',
+                  'Text and screenshots stay on this device until you check. If you choose browser dictation, your browser may send speech to its provider. Private dictation keeps speech on this device. Results clear after 30 minutes. Language and saved topics stay in this browser.',
                 )}
               </p>
               <p>

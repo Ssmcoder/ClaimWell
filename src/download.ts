@@ -1,7 +1,8 @@
 import { assetRange } from './assetRange'
 // Only published model weights and the pinned inference runtime are cached. Text, files and inference results never enter this cache.
-let activeId = 0
-export function startDownloads(id: number) {
+let activeId = 0, resumable = false
+export function startDownloads(id: number, resume = false) {
+  resumable = resume
   activeId = id
   issue = ''
   downloads.clear()
@@ -46,14 +47,41 @@ export async function weights(url: URL, sha: string) {
     })
   }
   // A failed transfer retries only its current piece. Hosts that ignore Range may send the full file.
-  const stride = 4 * 1024 * 1024
+  const stride = (resumable ? 1 : 4) * 1024 * 1024
+  const prefix = key + '/part/'
+  // Only public model ranges enter this cache. Every byte is covered by
+  // the whole-file integrity check below, including bytes from older visits.
+  const discardParts = async () => {
+    if (!resumable || !cache) return
+    try {
+      for (const req of await cache.keys())
+        if (req.url.startsWith(prefix)) await cache.delete(req)
+    } catch {}
+  }
   let bytes: Uint8Array<ArrayBuffer> | undefined
   let offset = 0
   while (!bytes || offset < bytes.length) {
     const end = Math.min(offset + stride, bytes?.length ?? Infinity) - 1
+    const partKey = prefix + offset
+    if (resumable && cache) {
+      try {
+        const part = await cache.match(partKey)
+        if (part) {
+          const range = assetRange(part.headers.get('X-Range'), offset, end, bytes?.length)
+          const piece = new Uint8Array(await part.arrayBuffer())
+          if (piece.length === range.length) {
+            bytes ??= new Uint8Array(range.total)
+            bytes.set(piece, offset)
+            offset += piece.length
+            report(offset)
+            continue
+          }
+        }
+      } catch { /* Ignore malformed or unavailable cache entries. */ }
+    }
     for (let tries = 0; ; tries++) {
       // A slow connection can still be healthy. Time out on inactivity,
-      // not on the elapsed time of a complete 4 MiB range request.
+      // even when individual ranges take a long time.
       const controller = new AbortController()
       let timer: number
       const reset = () => {
@@ -107,6 +135,13 @@ export async function weights(url: URL, sha: string) {
           break
         }
         if (piece.length !== range.length) throw Error('Incomplete asset')
+        if (resumable && cache) {
+          try {
+            await cache.put(partKey, new Response(piece, {
+              headers: { 'X-Range': res.headers.get('content-range')! },
+            }))
+          } catch {}
+        }
         bytes ??= new Uint8Array(range.total)
         bytes.set(piece, offset)
         offset += piece.length
@@ -126,11 +161,13 @@ export async function weights(url: URL, sha: string) {
     }
   }
   if (!(await verify(bytes))) {
+    await discardParts()
     issue = 'integrity'
     throw Error('integrity')
   }
   try {
     await cache?.put(key, response(bytes))
+    await discardParts()
   } catch {}
   return response(bytes)
 }

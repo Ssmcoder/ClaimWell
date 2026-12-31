@@ -303,10 +303,6 @@
     "अन्य जगह स्थानीय आपातकालीन सेवा बुलाएँ।",
     "ଅନ୍ୟ ସ୍ଥାନରେ ସ୍ଥାନୀୟ ଜରୁରୀ ସେବା ଡାକନ୍ତୁ।"
   ],
-  "Your messages and files are processed on this device. Remove private details. Results clear after 30 minutes or when you delete them. Language and saved topics stay in this browser.": [
-    "संदेश और फ़ाइलें इसी डिवाइस पर पढ़ी जाती हैं। निजी जानकारी हटाएँ। नतीजे 30 मिनट में या हटाने पर मिटते हैं। भाषा और सहेजे विषय ब्राउज़र में रहते हैं।",
-    "ସନ୍ଦେଶ ଓ ଫାଇଲ୍ ଏହି ଯନ୍ତ୍ରରେ ପଢ଼ାଯାଏ। ନିଜ ତଥ୍ୟ ହଟାନ୍ତୁ। ଫଳ ୩୦ ମିନିଟରେ ବା ଆପଣ ହଟାଇଲେ ଲିଭେ। ଭାଷା ଓ ସଞ୍ଚିତ ବିଷୟ ବ୍ରାଉଜରରେ ରହେ।"
-  ],
   "Only approved search terms and requested article links go through our host. Publishers and hosting services may log requests. No accounts, ads or paid AI calls.": [
     "केवल मंज़ूर खोज शब्द और माँगे गए लेख के लिंक होस्ट को जाते हैं। प्रकाशक और होस्ट अनुरोध दर्ज कर सकते हैं। खाता, विज्ञापन या सशुल्क एआई नहीं।",
     "କେବଳ ଅନୁମୋଦିତ ଶବ୍ଦ ଓ ଚାହିଁଥିବା ଲେଖାର ଲିଙ୍କ୍ ହୋଷ୍ଟକୁ ଯାଏ। ପ୍ରକାଶକ ଓ ହୋଷ୍ଟ ଅନୁରୋଧ ଲେଖି ରଖିପାରନ୍ତି। ଖାତା, ବିଜ୍ଞାପନ ବା ସଶୁଳ୍କ ଏଆଇ ନାହିଁ।"
@@ -414,5 +410,9 @@
   "Review the text from your screenshot…": [
     "स्क्रीनशॉट से निकाला गया पाठ जाँचें…",
     "ସ୍କ୍ରିନସଟ୍‌ରୁ ବାହାରିଥିବା ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ…"
+  ],
+  "Text and screenshots stay on this device until you check. If you choose browser dictation, your browser may send speech to its provider. Private dictation keeps speech on this device. Results clear after 30 minutes. Language and saved topics stay in this browser.": [
+    "जाँच से पहले पाठ और स्क्रीनशॉट इसी डिवाइस पर रहते हैं। ब्राउज़र से बोलकर लिखने पर आवाज़ उसके सेवा प्रदाता को जा सकती है। निजी विकल्प में आवाज़ इसी डिवाइस पर रहती है। परिणाम 30 मिनट बाद मिट जाते हैं। भाषा और सहेजे विषय इस ब्राउज़र में रहते हैं।",
+    "ଯାଞ୍ଚ ପୂର୍ବରୁ ଲେଖା ଓ ସ୍କ୍ରିନସଟ୍ ଏହି ଡିଭାଇସରେ ରହେ। ବ୍ରାଉଜର ବିକଳ୍ପରେ ସ୍ୱର ସେବା ପ୍ରଦାନକାରୀଙ୍କ ପାଖକୁ ଯାଇପାରେ। ଗୋପନୀୟ ବିକଳ୍ପରେ ସ୍ୱର ଏହି ଡିଭାଇସରେ ରହେ। ୩୦ ମିନିଟ୍ ପରେ ଫଳାଫଳ ହଟିଯାଏ। ଭାଷା ଓ ସଞ୍ଚିତ ବିଷୟ ବ୍ରାଉଜରରେ ରହେ।"
   ]
 }

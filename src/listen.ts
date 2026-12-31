@@ -3,7 +3,7 @@ import type { Lang } from './shared'
 
 export type VoiceState = 'idle' | 'starting' | 'listening' | 'finishing'
 export type VoiceIssue = 'missing' | 'permission' | 'device' | 'unsupported' | 'quiet' | 'runtime'
-  | 'limit' | 'download' | 'integrity' | 'timeout' | 'review' | ''
+  | 'provider' | 'limit' | 'download' | 'integrity' | 'timeout' | 'review' | ''
 export type Events = {
   phase: (value: VoiceState) => void
   progress: (mb: number | null) => void

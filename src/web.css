@@ -640,3 +640,27 @@ html:not(:lang(en)) .sample span {
     font-size: .82rem;
   }
 }
+
+.voiceDialog .dialog {
+  font-size: 0.96rem;
+  text-align: left;
+}
+.voiceDialog h2 {
+  font-size: 1.16rem;
+  margin: 0;
+}
+.bottomline .voiceDialog button:not(.icon) {
+  width: 100%;
+  justify-content: center;
+  font-size: .96rem;
+  padding: 13px;
+  color: var(--green);
+  border-color: #adcdc3;
+}
+.bottomline .voiceDialog button.localSpeech {
+  background: var(--green);
+  color: #fff;
+}
+.voiceDialog p {
+  margin-top: 20px;
+}

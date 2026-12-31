@@ -21,10 +21,15 @@ interface Engine {
 }
 const installed = new Map<Lang, { Engine: Engine; locale: string }>()
 
-// Never start a browser recognizer that might use a remote speech service.
-export async function findLocalSpeech(lang: Lang) {
+function browserEngine() {
   const browser = window as Window & { SpeechRecognition?: Engine; webkitSpeechRecognition?: Engine }
-  const Engine = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+  return browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+}
+export function canChooseSpeech(lang: Lang) {
+  return !installed.has(lang) && !!browserEngine() && navigator.onLine !== false
+}
+export async function findLocalSpeech(lang: Lang) {
+  const Engine = browserEngine()
   if (!Engine?.available || !('processLocally' in Engine.prototype)) return
   const locales = lang === 'en' ? ['en-IN', 'en-US'] : [lang + '-IN']
   try {
@@ -37,15 +42,18 @@ export async function findLocalSpeech(lang: Lang) {
   } catch { /* No permission to query installed languages. Use the bundled model. */ }
 }
 
-export function deviceSpeech(lang: Lang, draft: string, events: Events) {
+export function deviceSpeech(lang: Lang, draft: string, events: Events, allowProvider: boolean) {
   const local = installed.get(lang)
-  if (!local) return
+  const Engine = local?.Engine ?? (allowProvider ? browserEngine() : undefined)
+  if (!Engine) return
   let engine: Recognition
   try {
-    engine = new local.Engine()
-    engine.processLocally = true
-    if (engine.processLocally !== true) return
-    engine.lang = local.locale
+    engine = new Engine()
+    if (local) {
+      engine.processLocally = true
+      if (engine.processLocally !== true) return
+    }
+    engine.lang = local?.locale ?? lang + '-IN'
     engine.continuous = true
     engine.interimResults = true
   } catch {
@@ -105,7 +113,7 @@ export function deviceSpeech(lang: Lang, draft: string, events: Events) {
     if (error === 'not-allowed') return finish('permission')
     if (error === 'no-speech') return finish(stable === draft ? 'quiet' : 'review')
     installed.delete(lang)
-    finish('device')
+    finish('provider')
   }
   events.phase('starting')
   deadline = window.setTimeout(() => finish('timeout'), 45000)
