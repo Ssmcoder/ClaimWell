@@ -1,7 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { sources, sourcedId } from '../src/sourced.ts'
-import { captions, publicLink, playerPage } from '../src/transcript.ts'
 import { localLevel } from '../src/safety.ts'
 import { readFileSync } from 'node:fs'
 
@@ -79,41 +78,4 @@ test('actual exposure to hazardous oils or animal bites takes precedence', () =>
     'I was bitten by a dog',
   ])
     assert.equal(localLevel(s), 'emergency', s)
-})
-test('caption parsing keeps negations and scripts and ignores styling', () => {
-  assert.equal(
-    captions(
-      'WEBVTT\r\n\r\n1\r\n00:00:01.000 --> 00:00:03.000 align:left\r\n<i>Do not</i>\r\n\r\n00:00:03.000 --> 00:00:06.000\r\nDo not\r\nstop insulin.',
-    ),
-    'Do not stop insulin.',
-  )
-  assert.equal(
-    captions('1\n00:01:05,300 --> 00:01:10,000\nनीम का तेल।\n\n2\n00:01:10,000 --> 00:01:11,000\nନିମ୍ବ ତେଲ।'),
-    'नीम का तेल। ନିମ୍ବ ତେଲ।',
-  )
-  for (const s of [
-    '<html>Free cure</html>',
-    '00:00:00.500 --> 00:00:04.000\n' + 'x'.repeat(16001),
-    'x'.repeat(524289),
-  ])
-    assert.throws(() => captions(s))
-})
-test('reject unsafe URLs and recognise embedded player sites without matching impostors', () => {
-  for (const s of [
-    'http://media.example/x',
-    'https://localhost/x',
-    'https://[::1]/',
-    'https://127.1/',
-    'https://10.0.0.1/',
-    'https://printer.local/',
-    'file:///example',
-    'https://user:pass@example.org/',
-    'javascript:alert(1)',
-    'https://example.com:8443/x',
-  ])
-    assert.equal(publicLink(s), '')
-  assert.ok(playerPage(publicLink('https://m.youtube.com/shorts/example')))
-  assert.ok(playerPage(publicLink('https://youtu.be/example')))
-  assert.equal(playerPage(publicLink('https://youtube.com.example/x')), false)
-  assert.equal(publicLink('https://example.org/clip.vtt'), 'https://example.org/clip.vtt')
 })

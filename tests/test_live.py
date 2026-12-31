@@ -72,9 +72,12 @@ def test_weight_checksums_and_translations():
     from pathlib import Path
     root=Path(__file__).resolve().parents[1]
     def load(rel):return json.loads((root/rel).read_text(encoding='utf8'))
-    expected=[{'path':f['path'],'sha256':f['sha256']} for f in load('public/models/manifest.json') if f['path'].endswith('.onnx')]
+    expected=[{'path':f['path'],'sha256':f['sha256']} for f in load('public/models/manifest.json') if f['path'].endswith(('.onnx','shruti.json'))]
     assert expected==load('src/weights.json')
-    assert len(expected)==4
+    assert len(expected)==10
+    for language in ['hi','or']:
+        files={f['path'].split('/')[-1] for f in expected if '/'+language+'/onnx-int8/' in f['path']}
+        assert files=={'frontend.onnx','encoder.onnx','decoder.onnx','shruti.json'}
     notes=load('src/notes.json')
     for entry in load('server/catalog.json'):
         assert len(notes[entry['id']])==5+len(entry['sources'])

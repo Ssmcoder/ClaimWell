@@ -1,47 +1,5 @@
 [
   {
-    "path": "Xenova/whisper-tiny/config.json",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "2b2e4e519084e0ea028b19b153f95202735a971870d6844aa26e559edd292e94"
-  },
-  {
-    "path": "Xenova/whisper-tiny/tokenizer.json",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
-  },
-  {
-    "path": "Xenova/whisper-tiny/tokenizer_config.json",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
-  },
-  {
-    "path": "Xenova/whisper-tiny/generation_config.json",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "68ac791fcb4999461a313472125042934656240ba1cba7d1c2627fcbb19ac24c"
-  },
-  {
-    "path": "Xenova/whisper-tiny/preprocessor_config.json",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
-  },
-  {
-    "path": "Xenova/whisper-tiny/onnx/encoder_model_quantized.onnx",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
-  },
-  {
-    "path": "Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx",
-    "repo": "Xenova/whisper-tiny",
-    "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
-    "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
-  },
-  {
     "path": "Xenova/all-MiniLM-L6-v2/config.json",
     "repo": "Xenova/all-MiniLM-L6-v2",
     "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
@@ -100,5 +58,65 @@
     "path": "Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
     "revision": "2a4f614a701367a02d51389039afc998faeda637",
     "sha256": "3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/frontend.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "0457d948c74b62e12b5d652d275269331092e13b22a2cdf64d2773c639a2b276"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/encoder.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "b26a33cedf74ce11f13ad3854f3c0a34e7272c4e2dfd0d5cd2818185b029b996"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/decoder.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "777870e340af2c5a9513f8bef14ecf0c2d57ba7dbfe8682a99674ec58dbd6f70"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/shruti.json",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "82aa655fef9ace280b626f5cfbbbe9a9e417c5c997a2708480e65d33ec3bdc45"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/frontend.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "0457d948c74b62e12b5d652d275269331092e13b22a2cdf64d2773c639a2b276"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/encoder.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "072fe8837b08d0011fad5a4fa3d1c0ae3406aea1bb0628cc281ef35c00d5a12f"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/decoder.onnx",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "541b25f29ecc957333f7de9eddcba7273846291f09443e4dda9f6d292aa05406"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/shruti.json",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "d87b19ff5611917c48ef35eda32289058caadb1a02feab3c2051692d442628b9"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/LICENSE",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/NOTICE",
+    "repo": "udgamlabs/Shruti-ONNX",
+    "revision": "a15d53d46583a36213432797e4f5318d9f552437",
+    "sha256": "4e2e035dfd9a58c597cb81e5d644635ce8fd2ebbd51e44cc22b8bc5bf4da8110"
   }
 ]

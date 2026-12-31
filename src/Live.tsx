@@ -7,7 +7,7 @@ import { useRef, useState, useEffect } from 'react'
 import { Globe2, Search, ArrowUpRight, LoaderCircle, BookOpen, Sparkles, ChevronDown } from 'lucide-react'
 import { external, keywords, catalog } from './checker'
 import { useLanguage } from './i18n'
-import { compute } from './Media'
+import { compute } from './compute'
 import type { Entry } from './shared'
 
 type RecordType = 'review' | 'guideline' | 'trial' | 'observational' | 'other'

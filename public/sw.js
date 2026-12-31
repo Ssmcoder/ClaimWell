@@ -1,6 +1,6 @@
 // Keep public shell assets separate from one-use shares. API traffic is never cached.
 const version='cw-shell-REVISION', shareCache='cw-share-pending'
-const files=['/','/offline.html','/mark.svg','/hero.svg','/font/dm.woff2','/manifest.webmanifest','/semantic/topics.json','/semantic/index.json','/semantic/mini.bin', .../* FILES */[]]
+const files=['/','/offline.html','/mark.svg','/hero.svg','/font/dm.woff2','/microphone.js','/ort/shruti-0.2.0.mjs','/manifest.webmanifest','/semantic/topics.json','/semantic/index.json','/semantic/mini.bin', .../* FILES */[]]
 // One bounded, encrypted payload per share. The one-use key is carried
 // only in the navigation fragment, never stored with the cached bytes.
 const ttl=60000, cap=9000000

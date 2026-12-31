@@ -8,7 +8,7 @@ for(const f of JSON.parse(readFileSync('public/models/manifest.json'))){
    copyFileSync('dist/models/'+f.path,dest)
  }
  if(!existsSync(dest)){
-   if(!/^Xenova\/[\w-]+$/.test(f.repo)||!f.path.startsWith(f.repo+'/')||f.path.includes('..')||!/^[a-f0-9]{40}$/.test(f.revision))throw Error('Invalid model path')
+   if(!(f.repo==='udgamlabs/Shruti-ONNX'||/^Xenova\/[\w-]+$/.test(f.repo))||!f.path.startsWith(f.repo+'/')||f.path.includes('..')||!/^[a-f0-9]{40}$/.test(f.revision))throw Error('Invalid model path')
    const url='https://huggingface.co/'+f.repo+'/resolve/'+f.revision+'/'+f.path.slice(f.repo.length+1)
    for(let attempt=0;attempt<4;attempt++){
      try{
@@ -35,3 +35,10 @@ for(const code of ['eng','hin','ori'])copy('@tesseract.js-data/'+code+'/4.0.0_be
 for(const f of readdirSync('node_modules/onnxruntime-web/dist'))if(f.match(/^ort-wasm-simd-threaded\.asyncify\.(mjs|wasm)$/))copy('onnxruntime-web/dist/'+f,'ort/'+f)
 const runtimeSHA=createHash('sha256').update(readFileSync('public/ort/ort-wasm-simd-threaded.asyncify.wasm')).digest('hex')
 if(!readFileSync('src/local.worker.ts','utf8').includes("'"+runtimeSHA+"'"))throw Error('Unrecognized WebAssembly runtime. Verify the pinned version before release.')
+
+copy('shruti-onnx/index.mjs','ort/shruti-0.2.0.mjs')
+copy('shruti-onnx/LICENSE','ort/shruti-LICENSE.txt')
+const voiceWasm='ort-wasm-simd-threaded.wasm'
+copy('onnxruntime-web/dist/'+voiceWasm,'ort/'+voiceWasm)
+const voiceSHA=createHash('sha256').update(readFileSync('public/ort/'+voiceWasm)).digest('hex')
+if(!readFileSync('src/voice.worker.ts','utf8').includes("'"+voiceSHA+"'"))throw Error('Unrecognized voice runtime.')

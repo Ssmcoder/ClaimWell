@@ -1,13 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { runInNewContext } from 'node:vm'
 import { formatDate } from '../src/i18n.ts'
 import { decision } from '../src/verdict.ts'
 import { publicTerms } from '../src/terms.ts'
 import { glossary } from '../src/regional.ts'
 import { makeIndex } from '../src/semantic.ts'
-import { mediaType, decodeSpeech } from '../src/audio.ts'
 import { assetRange } from '../src/assetRange.ts'
 import { compute } from '../src/compute.ts'
 
@@ -91,65 +89,6 @@ test('partial 206 responses are contiguous, bounded and length consistent', () =
   ])
     assert.throws(() => assetRange(h, 10, 29, 55))
 })
-test('media type uses container signatures with fallback for mobile MIME, never accepts a renamed image', () => {
-  assert.equal(mediaType('....ftypisom', '', true), 'video/mp4')
-  assert.equal(mediaType('....ftypisom', 'video/mp4', false), 'video/mp4')
-  assert.equal(mediaType('RIFF....WAVE', 'application/octet-stream', false), 'audio/wav')
-  assert.equal(mediaType('RIFF....WEBP', 'video/mp4', true), '')
-  assert.equal(mediaType('not video', 'audio/mpeg', true), '')
-})
-test('resampling uses the actual decoded rate, downmixes channels, and checks duration', async (t) => {
-  let seconds = 1,
-    closed = 0
-  const decoded = {
-    sampleRate: 48000,
-    length: 48000,
-    numberOfChannels: 2,
-    get duration() {
-      return seconds
-    },
-    getChannelData: (i) => new Float32Array(48000).fill(i),
-  }
-  const saved = [globalThis.AudioContext, globalThis.OfflineAudioContext]
-  t.after(() => {
-    ;[globalThis.AudioContext, globalThis.OfflineAudioContext] = saved
-  })
-  globalThis.AudioContext = class {
-    constructor(...args) {
-      assert.equal(args.length, 0)
-    }
-    async decodeAudioData() {
-      return decoded
-    }
-    async close() {
-      closed++
-    }
-  }
-  globalThis.OfflineAudioContext = class {
-    constructor(...args) {
-      assert.deepEqual(args, [1, 16000, 16000])
-    }
-    createBufferSource() {
-      return { start() {}, connect() {} }
-    }
-    createBuffer(c, n, hz) {
-      assert.deepEqual([c, n, hz], [1, 48000, 48000])
-      return {
-        copyToChannel(x) {
-          assert.equal(x[120], 0.5)
-        },
-      }
-    }
-    async startRendering() {
-      return { getChannelData: () => new Float32Array(16000) }
-    }
-  }
-  const run = () => decodeSpeech(new File(['fixture'], 'test'), new AbortController().signal)
-  assert.equal((await run()).length, 16000)
-  seconds = 121
-  await assert.rejects(run(), /duration/)
-  assert.equal(closed, 2)
-})
 test('cancelled inference leaves the model warm and cannot deliver stale replies', async (t) => {
   const saved = [globalThis.Worker, globalThis.window]
   t.after(() => {
@@ -178,7 +117,7 @@ test('cancelled inference leaves the model warm and cannot deliver stale replies
   }
   const ctrl = new AbortController(),
     buf = new ArrayBuffer(12)
-  const first = compute({ audio: new Float32Array(buf) }, ctrl.signal, undefined, [buf])
+  const first = compute({ vector: new Float32Array(buf) }, ctrl.signal, undefined, [buf])
   await Promise.resolve()
   ctrl.abort()
   await assert.rejects(first, /Cancelled/)
@@ -191,38 +130,4 @@ test('cancelled inference leaves the model warm and cannot deliver stale replies
   send(packets[0][0], 'stale')
   send(packets[1][0], 'new')
   assert.equal((await next).text, 'new')
-})
-test('link worker reports distinct failures without disclosing a private URL', async () => {
-  const code = read('public/media-fetch.js')
-  for (const [expected, response] of [
-    ['redirect', { type: 'opaqueredirect', status: 0 }],
-    ['http', new Response('no', { status: 403 })],
-    ['cors', new TypeError('blocked')],
-    ['timeout', new DOMException('slow', 'TimeoutError')],
-    ['mime', new Response('no', { headers: { 'Content-Type': 'text/html' } })],
-    ['size', new Response('no', { headers: { 'Content-Type': 'video/webm', 'Content-Length': '22000000' } })],
-    ['empty', new Response('', { headers: { 'Content-Type': 'video/webm' } })],
-  ]) {
-    let reply
-    const self = {
-      postMessage: (v) => {
-        reply = v
-      },
-    }
-    runInNewContext(code, {
-      self,
-      URL,
-      AbortSignal,
-      File,
-      fetch: async (_, opts) => {
-        assert.equal(opts.credentials, 'omit')
-        assert.equal(opts.redirect, 'manual')
-        if (response instanceof Error) throw response
-        return response
-      },
-    })
-    await self.onmessage({ data: 'https://media.example/clip.webm?secret=xyz' })
-    assert.equal(reply.error, expected)
-    assert.ok(!JSON.stringify(reply).includes('xyz'))
-  }
 })

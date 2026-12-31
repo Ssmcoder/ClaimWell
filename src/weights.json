@@ -1,18 +1,42 @@
 [
   {
-    "path": "Xenova/whisper-tiny/onnx/encoder_model_quantized.onnx",
-    "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
-  },
-  {
-    "path": "Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx",
-    "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
-  },
-  {
     "path": "Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx",
     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
   },
   {
     "path": "Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
     "sha256": "3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/frontend.onnx",
+    "sha256": "0457d948c74b62e12b5d652d275269331092e13b22a2cdf64d2773c639a2b276"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/encoder.onnx",
+    "sha256": "b26a33cedf74ce11f13ad3854f3c0a34e7272c4e2dfd0d5cd2818185b029b996"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/decoder.onnx",
+    "sha256": "777870e340af2c5a9513f8bef14ecf0c2d57ba7dbfe8682a99674ec58dbd6f70"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/hi/onnx-int8/shruti.json",
+    "sha256": "82aa655fef9ace280b626f5cfbbbe9a9e417c5c997a2708480e65d33ec3bdc45"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/frontend.onnx",
+    "sha256": "0457d948c74b62e12b5d652d275269331092e13b22a2cdf64d2773c639a2b276"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/encoder.onnx",
+    "sha256": "072fe8837b08d0011fad5a4fa3d1c0ae3406aea1bb0628cc281ef35c00d5a12f"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/decoder.onnx",
+    "sha256": "541b25f29ecc957333f7de9eddcba7273846291f09443e4dda9f6d292aa05406"
+  },
+  {
+    "path": "udgamlabs/Shruti-ONNX/or/onnx-int8/shruti.json",
+    "sha256": "d87b19ff5611917c48ef35eda32289058caadb1a02feab3c2051692d442628b9"
   }
 ]

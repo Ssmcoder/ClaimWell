@@ -13,8 +13,6 @@ import {
   MessageSquareText,
   Link2,
   Image,
-  Mic,
-  Video,
   ShieldCheck,
   LockKeyhole,
   LoaderCircle,
@@ -43,7 +41,8 @@ import {
   type Batch,
   type Entry,
 } from './shared'
-import { Media } from './Media'
+import { Screenshot } from './Screenshot'
+import { VoiceButton } from './VoiceButton'
 import { Safety, SourceNote, LibraryView, Method, Examples, Report } from './Evidence'
 import { desk } from './shared'
 import { Live } from './Live'
@@ -52,8 +51,8 @@ import { Locale, words, initial } from './i18n'
 const Desk = desk ? React.lazy(() => import('./Staff').then((m) => ({ default: m.Staff }))) : null
 import './style.css'
 import './web.css'
-const tabs = [MessageSquareText, Link2, Image, Mic, Video]
-const types = ['text', 'article', 'ocr', 'voice', 'video']
+const tabs = [MessageSquareText, Link2, Image]
+const types = ['text', 'article', 'ocr']
 const blank: Library = { entries: [], topics: {}, hosts: [], instant: '' }
 const route = () => location.hash.slice(1) || 'check'
 function App() {
@@ -560,12 +559,11 @@ function App() {
                       </details>
                     </div>
                   )}
-                  {mode >= 2 && (
-                    <Media
+                  {mode === 2 && (
+                    <Screenshot
                       key={mode + '-' + epoch}
                       shared={shared}
                       onSharedUsed={() => incoming(undefined)}
-                      mode={mode}
                       lang={lang}
                       onRead={update}
                       onBusy={setProcessing}
@@ -587,7 +585,7 @@ function App() {
                           ? t.placeholder
                           : mode === 1
                             ? w('Or paste a passage from the article…')
-                            : w('Check the extracted text or paste a transcript…')
+                            : w('Review the text from your screenshot…')
                       }
                       onChange={(e) => update(e.target.value)}
                       onKeyDown={(e) => {
@@ -595,8 +593,19 @@ function App() {
                       }}
                     />
                     <div className="between bottomline">
+                      {mode === 0 && (
+                        <VoiceButton
+                          key={lang + epoch}
+                          lang={lang}
+                          text={text}
+                          onRead={update}
+                          onBusy={setProcessing}
+                          disabled={!!busy}
+                        />
+                      )}
                       {text ? (
                         <button
+                          disabled={processing}
                           onClick={() => {
                             write('')
                             risk('low')
@@ -608,6 +617,7 @@ function App() {
                         </button>
                       ) : (
                         <button
+                          disabled={processing}
                           onClick={async () => {
                             try {
                               const v = await navigator.clipboard.readText()

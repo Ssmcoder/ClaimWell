@@ -44,7 +44,7 @@ import {
 } from './shared'
 import { Art } from './Art'
 import { Training } from './Training'
-import { compute } from './Media'
+import { compute } from './compute'
 
 export function Safety({
   level,
@@ -791,9 +791,9 @@ export function Method() {
     [
       tr('Use AI carefully', 'एआई सावधानी से इस्तेमाल करें', 'ଏଆଇ ସତର୍କତାରେ ବ୍ୟବହାର କରନ୍ତୁ'),
       tr(
-        'Tesseract reads images. Whisper transcribes speech. MiniLM ranks text and DeBERTa compares open extracts. Models and translations can be wrong. Always check originals.',
-        'Tesseract तस्वीर और Whisper आवाज़ पढ़ते हैं। MiniLM अंश चुनता है और DeBERTa उनकी तुलना करता है। मॉडल और अनुवाद गलत हो सकते हैं। मूल स्रोत जाँचें।',
-        'Tesseract ଛବି ଓ Whisper ସ୍ୱର ପଢ଼େ। MiniLM ଅଂଶ ବାଛେ ଓ DeBERTa ତୁଳନା କରେ। ମଡେଲ ଓ ଅନୁବାଦ ଭୁଲ ହୋଇପାରେ। ମୂଳ ସୂତ୍ର ଦେଖନ୍ତୁ।',
+        'Tesseract reads images. Shruti transcribes speech. MiniLM ranks text and DeBERTa compares open extracts. Models and translations can be wrong. Always check originals.',
+        'Tesseract तस्वीर और Shruti आवाज़ पढ़ते हैं। MiniLM अंश चुनता है और DeBERTa उनकी तुलना करता है। मॉडल और अनुवाद गलत हो सकते हैं। मूल स्रोत जाँचें।',
+        'Tesseract ଛବି ଓ Shruti ସ୍ୱର ପଢ଼େ। MiniLM ଅଂଶ ବାଛେ ଓ DeBERTa ତୁଳନା କରେ। ମଡେଲ ଓ ଅନୁବାଦ ଭୁଲ ହୋଇପାରେ। ମୂଳ ସୂତ୍ର ଦେଖନ୍ତୁ।',
       ),
     ],
   ]

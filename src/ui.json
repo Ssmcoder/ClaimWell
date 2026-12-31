@@ -111,10 +111,6 @@
     "या लेख का अंश पेस्ट करें…",
     "ବା ଲେଖାର ଅଂଶ ପେଷ୍ଟ କରନ୍ତୁ…"
   ],
-  "Check the extracted text or paste a transcript…": [
-    "निकाला गया पाठ जाँचें या प्रतिलिपि पेस्ट करें…",
-    "ବାହାର କରାଯାଇଥିବା ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ ବା ପ୍ରତିଲିପି ପେଷ୍ଟ କରନ୍ତୁ…"
-  ],
   "Clear text": [
     "पाठ हटाएँ",
     "ଲେଖା ହଟାନ୍ତୁ"
@@ -339,25 +335,9 @@
     "अमान्य या 16 मेगापिक्सल से बड़ी तस्वीर।",
     "ଅବୈଧ ବା ୧୬ ମେଗାପିକ୍ସେଲରୁ ବଡ଼ ଛବି।"
   ],
-  "Use a supported audio or video file.": [
-    "समर्थित ऑडियो या वीडियो दें।",
-    "ସମର୍ଥିତ ଅଡିଓ ବା ଭିଡିଓ ଦିଅନ୍ତୁ।"
-  ],
   "Reading image locally…": [
     "तस्वीर पढ़ रहे हैं…",
     "ଛବି ପଢ଼ା ଚାଲିଛି…"
-  ],
-  "Transcribing on this device…": [
-    "इस डिवाइस पर आवाज़ को पाठ में बदल रहे हैं…",
-    "ଏହି ଯନ୍ତ୍ରରେ ସ୍ୱରରୁ ଲେଖା ହେଉଛି…"
-  ],
-  "Only clips up to 60 seconds are supported.": [
-    "अधिकतम 60 सेकंड की क्लिप दें।",
-    "୬୦ ସେକେଣ୍ଡ ମଧ୍ୟରେ କ୍ଲିପ୍ ଦିଅନ୍ତୁ।"
-  ],
-  "No audible speech detected.": [
-    "आवाज़ सुनाई नहीं दी।",
-    "ସ୍ୱର ଶୁଣାଗଲା ନାହିଁ।"
   ],
   "No usable text. Try a smaller passage.": [
     "पाठ नहीं मिला। छोटा अंश दें।",
@@ -371,29 +351,13 @@
     "स्क्रीनशॉट चुनें या यहाँ छोड़ें",
     "ସ୍କ୍ରିନସଟ୍ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
   ],
-  "Choose or drop a short video": [
-    "छोटा वीडियो चुनें या यहाँ छोड़ें",
-    "ଛୋଟ ଭିଡିଓ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
-  ],
-  "Choose or drop a voice note": [
-    "ऑडियो चुनें या यहाँ छोड़ें",
-    "ଅଡିଓ ବାଛନ୍ତୁ ବା ଏଠି ଛାଡ଼ନ୍ତୁ"
-  ],
   "PNG, JPEG or WebP · 8 MB maximum · Text only, no medical scans": [
     "PNG, JPEG या WebP · 8 MB तक · केवल पाठ, मेडिकल स्कैन नहीं",
     "PNG, JPEG ବା WebP · ୮ MB ଯାଏଁ · କେବଳ ଲେଖା, ଡାକ୍ତରୀ ସ୍କାନ ନୁହେଁ"
   ],
-  "Up to 60 seconds · 20 MB · English or Hindi speech · Browser-supported formats": [
-    "60 सेकंड तक · 20 MB · अंग्रेज़ी या हिन्दी · ब्राउज़र समर्थित फ़ाइलें",
-    "୬୦ ସେକେଣ୍ଡ ଯାଏଁ · ୨୦ MB · ଇଂରାଜୀ ବା ହିନ୍ଦୀ · ବ୍ରାଉଜର ସମର୍ଥିତ ଫାଇଲ୍"
-  ],
   "Drag over a region to hide it or choose a crop.": [
     "छिपाने या काटने के लिए हिस्सा चुनें।",
     "ଲୁଚାଇବା ବା କାଟିବାକୁ ଅଂଶ ବାଛନ୍ତୁ।"
-  ],
-  "Listen and verify the transcript.": [
-    "सुनकर पाठ जाँचें।",
-    "ଶୁଣି ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ।"
   ],
   "Hide": [
     "छिपाएँ",
@@ -415,29 +379,9 @@
     "स्क्रीनशॉट पढ़ें",
     "ସ୍କ୍ରିନସଟ୍ ପଢ଼ନ୍ତୁ"
   ],
-  "Transcribe audio": [
-    "आवाज़ को पाठ में बदलें",
-    "ସ୍ୱରକୁ ଲେଖା କରନ୍ତୁ"
-  ],
   "Images stay in your browser. Check names, numbers and negations before proceeding.": [
     "तस्वीर ब्राउज़र में रहती है। नाम, अंक और नकार जाँचें।",
     "ଛବି ବ୍ରାଉଜରରେ ରହେ। ନାମ, ସଂଖ୍ୟା ଓ ନାସ୍ତିବାଚକ ଶବ୍ଦ ଦେଖନ୍ତୁ।"
-  ],
-  "Odia audio is unavailable. Paste a transcript.": [
-    "ओड़िया ऑडियो उपलब्ध नहीं। पाठ पेस्ट करें।",
-    "ଓଡ଼ିଆ ଅଡିଓ ଉପଲବ୍ଧ ନାହିଁ। ଲେଖା ପେଷ୍ଟ କରନ୍ତୁ।"
-  ],
-  "Use recordings you have permission to process. Only the audio track is transcribed. Never submit a personal medical record.": [
-    "अनुमति वाली रिकॉर्डिंग दें। केवल आवाज़ से पाठ बनेगा। निजी मेडिकल रिकॉर्ड न डालें।",
-    "ଅନୁମତି ଥିବା ରେକର୍ଡିଂ ଦିଅନ୍ତୁ। କେବଳ ସ୍ୱରରୁ ଲେଖା ହେବ। ବ୍ୟକ୍ତିଗତ ଡାକ୍ତରୀ ତଥ୍ୟ ଦିଅନ୍ତୁ ନାହିଁ।"
-  ],
-  "Read video frame": [
-    "वीडियो फ़्रेम पढ़ें",
-    "ଭିଡିଓ ଫ୍ରେମ୍ ପଢ଼ନ୍ତୁ"
-  ],
-  "Pause on text, then read the frame. Verify names and numbers.": [
-    "लिखे हिस्से पर रोकें और फ़्रेम पढ़ें। नाम और अंक जाँचें।",
-    "ଲେଖା ଥିବା ସ୍ଥାନରେ ରୋକି ଫ୍ରେମ୍ ପଢ଼ନ୍ତୁ। ନାମ ଓ ସଂଖ୍ୟା ଦେଖନ୍ତୁ।"
   ],
   "Automatically check current research": [
     "नए शोध अपने आप जाँचें",
@@ -450,18 +394,6 @@
   "Local sources only. No live updates.": [
     "केवल स्थानीय स्रोत। नए शोध नहीं खोजे जाएँगे।",
     "କେବଳ ସ୍ଥାନୀୟ ସୂତ୍ର। ନୂଆ ତଥ୍ୟ ଖୋଜା ହେବନି।"
-  ],
-  "Choose a clip under two minutes.": [
-    "दो मिनट से छोटी क्लिप चुनें।",
-    "ଦୁଇ ମିନିଟରୁ ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।"
-  ],
-  "Cannot decode the audio track. Try a WAV, MP3 or a video with supported audio.": [
-    "ऑडियो पढ़ा नहीं जा सका। WAV, MP3 या समर्थित ऑडियो वाला वीडियो चुनें।",
-    "ଅଡିଓ ପଢ଼ି ହେଲାନି। WAV, MP3 ବା ସମର୍ଥିତ ଅଡିଓ ଥିବା ଭିଡିଓ ବାଛନ୍ତୁ।"
-  ],
-  "This browser could not convert the sound to 16 kHz. Try another browser.": [
-    "यह ब्राउज़र आवाज़ को 16 kHz में नहीं बदल सका। दूसरा ब्राउज़र आज़माएँ।",
-    "ଏହି ବ୍ରାଉଜର ଶବ୍ଦକୁ ୧୬ kHzରେ ବଦଳାଇ ପାରିଲାନି। ଅନ୍ୟ ବ୍ରାଉଜର ଚେଷ୍ଟା କରନ୍ତୁ।"
   ],
   "Missing model files (404). Reload the app. For local development, run npm run build.": [
     "मॉडल फ़ाइलें नहीं मिलीं (404)। ऐप फिर खोलें। स्थानीय विकास में npm run build चलाएँ।",
@@ -479,16 +411,8 @@
     "स्थानीय AI इंजन (ONNX/WebAssembly) शुरू नहीं हुआ। अन्य टैब बंद करें या दूसरा ब्राउज़र आज़माएँ।",
     "ସ୍ଥାନୀୟ AI ଇଞ୍ଜିନ (ONNX/WebAssembly) ଚାଲିଲାନି। ଅନ୍ୟ ଟ୍ୟାବ ବନ୍ଦ କରନ୍ତୁ ବା ବ୍ରାଉଜର ବଦଳାନ୍ତୁ।"
   ],
-  "Transcription timed out. Use a shorter clip.": [
-    "लिखने का समय समाप्त हुआ। छोटी क्लिप चुनें।",
-    "ଲେଖା ତିଆରି ସମୟ ସରିଗଲା। ଛୋଟ କ୍ଲିପ ବାଛନ୍ତୁ।"
-  ],
-  "No speech recognized. Check the spoken language and try a clearer recording.": [
-    "बोली पहचान नहीं सके। भाषा जाँचें और साफ़ रिकॉर्डिंग आज़माएँ।",
-    "କଥା ଚିହ୍ନି ପାରିଲୁନି। ଭାଷା ଯାଞ୍ଚ କରି ସ୍ପଷ୍ଟ ରେକର୍ଡିଂ ଦିଅନ୍ତୁ।"
-  ],
-  "Audio transcription failed on this device. Try a shorter clip or paste the transcript.": [
-    "इस डिवाइस पर ऑडियो का टेक्स्ट नहीं बन सका। छोटी क्लिप चुनें या टेक्स्ट पेस्ट करें।",
-    "ଏହି ଡିଭାଇସରେ ଅଡିଓରୁ ଲେଖା ତିଆରି ହେଲାନି। ଛୋଟ କ୍ଲିପ ବା ଲେଖା ଦିଅନ୍ତୁ।"
+  "Review the text from your screenshot…": [
+    "स्क्रीनशॉट से निकाला गया पाठ जाँचें…",
+    "ସ୍କ୍ରିନସଟ୍‌ରୁ ବାହାରିଥିବା ଲେଖା ଯାଞ୍ଚ କରନ୍ତୁ…"
   ]
 }
