@@ -215,3 +215,39 @@ def test_personal_question_includes_referral_even_if_model_omits_it():
     replies(TRIAGE, dict(VERDICT, what_to_do='Review the evidence.'))
     status, answer = a.dispatch(body('Does this apply to my mother with diabetes?'))
     assert status == 200 and 'see a doctor' in answer['what_to_do']
+
+
+@pytest.mark.parametrize('value', [' models/gemini-3.5-flash-lite\n', 'gemini-3.8-flash',
+                                 '   ', 'gemini-3.5-flash-lite / typo'])
+def test_configured_model_recovery(monkeypatch, value, caplog):
+    monkeypatch.setenv('GEMINI_MODEL', ' gemini-3.8-flash\n')
+    monkeypatch.setenv('GEMINI_FALLBACK_MODEL', value)
+    calls = replies(503, dict(medical=False, english='', query=''))
+    assert a.dispatch(body('Sample private claim'))[0] == 200
+    assert calls[0][0].endswith('gemini-3.8-flash:generateContent')
+    assert calls[1][0].endswith('gemini-3.5-flash-lite:generateContent')
+    assert 'Sample private claim' not in caplog.text and 'mock-credential' not in caplog.text
+
+
+def test_timeout_reaches_fallback_without_logging_error_contents(caplog):
+    httpx.post.side_effect = [httpx.ReadTimeout('private payload'),
+                              httpx.Response(200, json={'candidates': [{'content': {'parts': [
+                                  {'text': '{"medical":false,"english":"","query":""}'}
+                              ]}}]})]
+    assert a.dispatch(body('Sports event'))[0] == 200
+    assert 'gemini-3.5-flash-lite' in httpx.post.call_args.args[0]
+    assert 'private payload' not in caplog.text
+
+
+def test_unavailable_fallback_bounded_and_no_cache(monkeypatch):
+    monkeypatch.setattr(a.time, 'sleep', Mock())
+    calls = replies(503, 503, 503)
+    assert a.dispatch(body('Temporary outage'))[0] == 503
+    assert len(calls) == 3 and not a._cache
+
+
+def test_invalid_fallback_model_id_uses_documented_default(monkeypatch):
+    monkeypatch.setenv('GEMINI_FALLBACK_MODEL', 'gemini-nonexistent')
+    calls = replies(503, 404, dict(medical=False, english='', query=''))
+    assert a.dispatch(body('Example'))[0] == 200
+    assert calls[-1][0].endswith('gemini-3.5-flash-lite:generateContent')

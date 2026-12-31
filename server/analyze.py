@@ -1,6 +1,7 @@
 """Consent-gated, server-side educational reviews. Never log prompts or upstream errors."""
 import hashlib
 import json
+import logging
 import os
 import re
 import time
@@ -84,13 +85,62 @@ class Unavailable(Exception):
     pass
 
 
+logger = logging.getLogger(__name__)
+PRIMARY = 'gemini-3.8-flash'
+FALLBACK = 'gemini-3.5-flash-lite'
+
+
+def model_name(setting, default):
+    name = os.getenv(setting, '').strip().removeprefix('models/')
+    if not name:
+        return default
+    if not re.fullmatch(r'gemini-[A-Za-z0-9._-]{1,90}', name):
+        logger.warning('Invalid %s format, using default', setting)
+        return default
+    return name
+
+
+def send_request(payload, key, stage, models, index, deadline):
+    # Bound total provider wait and keep schema retries on the working model.
+    for request_number in range(3):
+        remaining = deadline - time.monotonic()
+        if remaining <= 1:
+            break
+        role = 'primary' if index == 0 else 'fallback'
+        try:
+            response = httpx.post(ENDPOINT.format(models[index]), headers={'x-goog-api-key': key},
+                                  json=payload, timeout=min(12 if index == 0 else 18, remaining),
+                                  follow_redirects=False)
+        except httpx.TransportError:
+            status = None
+        else:
+            status = response.status_code
+            if status == 200:
+                return response, index
+        # Log only known labels and status codes. Never log the URL, body or exception.
+        logger.warning('Gemini stage=%s role=%s status=%s', stage, role, status or 'transport')
+        if status is not None and status not in (404, 408, 429) and status < 500:
+            break
+        if index == 0:
+            index = 1
+        elif status == 404 and models[index] != FALLBACK:
+            models[index] = FALLBACK
+        elif status in (502, 503, 504) and request_number < 2:
+            time.sleep(1)
+        else:
+            break
+    raise Unavailable()
+
+
 def generate(system, data, schema, image=None):
     """Gemini generateContent, JSON Schema output. No tools or Search grounding."""
     key = os.getenv('GEMINI_API_KEY', '').strip()
     if not key:
         raise Unavailable()
-    models = [os.getenv('GEMINI_MODEL') or 'gemini-3.8-flash',
-              os.getenv('GEMINI_FALLBACK_MODEL') or 'gemini-3.5-flash-lite']
+    models = [model_name('GEMINI_MODEL', PRIMARY), model_name('GEMINI_FALLBACK_MODEL', FALLBACK)]
+    if models[0] == models[1]:
+        models[1] = FALLBACK if models[0] != FALLBACK else PRIMARY
+    deadline = time.monotonic() + 40
     parts = [{'text': json.dumps(data, ensure_ascii=False)}]
     if image:
         parts.append({'inlineData': image})
@@ -102,17 +152,7 @@ def generate(system, data, schema, image=None):
     }
     index = 0
     for attempt in range(2):
-        while True:
-            if not re.fullmatch(r'[A-Za-z0-9._-]+', models[index]):
-                raise Unavailable()
-            response = httpx.post(ENDPOINT.format(models[index]), headers={'x-goog-api-key': key},
-                                  json=payload, timeout=18, follow_redirects=False)
-            if index == 0 and (response.status_code == 429 or 500 <= response.status_code < 600):
-                index = 1
-                continue
-            if response.status_code != 200:
-                raise Unavailable()
-            break
+        response, index = send_request(payload, key, schema.__name__, models, index, deadline)
         try:
             candidate = response.json()['candidates'][0]
             if candidate.get('finishReason', 'STOP') != 'STOP':
@@ -127,6 +167,7 @@ def generate(system, data, schema, image=None):
                         break
             return result
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            logger.warning('Gemini stage=%s invalid output attempt=%d', schema.__name__, attempt + 1)
             if attempt:
                 raise Unavailable() from None
             parts.append({'text': 'Return complete, valid JSON matching all fields, sentence counts and the original language.'})
