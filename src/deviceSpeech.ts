@@ -68,10 +68,22 @@ export function deviceSpeech(lang: Lang, draft: string, events: Events, allowPro
     stopping = false,
     restarting = false
   let silence: number | undefined, restart: number | undefined, deadline: number | undefined
+  let startup: number | undefined
+  // Some browsers expose the API but never emit start, result or error.
+  // Repeated early end events must not extend the startup deadline.
+  function begin() {
+    startup ??= window.setTimeout(() => finish('provider'), 6000)
+    engine.start()
+  }
+  function started() {
+    clearTimeout(startup)
+    startup = undefined
+  }
   const outcome = () => (preview === draft ? 'quiet' : 'review')
   function finish(issue: VoiceIssue) {
     if (closed) return
     closed = true
+    started()
     clearTimeout(silence)
     clearTimeout(restart)
     clearTimeout(deadline)
@@ -85,6 +97,7 @@ export function deviceSpeech(lang: Lang, draft: string, events: Events, allowPro
   function stop() {
     if (closed || stopping) return
     stopping = true
+    started()
     clearTimeout(silence)
     if (restarting) return finish(outcome())
     events.phase('finishing')
@@ -109,17 +122,22 @@ export function deviceSpeech(lang: Lang, draft: string, events: Events, allowPro
       if (closed || stopping) return
       restarting = false
       try {
-        engine.start()
+        begin()
       } catch {
         finish('provider')
       }
     }, 300)
   }
   engine.onstart = () => {
+    started()
     if (!closed && !stopping) events.phase('listening')
   }
   engine.onresult = ({ results }) => {
     if (closed || restarting) return
+    if (startup !== undefined) {
+      started()
+      if (!stopping) events.phase('listening')
+    }
     let next = base
     for (let i = 0; i < results.length; i++) {
       const updated = appendPhrase(next, results[i][0]?.transcript || '')
@@ -145,8 +163,9 @@ export function deviceSpeech(lang: Lang, draft: string, events: Events, allowPro
   events.phase('starting')
   resetSilence()
   try {
-    engine.start()
+    begin()
   } catch {
+    started()
     clearTimeout(silence)
     engine.onstart = engine.onresult = engine.onend = engine.onerror = null
     return
